@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 mkdir -p build
-flags=(-framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit)
+flags=(-framework CoreMedia -framework Carbon -framework EventKit -framework AVKit -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit)
 clang "${flags[@]}" test.m -o build/test
 build/test
 python3 - <<'PY'

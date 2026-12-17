@@ -53,6 +53,10 @@ static void (*closeBox)(BOOL);
 - (void)applicationWillTerminate:(NSNotification *)n {
   if (!self.bar)
     return;
+  if (self.undoAudio)
+    [self restoreAudio];
+  if (self.undoLight)
+    [self syncLevel:YES value:self.oldLight];
   [self hide];
   presence((__bridge CFStringRef)key, NO);
   [NSTouchBarItem removeSystemTrayItem:self.tray];
@@ -91,15 +95,19 @@ static void (*closeBox)(BOOL);
                             accessibilityDescription:@"RibbonBar"];
   self.status.button.image = logo;
   NSMenu *menu = [NSMenu new];
-  for (NSString *s in @[ @"Show RibbonBar", @"Show Apple Touch Bar", @"Quit RibbonBar" ]) {
-    NSMenuItem *item = [menu addItemWithTitle:s
-                                       action:[s hasPrefix:@"Quit"]         ? @selector(terminate:)
-                                              : [s containsString:@"Apple"] ? @selector(hide)
-                                                                            : @selector(show)
-                                keyEquivalent:@""];
-    item.target = [s hasPrefix:@"Quit"] ? (id)NSApp : self;
+  for (NSString *label in
+       @[ @"Show RibbonBar", @"Mirror & Keyboard…", @"Safe Mode", @"Stop Automations", @"Quit RibbonBar" ]) {
+    SEL op = [label hasPrefix:@"Quit"]     ? @selector(terminate:)
+             : [label hasPrefix:@"Mirror"] ? @selector(mirrorOpen)
+             : [label hasPrefix:@"Safe"]   ? @selector(safeStart)
+             : [label hasPrefix:@"Stop"]   ? @selector(stopAll)
+                                           : @selector(show);
+    [menu addItemWithTitle:label action:op keyEquivalent:@""].target =
+        [label hasPrefix:@"Quit"] ? (id)NSApp : self;
   }
   [menu insertItemWithTitle:@"Customize RibbonBar…" action:@selector(studioOpen) keyEquivalent:@"" atIndex:0]
+      .target = self;
+  [menu insertItemWithTitle:@"Setup & Tools…" action:@selector(startTools) keyEquivalent:@"" atIndex:1]
       .target = self;
   self.status.menu = menu;
   [self watchBar:menu];

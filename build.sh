@@ -15,15 +15,17 @@ cat > "$app/Contents/Info.plist" <<'XML'
 <key>CFBundleIdentifier</key><string>local.ribbonbar.RibbonBar</string>
 <key>CFBundleName</key><string>RibbonBar</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>100</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>200</string>
+<key>CFBundleShortVersionString</key><string>2.0.0</string>
 <key>CFBundleIconFile</key><string>Ribbon.icns</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Find available time and upcoming meeting links when you ask.</string>
+<key>NSCalendarsUsageDescription</key><string>Find free time and meeting links on request.</string>
 </dict></plist>
 XML
-cp studio.html default.json optional.json catalog.json "$resources/"
+cp studio.html studio-tools.js default.json optional.json catalog.json "$resources/"
 ditto gallery "$resources/gallery"
-clang -arch arm64 -arch x86_64 -O2 -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit main.m -o "$app/Contents/MacOS/RibbonBar"
+clang -arch arm64 -arch x86_64 -O2 -framework CoreMedia -framework Carbon -framework EventKit -framework AVKit -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit main.m -o "$app/Contents/MacOS/RibbonBar"
 codesign --force -s - "$app"
 codesign --verify --strict --deep "$app"

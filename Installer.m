@@ -14,8 +14,10 @@ static BOOL valid(NSString *app) {
   if (![info[@"CFBundleIdentifier"] isEqual:identifier] ||
       ![files isExecutableFileAtPath:join(app, @"Contents/MacOS/RibbonBar")])
     return NO;
-  for (NSString *f in
-       @[ @"studio.html", @"default.json", @"optional.json", @"catalog.json", @"gallery/01.png" ]) {
+  for (NSString *f in @[
+         @"studio.html", @"studio-tools.js", @"default.json", @"optional.json", @"catalog.json",
+         @"gallery/01.png"
+       ]) {
     if (![files fileExistsAtPath:join(join(app, @"Contents/Resources"), f)])
       return NO;
   }

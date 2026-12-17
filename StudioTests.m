@@ -11,6 +11,8 @@
 }
 - (void)userContentController:(WKUserContentController *)controller
       didReceiveScriptMessage:(WKScriptMessage *)message {
+  if ([message.body isEqual:@"screenInfo"])
+    return;
   if (![message.body isEqual:@"load"])
     exit(2);
   NSDictionary *cfg = [self read:@"default.json"];
@@ -27,6 +29,14 @@
        "const saved=$('items').children.length;$('packs').click();const "
        "profileCount=$('items').children.length;$('items').querySelector('button').click();"
        "$('custom').click(); appPicked('Sample','/Applications/Sample.app');"
+       "for(const name of sections){openTools(name);if(!$('work').children.length)throw Error(name)}"
+       "const "
+       "x=JSON.stringify(shareData(['m1','a0','clock','user1']));if(checkShare(x).length!==2||x.includes('"
+       "app'))throw Error('privacy');"
+       "let "
+       "denied=false;try{checkShare(JSON.stringify({format:'RibbonBar/"
+       "2',buttons:[{id:'a0',width:1,color:null}]}))}catch(e){denied=true}if(!denied)throw Error('untrusted "
+       "action');"
        "return "
        "[count,saved,profileCount,Object.keys(c.pages).length,$('value').value,$('cards').children.length];";
   [self.view callAsyncJavaScript:script
@@ -35,7 +45,7 @@
                   inContentWorld:WKContentWorld.pageWorld
                completionHandler:^(id result, NSError *error) {
                  NSLog(@"Studio smoke test %@ %@", result, error ?: @"");
-                 if (![result isEqual:@[ @100, @1, @9, @40, @"/Applications/Sample.app", @78 ]])
+                 if (![result isEqual:@[ @100, @1, @9, @58, @"/Applications/Sample.app", @78 ]])
                    exit(1);
                  exit(0);
                }];
