@@ -20,12 +20,6 @@
 - (void)restoreVisibleBar {
   if (self.visible && !self.resting)
     [self show];
-  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
-    if (self.bar.visible) {
-      [DB setObject:NSDate.date.description forKey:@"connected"];
-      self.attempt = 0;
-    }
-  });
 }
 - (void)repairManually {
   self.visible = YES;
@@ -53,20 +47,14 @@
     }
     return;
   }
-  self.health.title = self.bar.visible ? @"RibbonBar active" : @"Waiting for display";
-  if (self.bar.visible)
-    self.attempt = 0;
-  else if (self.visible && OPT("reclaim") && now() - self.lastRepair > MIN(120, 4 + 10 * self.attempt)) {
-    self.attempt++;
-    [self refreshBar];
-  }
-
+  self.health.title = @"Touch Bar services running";
   self.missed = 0;
   if (change && self.visible && now() - self.lastRepair > 3)
     [self refreshBar];
 }
 - (void)rest:(NSNotification *)n {
   self.resting = YES;
+  if(self.onExit)[self baseStrip];
 }
 - (void)resume:(NSNotification *)n {
   self.resting = NO;
@@ -93,7 +81,7 @@
        ])
     [nc addObserver:self selector:@selector(resume:) name:s object:nil];
   [self checkHealth];
-  [NSTimer scheduledTimerWithTimeInterval:5
+  [NSTimer scheduledTimerWithTimeInterval:15
                                   repeats:YES
                                     block:^(NSTimer *t) {
                                       [self checkHealth];

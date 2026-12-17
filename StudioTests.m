@@ -16,36 +16,28 @@
   if (![message.body isEqual:@"load"])
     exit(2);
   NSDictionary *cfg = [self read:@"default.json"];
-  NSDictionary *args = @{
-    @"config" : cfg,
-    @"defaults" : cfg,
-    @"ideas" : [self read:@"catalog.json"],
-    @"packs" : [self read:@"optional.json"]
-  };
+  NSDictionary *args = @{@"config" : cfg, @"defaults" : cfg, @"packs" : [self read:@"optional.json"]};
   NSString *script =
-      @"init(config,defaults,ideas,packs);$('done').click();$('ideas').click();"
-       "const count=$('items').children.length; "
-       "$('items').querySelector('button').click();$('filter').value='Saved';items();"
-       "const saved=$('items').children.length;$('packs').click();const "
+      @"init(config,defaults,packs);$('switchPage').click();$('findPage').value='Capture';pageMatches();"
+       "$('results').firstChild.click();if(p!=='Capture'||$('jump').open)throw Error('search');"
+       "selectPage('Write',3);if(index!==3||p!=='Write')throw Error('edit');"
+       "$('behavior').click();if(!document.querySelector('#inspector input'))throw Error('preferences');"
+       "if(pathCost('m1')!==1)throw Error('route');"
+       "copyKey(c.pages.Write,c.pages.Write[3],3);if(c.actions[c.pages.Write[4]].alias!=='Write.Italic')"
+       "throw Error('fork');"
+       "if(!document.querySelector('.grip'))throw Error('handles');"
+       "showLooks();$('done').click();$('packs').click();const "
        "profileCount=$('items').children.length;$('items').querySelector('button').click();"
        "$('custom').click(); appPicked('Sample','/Applications/Sample.app');"
-       "for(const name of sections){openTools(name);if(!$('work').children.length)throw Error(name)}"
-       "const "
-       "x=JSON.stringify(shareData(['m1','a0','clock','user1']));if(checkShare(x).length!==2||x.includes('"
-       "app'))throw Error('privacy');"
-       "let "
-       "denied=false;try{checkShare(JSON.stringify({format:'RibbonBar/"
-       "2',buttons:[{id:'a0',width:1,color:null}]}))}catch(e){denied=true}if(!denied)throw Error('untrusted "
-       "action');"
        "return "
-       "[count,saved,profileCount,Object.keys(c.pages).length,$('value').value,$('cards').children.length];";
+       "[profileCount,Object.keys(c.pages).length,$('value').value,$('cards').children.length];";
   [self.view callAsyncJavaScript:script
                        arguments:args
                          inFrame:nil
                   inContentWorld:WKContentWorld.pageWorld
                completionHandler:^(id result, NSError *error) {
                  NSLog(@"Studio smoke test %@ %@", result, error ?: @"");
-                 if (![result isEqual:@[ @100, @1, @9, @58, @"/Applications/Sample.app", @78 ]])
+                 if (![result isEqual:@[ @9, @40, @"/Applications/Sample.app", @78 ]])
                    exit(1);
                  exit(0);
                }];

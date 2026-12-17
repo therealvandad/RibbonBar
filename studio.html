@@ -2,49 +2,81 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101116;color:#f8f9ff;font:14px -apple-system,sans-serif;color-scheme:dark}header,nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:18px 22px 10px}h1{font-size:21px;letter-spacing:-.7px;margin:0 auto 0 0}strong{color:#8cebd9}button,input,select{border:1px solid #373846;color:inherit;font:inherit;background:#21232e;border-radius:9px;padding:8px 11px;max-width:100%}button{cursor:pointer}button:hover{border-color:#ad90fe}button:disabled{opacity:.45}input[type=range]{accent-color:#b196ff;max-width:150px}input[type=color]{height:32px;width:50px;padding:2px}input[type=checkbox]{accent-color:#9574ee}.hot{background:#b89aff;color:#1b1031;font-weight:600}.sel{background:#312754;border-color:#ad90fe}nav{padding:8px 22px}#strip{margin:7px 22px;display:flex;background:black;padding:6px;border-radius:12px;min-height:52px;align-items:center;overflow-x:auto}#strip button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 2px;min-width:34px;border:0;height:36px}#strip .picked{outline:2px solid #8cebd9;outline-offset:-2px}main{display:grid;grid-template-columns:1.55fr 1fr;height:calc(100vh - 224px);min-height:300px;gap:12px;padding:8px 22px}aside,section{background:#191b24;border-radius:14px;padding:17px;overflow:auto}p,small,footer{color:#adb1c6;line-height:1.5}label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:6px}label input,label select{max-width:62%}h2{font-size:16px;margin:0 0 12px}h3{margin:16px 0 8px;font-size:13px;color:#bfadfc}footer{padding:3px 22px;font-size:12px}#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:7px;margin-top:12px}#items button{text-align:left;overflow-wrap:anywhere}#items small{display:block;font-size:11px}#items.list{display:block}#items.list div{padding:9px 0;border-bottom:1px solid #333542}#items.list button{float:right}#query{flex:1;min-width:100px}#note{color:#8cebd9}hr{border:0;border-bottom:1px solid #343646;margin:18px 0}#page{min-width:115px}#message{font-size:12px;color:#8cebd9}option{color:white}output{min-width:28px}
 #looks{position:fixed;inset:0;background:#0b0c10;z-index:5;overflow:auto;padding:0 32px 32px}#looks header{position:sticky;top:0;background:#0b0c10;z-index:1;padding:20px 0}#looks article{border-radius:16px;background:#15161e;padding:15px 20px;margin-bottom:12px;border:1px solid #252631}#looks article:hover{border-color:var(--ink)}#looks img{width:100%;display:block;background:black;border:8px solid black;border-radius:10px;margin-top:12px;box-sizing:border-box}#looks b{font-size:17px;color:var(--ink)}#looks small{margin-left:10px}#looks button{margin-left:auto}#looks span{color:#a7abbe}#looks h1{font-size:23px}#looks article button{color:var(--ink)}#looks article.active{border-color:var(--ink)}
-#tools{position:fixed;inset:0;background:#101116;z-index:10;overflow:auto;padding:0 24px 40px}#tools header{position:sticky;top:0;background:#101116;z-index:11}#work{margin:auto;max-width:940px;padding:24px}#work button{margin:4px}#work label{border-bottom:1px solid #30323b;padding:6px;min-height:36px}#work output{margin-left:auto;color:#8cebd9}#work h2{margin-top:22px}.lesson{height:36px;background:black;border-radius:20px;position:relative}.lesson b{display:block;width:22px;height:22px;position:absolute;left:45%;top:7px;background:#a990fa;border-radius:50%}.mock{display:flex;gap:4px;background:black;padding:3px}.mock input{min-width:0;padding:4px;text-align:center}#work input[type=text]{min-width:40%}#work p{color:#c8ccde}#tools[hidden]{display:none}
-@media print{body>*:not(#tools),#tools header,#tools nav,#tools button,#work>*:not(p):not(h2){display:none}#tools,#work{position:static;overflow:visible;background:white;color:black}#work p{color:black}}
+@media screen {
+:root{--accent:#94e2cd;--surface:#161b21;--line:#2a323c}
+body,#looks{background:#0d1015;color:#f0f3f6;font-size:13px}
+body>header,#looks header{background:#10141a;border-bottom:1px solid var(--line);padding:14px 22px}
+header h1{font-size:18px;font-weight:600;letter-spacing:-.4px}
+header h1 strong{color:var(--accent);margin-right:5px}
+button,input,select{background:#1b222a;border:1px solid #303944;border-radius:8px;padding:8px 11px;transition:background .14s,border-color .14s}
+button:hover:enabled{background:#28343d;border-color:#587581}
+button:active:enabled{background:#35434c}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.hot,button.hot:hover{background:var(--accent);border-color:transparent;color:#102522}
+button.sel,button[aria-pressed=true]{background:#203934;border-color:#416960;color:#bcf3e5}
+input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+body>nav{padding:12px 22px 4px}#page{min-width:150px;font-weight:600}
+#pos{min-width:40px;text-align:center;color:#acbdc8;font-variant-numeric:tabular-nums}
+#strip{padding:9px 10px;border:1px solid #28313a;border-radius:15px;margin:9px 22px 6px}
+#strip button{font-weight:550;border-radius:8px}
+#strip .picked{outline:1.5px solid var(--accent)}
+main{height:calc(100vh - 219px);grid-template-columns:minmax(0,1.52fr) minmax(350px,1fr);gap:16px}
+aside,section,#looks article{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+main>*>.row:first-child{border-bottom:1px solid var(--line);padding-bottom:12px}
+main>*>.row:first-child button:not(.sel){background:none;border-color:transparent;color:#b9c5d0}
+#query,#findPage{background:#0d1218}
+#items{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+#items:not(.list) button{padding:12px;min-height:57px;font-weight:550;line-height:1.3}
+#items small{margin-top:5px;font-weight:400;color:#93a5b6}
+#inspector h3,h3{color:#a7e4d7;font-weight:600;margin:18px 0 10px}
+#inspector label{min-height:24px;color:#d9e2e8}#inspector output{color:var(--accent)}
+#note,footer,p,small{color:#9eafbf}#note{font-size:12px}
+
+#looks article.active{border-color:var(--ink)}#looks header{margin:0 -22px 12px}
+#jump{padding:14px;width:min(470px,90vw);border-radius:20px;border:1px solid #394957;background:#161c23;color:white;box-shadow:0 20px 70px #0009}
+#jump::backdrop{background:#040608a8;backdrop-filter:blur(6px)}
+#findPage{width:100%;padding:13px;font-size:15px}
+#results{max-height:47vh;overflow:auto;padding-top:8px}
+#results button{width:100%;display:flex;align-items:center;justify-content:space-between;margin:2px 0;border:none;text-align:left;padding:9px 12px}
+#results small{font-size:11px}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}#items{max-height:42vh;overflow:auto}body>nav small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+}
+.grip{cursor:col-resize;position:absolute;top:3px;bottom:3px;width:10px;border-inline-end:2px solid #759b99;opacity:.5}.grip:hover{opacity:1}#inspector button{margin:2px}
 </style>
-<header><h1><strong>▥</strong> RibbonBar Studio</h1><span id=message></span><button id=workbench>Tools</button><button id=gallery>78 designs</button><button id=undo>Undo</button><button id=restore>Restore defaults</button><button class=hot id=apply>Apply to Touch Bar</button></header>
-<nav><select id=page></select><button id=create>+ Page</button><button id=dup>Duplicate</button><button id=prev>‹</button><span id=pos></span><button id=next>›</button><small>Drag to reorder · Select a key to edit</small></nav>
+<header><h1><strong>▥</strong> RibbonBar Studio</h1><span id=message></span><button id=gallery>78 designs</button><button id=undo>Undo</button><button id=restore>Restore defaults</button><button class=hot id=apply>Apply to Touch Bar</button></header>
+<dialog id=jump aria-label="Find a page"><input id=findPage type=search placeholder="Search pages or controls…" aria-label="Find a page or control"><div id=results></div></dialog>
+<nav><button id=switchPage title="Find a page or control">Search　⌘K</button><select id=page aria-label="Page"></select><button id=create>+ Page</button><button id=dup>Duplicate</button><button id=prev aria-label="Previous group">‹</button><span id=pos></span><button id=next aria-label="Next group">›</button><small>Drag keys to reorder · Drag an edge to resize</small></nav>
 <div id=strip></div>
-<main><section><div class=row><button id=library>Controls</button><button id=ideas>100 features</button><button id=packs>Profiles</button><button id=custom>+ Custom</button></div><p class=row><input placeholder="Find a control…" id=query><select id=filter></select></p><div id=note></div><div id=items></div></section>
+<main><section><div class=row><button id=library>Controls</button><button id=packs>Profiles</button><button id=custom>+ Custom</button></div><p class=row><input placeholder="Find a control…" id=query><select id=filter></select></p><div id=note></div><div id=items></div></section>
 <aside><div class=row><button id=key>Key</button><button id=style>Appearance</button><button id=behavior>Behavior</button></div><div id=inspector></div></aside></main>
 <footer>Shortcuts need Accessibility and the matching app. Text keys copy to the clipboard. Apply saves locally and opens this page.</footer>
-<div id=tools hidden><header><h1>RibbonBar Tools</h1><span id=toolMsg></span><button id=backEditor>Editor</button><button class=hot id=saveTools>Apply</button></header><nav id=toolsNav></nav><section id=work></section></div><div id=looks hidden><header><h1>78 designs</h1><span>Illustrative previews · click Use design to apply</span><button id=guideBtn>Setup & Tools</button><button id=done>Customize</button></header><div id=cards></div></div><script>
+<div id=looks hidden><header><h1>78 designs</h1><span>Illustrative previews · click Use design to apply</span><button id=done>Customize</button></header><div id=cards></div></div><script>
 const $=s=>document.getElementById(s), bridge=window.webkit.messageHandlers.studio, esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), opt=(v,x=v)=>'<option value="'+esc(v)+'">'+esc(x)+'</option>', clone=x=>JSON.parse(JSON.stringify(x));
-let c,d,all,p='Home',index=0,mode='library',panel='style',hist=[],drag;
-let profiles={};function init(config,defaults,ideas,packs){profiles=packs;c=config;c.favorites??=[];d=defaults;all=ideas;draw();tabs('library');showLooks()}
+let c,d,p='Home',index=0,mode='library',panel='style',hist=[],drag;
+let profiles={};function init(config,defaults,packs){profiles=packs;c=config;d=defaults;draw();tabs('library')}
 function before(){hist.push([clone(c),p,index]);if(hist.length>40)hist.shift();$('message').textContent='Unsaved changes';$('undo').disabled=false}
-function saved(){$('toolMsg').textContent=$('message').textContent='Saved on this Mac'}
+function saved(){$('message').textContent='Saved on this Mac'}
 function act(id,fn){$(id).onclick=fn}
 function draw(){
  $('page').innerHTML=Object.keys(c.pages).map(x=>opt(x)).join('');$('page').value=p;$('undo').disabled=!hist.length;
  const list=c.pages[p],limit=p==='Home'?16:c.limit;
  index=Math.max(0,Math.min(index,list.length-1));let start=Math.floor(index/limit)*limit;
  $('pos').textContent=(Math.floor(index/limit)+1)+' / '+Math.max(1,Math.ceil(list.length/limit));$('prev').disabled=start===0;$('next').disabled=start+limit>=list.length;
- let strip=$('strip');strip.style.filter=c.prefs?.mono?'grayscale(1)':'';strip.replaceChildren();strip.style.gap=c.gap+'px';strip.style.flexDirection=c.reverse?'row-reverse':'row';
+ let strip=$('strip');strip.replaceChildren();strip.style.gap=c.gap+'px';strip.style.flexDirection=c.reverse?'row-reverse':'row';
  list.slice(start,start+limit).forEach((id,j)=>{
- let a=c.actions[id],b=document.createElement('button'),i=start+j;b.textContent=a.label;b.title=showControlInfo(a);b.draggable=true;b.style.cssText='flex:'+a.w+';background:#'+(a.hex||c.themes[c.theme].split(' ')[a.color])+';border-radius:'+c.radius+'px;font-size:'+c.size+'px';
+ let a=c.actions[id],b=document.createElement('button'),i=start+j;b.textContent=a.label;b.title=a.label+' · '+a.kind;b.draggable=true;b.style.cssText='flex:'+a.w+';background:#'+(a.hex||(c.floating?'000000':c.themes[c.theme].split(' ')[a.color]))+';border-radius:'+c.radius+'px;font-size:'+c.size+'px';
  if(index===i)b.className='picked';b.onclick=()=>{index=i;panel='key';draw()};b.ondragstart=()=>drag=i;b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();if(drag==null)return;before();list.splice(i,0,list.splice(drag,1)[0]);drag=null;index=i;draw()};strip.append(b)
- });inspect()
+ });handles(strip,start);inspect()
 }
 function tabs(m){
- mode=m;for(let x of ['library','ideas','packs','custom'])$(x).className=m===x?'sel':'';
- $('query').parentElement.style.display=['custom','packs'].includes(m)?'none':'flex';$('query').value='';$('query').placeholder=m==='ideas'?'Find a feature or instruction':'Find a control…';
- $('filter').innerHTML=opt('','All')+(m==='ideas'?['Saved',...new Set(all.map(r=>r[1]))]:[...new Set(Object.values(c.actions).map(a=>a.kind))]).map(x=>opt(x)).join('');items()
+ mode=m;for(let x of ['library','packs','custom'])$(x).className=m===x?'sel':'';
+ $('query').parentElement.style.display=['custom','packs'].includes(m)?'none':'flex';$('query').value='';$('query').placeholder='Find a control…';
+ $('filter').innerHTML=opt('','All')+([...new Set(Object.values(c.actions).map(a=>a.kind))]).map(x=>opt(x)).join('');items()
 }
 function add(id){before();c.pages[p].push(id);index=c.pages[p].length-1;panel='key';draw()}
 function items(){
  let q=$('query').value.toLowerCase(),f=$('filter').value,box=$('items');box.className=mode==='library'?'':'list';box.replaceChildren();
- if(mode==='ideas'){
- let rows=all.filter(r=>(!f||(f==='Saved'?c.favorites.includes(r[0]):r[1]===f))&&r.join(' ').toLowerCase().includes(q));
- $('note').textContent=rows.length+' features · Save a favorite or open Tools.';
- for(let [id,g,t] of rows){
- let el=document.createElement('div'), saved=c.favorites.includes(id);
- el.innerHTML='<button aria-pressed="'+saved+'">'+(saved?'★ Saved':'☆ Save')+'</button><small>'+id+' / '+esc(g)+'</small><br>'+esc(t);
- let guide=document.createElement('button');guide.textContent='Tools';guide.onclick=()=>openTools(['Start','Layout','Touch','Access','Devices','Time','Start','Color','Privacy','Recovery'][Math.floor((id-1)/10)]);el.append(guide);let help=document.createElement('p');help.textContent=status;el.append(help);
- el.firstChild.onclick=()=>{before();c.favorites=saved?c.favorites.filter(x=>x!==id):[...c.favorites,id];items()};box.append(el)}return}
  if(mode==='packs'){
  $('note').textContent='Optional shortcut pages · Apply to save';
  for(let [name,v] of Object.entries(profiles)){
@@ -58,8 +90,8 @@ function items(){
  act('insert',()=>{let kind=$('kind').value,label=$('name').value.trim(),value=$('value').value;if(!label||!value||kind==='url'&&!/^https:\/\//.test(value)||['app','folder'].includes(kind)&&!value.startsWith('/')||kind==='app'&&!value.endsWith('.app')||kind==='key'&&!/^[cosx]*([a-z0-9]|return|esc|space|tab|up|down|left|right|F(5|9|10|11|12))$/.test(value)){ $('note').textContent='Check the label and value.';return}
  let id='user'+Date.now();c.actions[id]={kind,label,value,w:1.2,color:3,icon:''};add(id);tabs('library')});return}
  let rows=Object.entries(c.actions).filter(([id,a])=>(!f||a.kind===f)&&(id+' '+a.label+' '+a.kind).toLowerCase().includes(q));
- $('note').textContent=rows.length+' controls · '+pageFit();
- for(let [id,a] of rows){let b=document.createElement('button');b.innerHTML=esc(a.label)+'<small>'+esc(a.kind==='key'?id.split('.')[0]:a.kind)+'</small>';b.title=showControlInfo(a);b.onclick=()=>add(id);box.append(b)}
+ $('note').textContent=rows.length+' controls · '+'Click to add to '+p;
+ for(let [id,a] of rows){let b=document.createElement('button');b.innerHTML=esc(a.label)+'<small>'+esc(a.kind==='key'?id.split('.')[0]:a.kind)+'</small>';b.title=a.label+' · '+a.kind;b.draggable=true;b.ondragstart=()=>{drag=null;dragLibrary=id};b.ondragend=()=>dragLibrary=null;b.onclick=()=>add(id);box.append(b)}
 }
 function inspect(){
  let box=$('inspector');box.replaceChildren();for(let x of ['key','style','behavior'])$(x).className=panel===x?'sel':'';
@@ -70,23 +102,23 @@ function inspect(){
  if(type==='checkbox')e.checked=obj[key];else e.value=obj[key];e.onchange=()=>{before();let v=type==='checkbox'?e.checked:type==='range'||key==='theme'?Number(e.value):e.value;if(fn)fn(v);else obj[key]=v;draw()};row.append(e);box.append(row)}
  function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=()=>{before();fn();draw()};box.append(b)}
  if(panel==='style'){
- title('Palette');field('Theme',c,'theme','select',['Violet','Midnight','Amber','Phosphor','Mono','Persian','Synthwave','Parchment','Ocean','Copper','Candy','Bauhaus','Cockpit','Darkroom','Handheld','Mountain','Blueprint','Piano','Metro','Sunrise','Custom']);
+ title('Touch Bar');field('Compact pages and OLED Home',c,'floating','checkbox');field('Use Play key for assigned app pages on Home',c,'contextKey','checkbox');
+ tokenSettings(title,field);title('Palette');field('Theme',c,'theme','select',['Violet','Midnight','Amber','Phosphor','Mono','Persian','Synthwave','Parchment','Ocean','Copper','Candy','Bauhaus','Cockpit','Darkroom','Handheld','Mountain','Blueprint','Piano','Metro','Sunrise','Custom']);
  let colors=c.themes[c.theme].split(' ').map(x=>'#'+x);for(let i=0;i<5;i++){let e=document.createElement('input');e.type='color';e.value=colors[i];e.onchange=()=>{before();colors[i]=e.value;c.themes[c.theme]=colors.map(x=>x.slice(1)).join(' ');draw()};box.append(e)}
  title('Motion');field('Transition',c,'motion','select',['Ripple','Slide','Fade']);field('Speed',c,'speed','range',[.4,2,.1]);field('Reduce motion',c,'reduce','checkbox');
  title('Shape');field('Corner radius',c,'radius','range',[0,15,1]);field('Spacing',c,'gap','range',[1,9,1]);field('Type size',c,'size','range',[10,19,1]);field('Outline keys',c,'contrast','checkbox')
  }else if(panel==='behavior'){
- title('Pages');field('Launch page',c,'startup','select',Object.keys(c.pages));field('Keys per subpage',c,'limit','range',[5,13,1]);field('Reverse row',c,'reverse','checkbox');field('Focus minutes',c,'focus','range',[1,90,1]);field('Auto-switch by app',c,'auto','checkbox');title('App assignments');for(let id in c.profiles)field(id.split('.').pop(),c.profiles,id,'select',Object.keys(c.pages))
+ smartSettings(title,field,box);title('Pages');field('Launch page',c,'startup','select',Object.keys(c.pages));field('Keys per subpage',c,'limit','range',[5,13,1]);field('Reverse row',c,'reverse','checkbox');field('Focus minutes',c,'focus','range',[1,90,1]);field('Auto-switch by app',c,'auto','checkbox');title('App assignments');for(let id in c.profiles)field(id.split('.').pop(),c.profiles,id,'select',Object.keys(c.pages))
  }else{
  let list=c.pages[p],id=list[index],a=c.actions[id];if(!a){title('Add a control to get started');return}title(id+' · changes apply across pages');
- field('Label',a,'label','text');field('Width',a,'w','range',[.6,5,.1]);field('Color',{hex:'#'+(a.hex||c.themes[c.theme].split(' ')[a.color])},'hex','color',null,v=>a.hex=v.slice(1));button('Use theme',()=>delete a.hex);
+ field('Label',a,'label','text');field('Width',a,'w','range',[.6,5,.1]);field('Color',{hex:'#'+(a.hex||(c.floating?'000000':c.themes[c.theme].split(' ')[a.color]))},'hex','color',null,v=>a.hex=v.slice(1));button('Use theme',()=>delete a.hex);
  if(!['app','media'].includes(a.kind))field('SF Symbol',a,'icon','text');
- title('Position');button('←',()=>{if(index>0)list.splice(index-1,0,list.splice(index--,1)[0])});button('→',()=>{if(index<list.length-1)list.splice(index+1,0,list.splice(index++,1)[0])});button('Remove',()=>list.splice(index,1));button('Copy',()=>list.splice(index,0,id));
- title('Persistent keys · up to two');button(c.pins.includes(id)?'Unpin':'Pin',()=>{c.pins=c.pins.includes(id)?c.pins.filter(x=>x!==id):[...c.pins,id].slice(-2)});title('Pinned: '+c.pins.map(i=>c.actions[i].label).join(', '));
+ title('Position');button('←',()=>{if(index>0)list.splice(index-1,0,list.splice(index--,1)[0])});button('→',()=>{if(index<list.length-1)list.splice(index+1,0,list.splice(index++,1)[0])});button('Remove',()=>list.splice(index,1));button('Independent copy',()=>copyKey(list,id,index));editSymbol(box,a,id);
  if(a.kind==='key')title('Shortcut: '+a.value);if(a.kind==='shortcut')title('Apple Shortcut: '+a.value)
  }
 }
 for(let x of ['key','style','behavior'])act(x,()=>{panel=x;inspect()});
-for(let x of ['library','ideas','packs','custom'])act(x,()=>tabs(x));
+for(let x of ['library','packs','custom'])act(x,()=>tabs(x));
 $('query').oninput=$('filter').onchange=items;
 $('page').onchange=()=>{p=$('page').value;index=0;draw();items()};
 for(let x of ['create','dup'])act(x,()=>{let input=document.createElement('input');input.placeholder='New page name ↵';input.maxLength=18;input.onkeydown=e=>{if(e.key==='Escape')input.remove();let n=input.value.trim();if(e.key!=='Enter'||!n||n in c.pages||n==='hub')return;before();c.pages[n]=x==='dup'?[...c.pages[p]]:[];c.actions['@'+n]={kind:'page',label:n,value:n,w:1,icon:'',color:1};p=n;index=0;input.remove();draw();tabs('library')};$('page').after(input);input.focus()});
@@ -99,11 +131,43 @@ function showLooks(){
  [...c.looks.keys()].sort((a,b)=>(a<36)-(b<36)||(a<28)-(b<28)||(a<20)-(b<20)).forEach(i=>{let l=c.looks[i];
  let el=document.createElement('article'),n=String(i+1).padStart(2,'0');el.style.setProperty('--ink','#'+l.accent);if(i===c.look)el.className='active';
  el.innerHTML='<div class=row><b>'+n+'　'+esc(l.name)+'</b><small>'+esc(l.motion)+'　·　'+esc(l.desc)+'</small><button>'+(c.look===i?'Selected':'Use design')+'</button></div><img src="gallery/'+n+'.png" alt="'+esc(l.name)+'">';
- el.querySelector('button').onclick=()=>{before();p='Home';index=0;c.look=i;c.theme=20;c.pages.Home=[...l.keys];c.gap=l.gap;c.radius=l.radius;c.motion=[11,18,23,25].includes(i)?'Slide':i===4?'Fade':'Ripple';draw();items();bridge.postMessage({cfg:c,page:p});showLooks()};$('cards').append(el)
+ el.querySelector('button').onclick=()=>{before();p='Home';index=0;c.look=i;c.floating=false;c.theme=20;c.pages.Home=[...l.keys];c.gap=l.gap;c.radius=l.radius;c.motion=[11,18,23,25].includes(i)?'Slide':i===4?'Fade':'Ripple';draw();items();bridge.postMessage({cfg:c,page:p});showLooks()};$('cards').append(el)
  })
 }
-act('guideBtn',()=>openTools('Start'));act('gallery',showLooks);act('done',()=>{$('looks').hidden=true});
-document.onkeydown=e=>{if(e.key==='Escape'){$('looks').hidden=true;$('tools').hidden=true}};
+act('gallery',showLooks);act('done',()=>{$('looks').hidden=true});
+function selectPage(name,position=0){
+ if(!Object.hasOwn(c.pages,name))return
+ $('jump').close();$('looks').hidden=true
+ p=name;index=position;panel='style';draw();tabs('library')
+}
+function pageMatches(){
+ const q=$('findPage').value.toLowerCase().trim(), box=$('results')
+ box.replaceChildren()
+ const rows=Object.entries(c.pages).map(([name,ids])=>{
+   const direct=name.toLowerCase().includes(q)
+   const pos=direct?0:ids.findIndex(id=>c.actions[id]?.label.toLowerCase().includes(q))
+   return {name,pos,direct,sub:direct?ids.length+' controls':c.actions[ids[pos]]?.label}
+ }).filter(r=>r.pos>=0).sort((a,b)=>Number(b.direct)-Number(a.direct))
+ rows.forEach(({name,pos,sub},i)=>{
+   const b=document.createElement('button'),small=document.createElement('small')
+   b.textContent=name;small.textContent=sub;b.append(small);b.onclick=()=>selectPage(name,pos)
+   if(!i)b.className='sel'
+   box.append(b)
+ })
+ if(!rows.length)box.textContent='No matching pages or controls'
+ box.scrollTop=0
+}
+act('switchPage',()=>{$('findPage').value='';pageMatches();$('jump').showModal();$('findPage').focus()})
+$('findPage').oninput=pageMatches
+$('jump').onkeydown=e=>{
+ const buttons=[...$('results').children],i=buttons.indexOf(document.activeElement)
+ if(e.key==='Enter'&&i<0){e.preventDefault();buttons[0]?.click()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){
+  e.preventDefault();const next=i+(e.key==='ArrowDown'?1:-1)
+  if(next<0)$('findPage').focus();else buttons[next]?.focus()
+ }
+}
+document.onkeydown=e=>{if($('jump').open)return;if(e.metaKey&&e.key.toLowerCase()==='k'){e.preventDefault();$('switchPage').click()}if(e.key==='Escape'){$('looks').hidden=true}};
 function appPicked(label,value){if(mode!=='custom')return;$('kind').value='app';$('kind').onchange();$('name').value=label;$('value').value=value}
-</script><script src='studio-tools.js'></script><script>bridge.postMessage('load')
+</script><script src='smart.js'></script><script>bridge.postMessage('load')
 </script>

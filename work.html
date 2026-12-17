@@ -1,0 +1,181 @@
+<!doctype html><meta charset="utf-8" /><meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:"
+/><title>RibbonBar Workspace</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    color: #eaeff5;
+    background: #0d1116;
+    font:
+      14px -apple-system,
+      sans-serif;
+    color-scheme: dark;
+  }
+  header,
+  nav,
+  footer,
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #29313a;
+  }
+  strong {
+    font-size: 17px;
+    margin-right: auto;
+  }
+  button,
+  select,
+  input {
+    font: inherit;
+    color: inherit;
+    background: #1a222b;
+    border: 1px solid #33404d;
+    border-radius: 9px;
+    padding: 8px 12px;
+  }
+  button:hover,
+  button.on {
+    color: #9cf4d7;
+    border-color: #528578;
+    background: #183830;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.42;
+  }
+  input[type='range'] {
+    accent-color: #98e6cf;
+  }
+  main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 24px 96px;
+  }
+  textarea,
+  article {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 20px;
+    border: 1px solid #303d4b;
+    border-radius: 16px;
+    background: #141a21;
+    color: inherit;
+    font: 17px/1.6 -apple-system;
+    resize: vertical;
+    min-height: 145px;
+  }
+  #draft {
+    height: 51vh;
+  }
+  footer {
+    background: black;
+    position: fixed;
+    inset: auto 0 0;
+    padding: 12px 18px;
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  footer button {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+  footer img {
+    height: 23px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  footer input {
+    min-width: 80px;
+    flex: 2;
+  }
+  small,
+  p {
+    color: #a7bacb;
+  }
+  h1 {
+    font-size: 21px;
+    font-weight: 550;
+    margin: 0 0 12px;
+  }
+  canvas,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 58vh;
+    margin: 12px auto;
+    border-radius: 10px;
+    touch-action: none;
+  }
+  #deck {
+    position: relative;
+    height: 66vh;
+    display: grid;
+    place-items: center;
+    background: black;
+  }
+  #deck img {
+    max-width: 100%;
+    max-height: 65vh;
+  }
+  #laser {
+    width: 12px;
+    height: 12px;
+    background: #ff675b;
+    box-shadow: 0 0 14px red;
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  #deck:fullscreen {
+    height: 100vh;
+  }
+  #deck:fullscreen img {
+    max-height: 100vh;
+  }
+  #answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  input[type='file'] {
+    max-width: 260px;
+  }
+  #msg {
+    color: #a1e9cf;
+  }
+  #heading {
+    font-weight: 600;
+  }
+  body.hide header,
+  body.hide footer {
+    display: none;
+  }
+  .hide main {
+    padding: 0;
+  }
+</style>
+<header>
+  <strong>RibbonBar</strong>
+  <nav></nav>
+</header>
+<main>
+  <div id="msg"></div>
+  <div id="content"></div>
+</main>
+<footer></footer>
+<script src="work.js"></script>

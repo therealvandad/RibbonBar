@@ -1,0 +1,336 @@
+let pendingDrop, dragLibrary
+function proposeDrop(id, slot) {
+  const token = String(Date.now())
+  pendingDrop = { id, slot, page: p, token }
+  $('message').textContent = 'Confirm placement on the Touch Bar'
+  bridge.postMessage({ previewKey: c.actions[id].label, page: p, slot, token })
+}
+function acceptDrop(token) {
+  const pending = pendingDrop
+  if (!pending || pending.token !== token || p !== pending.page || !c.actions[pending.id]) return
+  before()
+  c.pages[p].splice(pending.slot, 0, pending.id)
+  index = pending.slot
+  pendingDrop = null
+  panel = 'key'
+  draw()
+}
+function copyKey(list, id, i) {
+  const next = 'copy' + Date.now()
+  c.actions[next] = { ...clone(c.actions[id]), alias: c.actions[id].alias || id }
+  list.splice(i + 1, 0, next)
+  index = i + 1
+}
+function handles(strip, start) {
+  const keys = [...strip.children]
+  keys.forEach((b, j) => {
+    b.ondragend = () => {
+      drag = dragLibrary = null
+    }
+    const drop = b.ondrop
+    b.ondrop = (e) => {
+      if (dragLibrary) {
+        e.preventDefault()
+        proposeDrop(dragLibrary, start + j)
+        dragLibrary = null
+      } else drop(e)
+    }
+    if (j === keys.length - 1) return
+    b.style.position = 'relative'
+    const grip = document.createElement('span')
+    grip.className = 'grip'
+    grip.style[c.reverse ? 'left' : 'right'] = '0'
+    grip.title = 'Resize adjacent keys'
+    grip.draggable = false
+    grip.onclick = (e) => e.stopPropagation()
+    grip.onpointerdown = (e) => {
+      e.preventDefault()
+      e.stopPropagation()
+      const next = keys[j + 1],
+        list = c.pages[p],
+        a = c.actions[list[start + j]],
+        z = c.actions[list[start + j + 1]]
+      if (a === z) {
+        $('message').textContent = 'Make an independent copy first'
+        return
+      }
+      before()
+      b.draggable = false
+      grip.setPointerCapture(e.pointerId)
+      const from = e.clientX,
+        w = a.w,
+        sum = w + z.w,
+        pixels = b.offsetWidth + next.offsetWidth
+      grip.onpointermove = (ev) => {
+        const newW = Math.max(
+          0.5,
+          Math.min(sum - 0.5, w + ((ev.clientX - from) * (c.reverse ? -1 : 1) * sum) / pixels),
+        )
+        a.w = +newW.toFixed(2)
+        z.w = +(sum - a.w).toFixed(2)
+        b.style.flex = a.w
+        next.style.flex = z.w
+      }
+      grip.onlostpointercapture = () => draw()
+    }
+    b.append(grip)
+  })
+}
+function pathCost(id) {
+  const order = Object.keys(c.pages).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  const costs = new Map(
+    order.map((name, i) => [
+      name,
+      (c.floating ? 3 : 2) +
+        Math.min(Math.floor(i / c.limit), Math.ceil(order.length / c.limit) - Math.floor(i / c.limit)),
+    ]),
+  )
+  costs.set('Home', 0)
+  if (c.floating)
+    for (const name of ['Launch', 'Windows', 'Capture', 'Focus']) if (costs.has(name)) costs.set(name, 2)
+  let result = Infinity
+  for (let iteration = 0; iteration <= order.length; iteration++) {
+    let changed = false
+    for (const [name, base] of costs) {
+      const keys = c.pages[name],
+        limit = name === 'Home' ? 16 : c.limit,
+        pages = Math.ceil(keys.length / limit)
+      keys.forEach((key, i) => {
+        const j = Math.floor(i / limit),
+          cost = base + 1 + Math.min(j, pages - j),
+          a = c.actions[key]
+        if (key === id) result = Math.min(result, cost)
+        if (a?.kind === 'page' && cost < costs.get(a.value)) {
+          costs.set(a.value, cost)
+          changed = true
+        }
+      })
+    }
+    if (!changed) break
+  }
+  return result
+}
+function editSymbol(box, a, id) {
+  let input = document.createElement('input'),
+    matches = document.createElement('div')
+  input.placeholder = 'Find a symbol by meaning'
+  const symbols = {
+    'listen music audio sound': 'headphones',
+    'organize sort files': 'folder',
+    'write edit': 'pencil',
+    'photo camera': 'camera',
+    'save download': 'square.and.arrow.down',
+    'share send': 'paperplane',
+    'think ai assistant': 'sparkles',
+    'day light': 'sun.max',
+    'night focus': 'moon',
+    'favorite love': 'heart',
+    'work job': 'briefcase',
+    'window app': 'macwindow',
+    'time date': 'clock',
+    'add new': 'plus',
+    'tools options': 'gearshape',
+    'task done': 'checkmark.circle',
+    'chat message': 'bubble.left',
+    'search find': 'magnifyingglass',
+    'help info': 'questionmark.circle',
+    'video movie': 'film',
+    'microphone record': 'mic',
+    'home start': 'house',
+  }
+  input.oninput = () => {
+    matches.replaceChildren()
+    if (!input.value.trim()) return
+    for (const [words, sym] of Object.entries(symbols))
+      if ((words + ' ' + sym).includes(input.value.toLowerCase())) {
+        const b = document.createElement('button')
+        b.textContent = sym
+        b.onclick = () => {
+          before()
+          a.icon = sym
+          draw()
+        }
+        matches.append(b)
+      }
+  }
+  box.append(input, matches)
+  const n = pathCost(id),
+    hint = document.createElement('p')
+  hint.textContent = Number.isFinite(n)
+    ? n + ' taps from Home' + (n > 1 ? ' · Place on Home for one tap' : ' · Shortest route')
+    : 'Add to a page first'
+  box.append(hint)
+}
+function smartSettings(title, field, box) {
+  const s = c.smart
+  title('Smart tools')
+  for (const [k, l] of Object.entries({
+    autoContext: 'Show the relevant icon in the grid slot',
+    autoReturn: 'Exit workspace controls when changing apps',
+    suggest: 'Prioritize the relevant tool',
+    ai: 'On-device assistant',
+    returnSpot: 'Return to the same group',
+    doubleTitle: 'Double-tap page title',
+    command: 'Show shortcuts with Command',
+    freeze: 'Keep keys still during touch',
+    continuous: 'Drag Home meters',
+    undo: 'Undo adjustments',
+    accents: 'Hold vowels in Editor',
+    spell: 'Editor spelling checks',
+    connected: 'Keep shared keys still',
+    swipe: 'Preview adjacent pages',
+    roll: 'Roll changing digits',
+  }))
+    field(l, s, k, 'checkbox')
+  const edit = document.createElement('button')
+  edit.textContent = 'Customize last workspace row'
+  edit.onclick = () => bridge.postMessage('positions')
+  const area = document.createElement('div')
+  area.id = 'positions'
+  box.append(edit, area)
+  const reset = document.createElement('button')
+  reset.textContent = 'Reset workspace rows'
+  reset.onclick = () => {
+    before()
+    s.overrides = {}
+    draw()
+  }
+  box.append(reset)
+  title('One-use shortcuts after the tools')
+  const pool = Object.entries(c.actions)
+    .filter(([id, a]) => ['key', 'media'].includes(a.kind))
+    .map(([id]) => id)
+  for (let i = 0; i < 5; i++) field('Slot ' + (i + 1), s.oneShot, i, 'select', ['', ...pool])
+  title('Touch and timing')
+  for (const [key, label, min, max, step] of [
+    ['hold', 'Grid and vowel hold (seconds)', 0.25, 1, 0.05],
+    ['doubleTime', 'Double tap (seconds)', 0.15, 0.6, 0.05],
+    ['ticks', 'Word and frame ticks', 8, 80, 1],
+    ['undoSeconds', 'Undo window (seconds)', 2, 15, 1],
+    ['lock', 'Cleaning time (seconds)', 5, 90, 5],
+    ['textSize', 'Editor type size', 12, 32, 1],
+    ['mixMax', 'Mix ceiling %', 5, 100, 5],
+    ['micTime', 'Mic timeout (seconds)', 15, 300, 15],
+    ['frame', 'Screenshot scale %', 20, 100, 5],
+    ['shotTime', 'Capture shelf (seconds)', 5, 60, 1],
+    ['pointerY', 'Pointer height %', 5, 95, 5],
+    ['pace', 'Target seconds per slide', 5, 300, 5],
+    ['split', 'Left window %', 20, 80, 5],
+  ])
+    field(label, s, key, 'range', [min, max, step])
+  title('Tool order · drag to rearrange')
+  const list = document.createElement('div')
+  box.append(list)
+  let moving
+  for (const tool of d.smart.tools
+    .slice()
+    .sort(
+      (a, b) =>
+        (s.tools.includes(a) ? s.tools.indexOf(a) : 99) - (s.tools.includes(b) ? s.tools.indexOf(b) : 99),
+    )) {
+    const b = document.createElement('button')
+    b.textContent = tool
+    b.draggable = true
+    b.className = s.tools.includes(tool) ? 'sel' : ''
+    b.ondragstart = () => (moving = tool)
+    b.ondragover = (e) => e.preventDefault()
+    b.ondrop = (e) => {
+      e.preventDefault()
+      if (!moving || moving === tool) return
+      before()
+      s.tools = s.tools.filter((t) => t !== moving)
+      s.tools.splice(s.tools.includes(tool) ? s.tools.indexOf(tool) : s.tools.length, 0, moving)
+      moving = null
+      draw()
+    }
+    b.onclick = () => {
+      before()
+      s.tools = s.tools.includes(tool) ? s.tools.filter((t) => t !== tool) : [...s.tools, tool]
+      draw()
+    }
+    list.append(b)
+  }
+  title('Preferred tool by app')
+  for (const bundle of new Set([...Object.keys(c.profiles), ...Object.keys(s.assignments)]))
+    field(bundle.split('.').pop(), s.assignments, bundle, 'select', ['', ...d.smart.tools])
+  const add = document.createElement('input')
+  add.placeholder = 'App bundle ID, then Return'
+  add.onkeydown = (e) => {
+    if (e.key === 'Enter' && /^[\w-]+(\.[\w-]+)+$/.test(add.value)) {
+      before()
+      s.assignments[add.value] = ''
+      draw()
+    }
+  }
+  box.append(add)
+  title('Window pair · bundle IDs')
+  field('Left', s, 'leftApp', 'text')
+  field('Right', s, 'rightApp', 'text')
+  title('Local AI prompts')
+  for (const k of Object.keys(s.prompts)) field(k, s.prompts, k, 'text')
+}
+function tokenSettings(title, field) {
+  let s = c.smart
+  title('Consistent styles')
+  field('Use shared styles', s, 'tokens', 'checkbox')
+  if (!s.tokens) return
+  for (let [k, label] of [
+    ['nav', 'Navigation'],
+    ['act', 'Action'],
+    ['read', 'Reading'],
+  ]) {
+    field(
+      label + ' tint',
+      { value: '#' + s[k].color },
+      'value',
+      'color',
+      null,
+      (v) => (s[k].color = v.slice(1)),
+    )
+    field(label + ' size', s[k], 'size', 'range', [10, 18, 1])
+    field(label + ' bold', s[k], 'bold', 'checkbox')
+  }
+}
+function positions(name, slots) {
+  const area = $('positions')
+  if (!area) return
+  area.replaceChildren()
+  const h = document.createElement('p')
+  h.textContent = slots.length
+    ? 'Last row in ' + name + ' · changes apply when you reopen the tool.'
+    : 'Open a workspace tool first, then return to Studio.'
+  area.append(h)
+  slots.forEach(({ id, label }) => {
+    const row = document.createElement('label')
+    row.textContent = label
+    const prefs = c.smart.overrides[id] || {}
+    for (const type of ['checkbox', 'range', 'color']) {
+      const el = document.createElement('input')
+      el.type = type
+      if (type === 'range') {
+        el.min = 0.5
+        el.max = 2.5
+        el.step = 0.1
+        el.value = prefs.scale || 1
+        el.title = 'Relative width'
+      }
+      if (type === 'checkbox') {
+        el.checked = !prefs.hide
+        el.title = 'Show this position'
+      }
+      if (type === 'color') {
+        el.value = '#' + (prefs.color || 'A9C6FF')
+        el.title = 'Tint'
+      }
+      el.onchange = () => {
+        before()
+        const entry = (c.smart.overrides[id] ??= {})
+        if (type === 'checkbox') entry.hide = !el.checked
+        if (type === 'range') entry.scale = Number(el.value)
+        if (type === 'color') entry.color = el.value.slice(1)
+      }
+      row.append(el)
+    }
+    area.append(row)
+  })
+}

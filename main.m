@@ -53,10 +53,7 @@ static void (*closeBox)(BOOL);
 - (void)applicationWillTerminate:(NSNotification *)n {
   if (!self.bar)
     return;
-  if (self.undoAudio)
-    [self restoreAudio];
-  if (self.undoLight)
-    [self syncLevel:YES value:self.oldLight];
+  [self endTransient];
   [self hide];
   presence((__bridge CFStringRef)key, NO);
   [NSTouchBarItem removeSystemTrayItem:self.tray];
@@ -85,8 +82,8 @@ static void (*closeBox)(BOOL);
   presence = dlsym(RTLD_DEFAULT, "DFRElementSetControlStripPresenceForIdentifier");
   closeBox = dlsym(RTLD_DEFAULT, "DFRSystemModalShowsCloseBoxWhenFrontMost");
   if (!presence || !closeBox ||
-      ![NSTouchBar respondsToSelector:@selector(presentSystemModalTouchBar:
-                                                                 placement:systemTrayItemIdentifier:)]) {
+      ![NSTouchBar
+          respondsToSelector:@selector(presentSystemModalTouchBar:placement:systemTrayItemIdentifier:)]) {
     [NSApp terminate:nil];
     return;
   }
@@ -95,22 +92,13 @@ static void (*closeBox)(BOOL);
                             accessibilityDescription:@"RibbonBar"];
   self.status.button.image = logo;
   NSMenu *menu = [NSMenu new];
-  for (NSString *label in
-       @[ @"Show RibbonBar", @"Mirror & Keyboard…", @"Safe Mode", @"Stop Automations", @"Quit RibbonBar" ]) {
-    SEL op = [label hasPrefix:@"Quit"]     ? @selector(terminate:)
-             : [label hasPrefix:@"Mirror"] ? @selector(mirrorOpen)
-             : [label hasPrefix:@"Safe"]   ? @selector(safeStart)
-             : [label hasPrefix:@"Stop"]   ? @selector(stopAll)
-                                           : @selector(show);
-    [menu addItemWithTitle:label action:op keyEquivalent:@""].target =
-        [label hasPrefix:@"Quit"] ? (id)NSApp : self;
-  }
+  [menu addItemWithTitle:@"Show RibbonBar" action:@selector(show) keyEquivalent:@""].target = self;
+  [menu addItemWithTitle:@"Quit RibbonBar" action:@selector(terminate:) keyEquivalent:@""].target = NSApp;
   [menu insertItemWithTitle:@"Customize RibbonBar…" action:@selector(studioOpen) keyEquivalent:@"" atIndex:0]
-      .target = self;
-  [menu insertItemWithTitle:@"Setup & Tools…" action:@selector(startTools) keyEquivalent:@"" atIndex:1]
       .target = self;
   self.status.menu = menu;
   [self watchBar:menu];
+  [self registerSmart];
   self.tray = [[NSCustomTouchBarItem alloc] initWithIdentifier:key];
   self.tray.view = [NSButton buttonWithImage:logo target:self action:@selector(show)];
   [NSTouchBarItem addSystemTrayItem:self.tray];

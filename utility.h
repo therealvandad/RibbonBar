@@ -6,7 +6,7 @@
   NSPasteboard *p = NSPasteboard.generalPasteboard;
   [p clearContents];
   [p setString:s forType:NSPasteboardTypeString];
-  [self success];
+  [self flash:@"Copied"];
 }
 - (void)utility:(int)n {
   NSDate *date = NSDate.date;
@@ -209,10 +209,6 @@
   });
 }
 - (void)advanced:(NSString *)u {
-  if (EQ(@"safe")) {
-    [self go:@"Sound"];
-    return;
-  }
   if (EQ(@"relink")) {
     [self repairManually];
     return;
@@ -226,7 +222,6 @@
     return;
   }
   if (EQ(@"stash")) {
-    self.expiry = NUM("clipMinutes") ? now() + 60 * NUM("clipMinutes") : 0;
     self.savedClip = [NSPasteboard.generalPasteboard stringForType:NSPasteboardTypeString];
     [self flash:self.savedClip ? @"Kept in RAM" : @"No text"];
     return;

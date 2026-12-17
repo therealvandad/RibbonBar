@@ -14,8 +14,10 @@ static BOOL valid(NSString *app) {
   if (![info[@"CFBundleIdentifier"] isEqual:identifier] ||
       ![files isExecutableFileAtPath:join(app, @"Contents/MacOS/RibbonBar")])
     return NO;
+  if (![files isExecutableFileAtPath:join(app, @"Contents/Helpers/Ask")])
+    return NO;
   for (NSString *f in @[
-         @"studio.html", @"studio-tools.js", @"default.json", @"optional.json", @"catalog.json",
+         @"work.html", @"work.js", @"smart.js", @"studio.html", @"default.json", @"optional.json",
          @"gallery/01.png"
        ]) {
     if (![files fileExistsAtPath:join(join(app, @"Contents/Resources"), f)])
@@ -101,8 +103,9 @@ int main() {
     NSString *payload = join(NSBundle.mainBundle.bundlePath, @"Contents/Helpers/RibbonBar.app");
     NSAlert *a = [NSAlert new];
     a.messageText = update ? @"Update RibbonBar" : @"Install RibbonBar";
-    a.informativeText = @"For a MacBook Pro with a Touch Bar. Installs in your personal Applications folder "
-                        @"and keeps existing settings. No administrator password is needed.";
+    a.informativeText =
+        @"For a MacBook Pro with a Touch Bar. Installs in your personal Applications folder "
+        @"and migrates compatible settings. On-device AI requires Apple silicon and macOS 26 or newer.";
     NSButton *option = [NSButton checkboxWithTitle:login ? @"Login startup already configured"
                                                          : @"Start at login and recover after a crash"
                                             target:nil
@@ -126,8 +129,9 @@ int main() {
     }
     NSAlert *done = [NSAlert new];
     done.messageText = @"RibbonBar is ready";
-    done.informativeText = @"Look for the divided rectangle in the menu bar. Choose Customize RibbonBar to "
-                           @"pick a design or add apps. Login changes take effect at your next sign-in.";
+    done.informativeText =
+        @"Look for the divided rectangle in the menu bar. Choose Customize RibbonBar to "
+        @"choose controls. Hold the grid for Smart tools. Login changes take effect at the next sign-in.";
     [done addButtonWithTitle:@"Open RibbonBar"];
     [done addButtonWithTitle:@"Done"];
     if ([done runModal] == NSAlertFirstButtonReturn &&

@@ -121,10 +121,24 @@ static void art(NSString *s, double t, double w, NSColor *c) {
 #undef AL
 }
 @interface Rail : NSSliderCell
+@property BOOL precise;
 @property NSColor *tint;
 @end
 @implementation Rail
 - (void)drawBarInside:(NSRect)f flipped:(BOOL)flip {
+  if (self.precise) {
+    double percent = (self.doubleValue - self.minValue) / MAX(.001, self.maxValue - self.minValue);
+    int ticks = MAX(8, floor(f.size.width / 6));
+    for (int i = 0; i < ticks; i++) {
+      CGFloat height = i % 5 == 0 ? 13 : 7;
+      CGFloat x = NSMinX(f) + (i + .5) * NSWidth(f) / ticks;
+      [(i + .5 <= percent * ticks ? self.tint : [NSColor colorWithWhite:.25 alpha:1]) setFill];
+      [[NSBezierPath bezierPathWithRoundedRect:NSMakeRect(x - 1, NSMidY(f) - height / 2, 2, height)
+                                       xRadius:1
+                                       yRadius:1] fill];
+    }
+    return;
+  }
   f.origin.y = NSMidY(f) - 1.75;
   f.size.height = 3.5;
   [[NSColor colorWithWhite:.21 alpha:1] setFill];
@@ -134,6 +148,15 @@ static void art(NSString *s, double t, double w, NSColor *c) {
   [[NSBezierPath bezierPathWithRoundedRect:f xRadius:2 yRadius:2] fill];
 }
 - (void)drawKnob:(NSRect)f {
+  if (self.precise) {
+    [NSColor.blackColor setFill];
+    NSRectFill(NSMakeRect(NSMidX(f) - 4, NSMidY(f) - 10, 8, 20));
+    [NSColor.whiteColor setFill];
+    [[NSBezierPath bezierPathWithRoundedRect:NSMakeRect(NSMidX(f) - 2, NSMidY(f) - 10, 4, 20)
+                                     xRadius:2
+                                     yRadius:2] fill];
+    return;
+  }
   disc(NSMidX(f), NSMidY(f), 6, [self.tint colorWithAlphaComponent:.3]);
   disc(NSMidX(f), NSMidY(f), 3.7, NSColor.whiteColor);
 }

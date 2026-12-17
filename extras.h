@@ -70,7 +70,7 @@ static void powerInfo(NSMutableDictionary *v) {
   id charge = CFBridgingRelease(IORegistryEntryCreateCFProperty(s, CFSTR("IsCharging"), NULL, 0));
   id ac = CFBridgingRelease(IORegistryEntryCreateCFProperty(s, CFSTR("ExternalConnected"), NULL, 0));
   v[@"live8"] = [NSString stringWithFormat:@"%@ cycles", cycles ?: @"—"];
-  v[@"live9"] = [charge boolValue] ? @"Charging" : [ac boolValue] ? @"Plugged • idle" : @"Unplugged";
+  v[@"live9"] = [charge boolValue] ? @"Charging" : @"Not charging";
   v[@"live10"] = [ac boolValue] ? @"Plugged in" : @"Battery power";
   IOObjectRelease(s);
 }

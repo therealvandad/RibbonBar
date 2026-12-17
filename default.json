@@ -1926,7 +1926,7 @@
       "value": "",
       "icon": "",
       "color": 4,
-      "w": 2
+      "w": 1.6
     },
     "live9": {
       "label": "Charging",
@@ -1934,7 +1934,7 @@
       "value": "",
       "icon": "",
       "color": 4,
-      "w": 2
+      "w": 1.6
     },
     "live10": {
       "label": "Power",
@@ -1942,7 +1942,7 @@
       "value": "",
       "icon": "",
       "color": 4,
-      "w": 2
+      "w": 1.6
     },
     "live11": {
       "label": "CPU graph",
@@ -3272,14 +3272,6 @@
       "color": 3,
       "icon": ""
     },
-    "safe": {
-      "label": "Safe mode",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
     "relink": {
       "label": "Reconnect",
       "kind": "utility",
@@ -3512,954 +3504,132 @@
       "color": 0,
       "icon": ""
     },
-    "welcome": {
-      "label": "Guide",
-      "kind": "plus",
-      "value": "",
+    "tool.AI": {
+      "label": "AI",
+      "value": "AI",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 1,
-      "icon": ""
+      "color": 1
     },
-    "tapTest": {
-      "label": "Test strip",
-      "kind": "plus",
-      "value": "",
+    "tool.Editor": {
+      "label": "Editor",
+      "value": "Editor",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 2,
-      "icon": ""
+      "color": 1
     },
-    "mirror": {
-      "label": "Mirror",
-      "kind": "plus",
-      "value": "",
+    "tool.Windows": {
+      "label": "Windows",
+      "value": "Windows",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 3,
-      "icon": ""
+      "color": 1
     },
-    "starter": {
-      "label": "Starter",
-      "kind": "plus",
-      "value": "",
+    "tool.Files": {
+      "label": "Files",
+      "value": "Files",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 4,
-      "icon": ""
+      "color": 1
     },
-    "large": {
-      "label": "Large",
-      "kind": "plus",
-      "value": "",
+    "tool.Index": {
+      "label": "Index",
+      "value": "Index",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 1,
-      "icon": ""
+      "color": 1
     },
-    "@Start": {
-      "label": "Start",
-      "kind": "page",
-      "value": "Start",
+    "tool.Browse": {
+      "label": "Browse",
+      "value": "Browse",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 1,
-      "icon": ""
+      "color": 1
     },
-    "outputs": {
-      "label": "Output",
-      "kind": "plus",
-      "value": "",
+    "tool.Capture": {
+      "label": "Capture",
+      "value": "Capture",
+      "kind": "smart",
+      "icon": "",
       "w": 1,
-      "color": 1,
-      "icon": ""
+      "color": 1
     },
-    "microphone": {
+    "tool.Words": {
+      "label": "Words",
+      "value": "Words",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Mix": {
+      "label": "Mix",
+      "value": "Mix",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Talk": {
+      "label": "Talk",
+      "value": "Talk",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Mic": {
       "label": "Mic",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "screenList": {
-      "label": "Display",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "quietNow": {
-      "label": "Quiet",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "lightHome": {
-      "label": "Home light",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "lightTravel": {
-      "label": "Travel",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "lightRead": {
-      "label": "Read",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "batteryRange": {
-      "label": "Estimate",
-      "kind": "plus",
-      "value": "",
-      "w": 2.4,
-      "color": 4,
-      "icon": ""
-    },
-    "accessories": {
-      "label": "Accessories",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "saveLevel": {
-      "label": "Save volume",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "@Devices": {
-      "label": "Devices",
-      "kind": "page",
-      "value": "Devices",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "minute": {
-      "label": "Minutes",
-      "kind": "range",
-      "value": "",
-      "w": 4,
-      "color": 1,
-      "icon": ""
-    },
-    "startScale": {
-      "label": "Start",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "addClock": {
-      "label": "+ Timer",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "queue": {
-      "label": "Timers",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "series": {
-      "label": "Sequence",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "moreTime": {
-      "label": "+1 min",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "timezone": {
-      "label": "Zones",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "nextEvent": {
-      "label": "Calendar",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "joinEvent": {
-      "label": "Meeting",
-      "kind": "plus",
-      "value": "",
-      "w": 2.4,
-      "color": 3,
-      "icon": ""
-    },
-    "pinTask": {
-      "label": "Pin task",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Schedule": {
-      "label": "Schedule",
-      "kind": "page",
-      "value": "Schedule",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "quote": {
-      "label": "Quote",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "countWords": {
-      "label": "Word count",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "plain": {
-      "label": "Preview",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "regional": {
-      "label": "Date",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "language": {
-      "label": "Language",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "switchInput": {
-      "label": "Next input",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "@Selection": {
-      "label": "Selection",
-      "kind": "page",
-      "value": "Selection",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "pickFiles": {
-      "label": "Select",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "filesSize": {
-      "label": "Size",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "moveTo": {
-      "label": "Move…",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "lastFolder": {
-      "label": "Previous…",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "rename": {
-      "label": "Rename…",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "shelf": {
-      "label": "Shelf",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "addDir": {
-      "label": "Favorite",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "folderBar": {
-      "label": "Folders",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@File tools": {
-      "label": "File tools",
-      "kind": "page",
-      "value": "File tools",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "openTrack": {
-      "label": "Open",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "localPlay": {
-      "label": "Play",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "seek": {
-      "label": "Seek",
-      "kind": "range",
-      "value": "",
-      "w": 4,
-      "color": 3,
-      "icon": ""
-    },
-    "zoom": {
-      "label": "Zoom",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "mark": {
-      "label": "Bookmark",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "jumpMark": {
-      "label": "Return",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "loopA": {
-      "label": "Start",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "loopB": {
-      "label": "End",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "repeatClip": {
-      "label": "Loop",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "slow": {
-      "label": "Speed",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "film": {
-      "label": "Chapters",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "artwork": {
-      "label": "Accent",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Playback": {
-      "label": "Playback",
-      "kind": "page",
-      "value": "Playback",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "picker": {
-      "label": "Sample",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "palette": {
-      "label": "Colors",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "contrastTool": {
-      "label": "Contrast",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "beatPad": {
-      "label": "Rhythm",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Create": {
-      "label": "Create",
-      "kind": "page",
-      "value": "Create",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "privacy": {
-      "label": "Data use",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "mask": {
-      "label": "Mask",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "stopRun": {
-      "label": "Stop",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "showRun": {
-      "label": "Preview",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "doRun": {
-      "label": "Run",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "recoveryLog": {
-      "label": "Status",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "exportLog": {
-      "label": "Report",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Privacy": {
-      "label": "Privacy",
-      "kind": "page",
-      "value": "Privacy",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "restore1": {
-      "label": "Recent",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "restore2": {
-      "label": "Older",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "restore3": {
-      "label": "Oldest",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Restore": {
-      "label": "Restore",
-      "kind": "page",
-      "value": "Restore",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "test1": {
-      "label": "1",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "test2": {
-      "label": "2",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "test3": {
-      "label": "3",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "test4": {
-      "label": "4",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "test5": {
-      "label": "5",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "test6": {
-      "label": "6",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "test7": {
-      "label": "7",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "@Test strip": {
-      "label": "Test strip",
-      "kind": "page",
-      "value": "Test strip",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "device0": {
-      "label": "1",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "device1": {
-      "label": "2",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "device2": {
-      "label": "3",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "device3": {
-      "label": "4",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "device4": {
-      "label": "5",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "device5": {
-      "label": "6",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "device6": {
-      "label": "7",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "device7": {
-      "label": "8",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Output": {
-      "label": "Output",
-      "kind": "page",
-      "value": "Output",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "screen0": {
-      "label": "1",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "screen1": {
-      "label": "2",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "screen2": {
-      "label": "3",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "screen3": {
-      "label": "4",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "screen4": {
-      "label": "5",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "screen5": {
-      "label": "6",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "@Displays": {
-      "label": "Displays",
-      "kind": "page",
-      "value": "Displays",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "zoneA": {
-      "label": "Local",
-      "kind": "plus",
-      "value": "",
-      "w": 2.4,
-      "color": 1,
-      "icon": ""
-    },
-    "zoneSlide": {
-      "label": "Compare",
-      "kind": "range",
-      "value": "",
-      "w": 4,
-      "color": 2,
-      "icon": ""
-    },
-    "zoneB": {
-      "label": "Away",
-      "kind": "plus",
-      "value": "",
-      "w": 2.4,
-      "color": 3,
-      "icon": ""
-    },
-    "@Clocks": {
-      "label": "Clocks",
-      "kind": "page",
-      "value": "Clocks",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "@Rhythm": {
-      "label": "Rhythm",
-      "kind": "page",
-      "value": "Rhythm",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "edgeA": {
-      "label": "From",
-      "kind": "range",
-      "value": "",
-      "w": 4,
-      "color": 1,
-      "icon": ""
-    },
-    "edgeB": {
-      "label": "To",
-      "kind": "range",
-      "value": "",
-      "w": 4,
-      "color": 2,
-      "icon": ""
-    },
-    "@Markers": {
-      "label": "Markers",
-      "kind": "page",
-      "value": "Markers",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "folderSlide": {
-      "label": "Swipe",
-      "kind": "range",
-      "value": "",
-      "w": 4,
-      "color": 1,
-      "icon": ""
-    },
-    "openFavorite": {
-      "label": "Open",
-      "kind": "plus",
-      "value": "",
-      "w": 2.4,
-      "color": 2,
-      "icon": ""
-    },
-    "@Favorites": {
-      "label": "Favorites",
-      "kind": "page",
-      "value": "Favorites",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "queue0": {
-      "label": "—",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "queue1": {
-      "label": "—",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 2,
-      "icon": ""
-    },
-    "queue2": {
-      "label": "—",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 3,
-      "icon": ""
-    },
-    "queue3": {
-      "label": "—",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 4,
-      "icon": ""
-    },
-    "@Countdowns": {
-      "label": "Countdowns",
-      "kind": "page",
-      "value": "Countdowns",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "blank": {
-      "label": "Space",
-      "kind": "blank",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "shortcutDrawer": {
-      "label": "Drawer",
-      "kind": "page",
-      "value": "Drawer",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "@Drawer": {
-      "label": "Drawer",
-      "kind": "page",
-      "value": "Drawer",
-      "w": 1,
-      "color": 1,
-      "icon": ""
-    },
-    "source": {
-      "label": "System",
-      "kind": "plus",
-      "value": "",
-      "w": 1,
-      "color": 1,
-      "icon": ""
+      "value": "Mic",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Canvas": {
+      "label": "Canvas",
+      "value": "Canvas",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Video": {
+      "label": "Video",
+      "value": "Video",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Slides": {
+      "label": "Slides",
+      "value": "Slides",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
+    },
+    "tool.Clean": {
+      "label": "Clean",
+      "value": "Clean",
+      "kind": "smart",
+      "icon": "",
+      "w": 1,
+      "color": 1
     }
   },
   "pages": {
     "Home": [
-      "soundCrystal",
+      "brightness",
+      "m1",
+      "volume",
       "clock"
     ],
     "Finder": [
@@ -4851,7 +4021,6 @@
       "util8"
     ],
     "Recovery": [
-      "safe",
       "relink",
       "util8",
       "edit"
@@ -4898,170 +4067,6 @@
       "mix",
       "cardCount",
       "importCards"
-    ],
-    "Start": [
-      "welcome",
-      "tapTest",
-      "mirror",
-      "starter",
-      "large",
-      "safe",
-      "edit"
-    ],
-    "Devices": [
-      "outputs",
-      "microphone",
-      "screenList",
-      "quietNow",
-      "lightHome",
-      "lightTravel",
-      "lightRead",
-      "batteryRange",
-      "live9",
-      "accessories",
-      "saveLevel"
-    ],
-    "Schedule": [
-      "minute",
-      "startScale",
-      "addClock",
-      "queue",
-      "series",
-      "moreTime",
-      "timer",
-      "reset",
-      "timezone",
-      "nextEvent",
-      "joinEvent",
-      "pinTask"
-    ],
-    "Selection": [
-      "quote",
-      "countWords",
-      "plain",
-      "regional",
-      "language",
-      "switchInput"
-    ],
-    "File tools": [
-      "pickFiles",
-      "filesSize",
-      "moveTo",
-      "lastFolder",
-      "rename",
-      "shelf",
-      "addDir",
-      "folderBar"
-    ],
-    "Playback": [
-      "openTrack",
-      "localPlay",
-      "seek",
-      "zoom",
-      "mark",
-      "jumpMark",
-      "loopA",
-      "loopB",
-      "repeatClip",
-      "slow",
-      "film",
-      "artwork",
-      "m1",
-      "source"
-    ],
-    "Create": [
-      "picker",
-      "palette",
-      "contrastTool",
-      "beatPad",
-      "@Music lab"
-    ],
-    "Privacy": [
-      "privacy",
-      "mask",
-      "wipe",
-      "stopRun",
-      "showRun",
-      "doRun",
-      "recoveryLog",
-      "exportLog"
-    ],
-    "Restore": [
-      "safe",
-      "restore1",
-      "restore2",
-      "restore3",
-      "relink",
-      "recoveryLog",
-      "exportLog"
-    ],
-    "Test strip": [
-      "test1",
-      "test2",
-      "test3",
-      "test4",
-      "test5",
-      "test6",
-      "test7"
-    ],
-    "Output": [
-      "device0",
-      "device1",
-      "device2",
-      "device3",
-      "device4",
-      "device5",
-      "device6",
-      "device7"
-    ],
-    "Displays": [
-      "screen0",
-      "screen1",
-      "screen2",
-      "screen3",
-      "screen4",
-      "screen5"
-    ],
-    "Clocks": [
-      "zoneA",
-      "zoneSlide",
-      "zoneB"
-    ],
-    "Rhythm": [
-      "note0",
-      "note1",
-      "note2",
-      "note3",
-      "note4",
-      "note5",
-      "note6",
-      "note7",
-      "bpm"
-    ],
-    "Markers": [
-      "edgeA",
-      "edgeB",
-      "repeatClip",
-      "localPlay",
-      "slow"
-    ],
-    "Favorites": [
-      "folderSlide",
-      "openFavorite",
-      "addDir"
-    ],
-    "Countdowns": [
-      "queue0",
-      "queue1",
-      "queue2",
-      "queue3",
-      "addClock",
-      "queue"
-    ],
-    "Drawer": [
-      "@Launch",
-      "@Devices",
-      "@Schedule"
     ]
   },
   "profiles": {
@@ -5100,11 +4105,10 @@
   "reduce": false,
   "speed": 1,
   "radius": 14,
-  "gap": 7,
+  "gap": 6,
   "focus": 25,
   "size": 13,
   "limit": 7,
-  "pins": [],
   "opacity": 1,
   "motion": "Ripple",
   "startup": "Home",
@@ -6178,53 +5182,88 @@
     }
   ],
   "look": 28,
-  "favorites": [],
-  "version": 2,
-  "prefs": {
-    "reclaim": true,
-    "lowPower": true,
-    "silent": false,
-    "step": false,
-    "fine": false,
-    "cancel": true,
-    "cues": false,
-    "lock": false,
-    "coast": false,
-    "trail": true,
-    "doubleReset": false,
-    "speak": false,
-    "second": false,
-    "holdLaunch": false,
-    "mono": false,
-    "volume": 40,
-    "brightness": 60,
-    "repeat": 0,
-    "fps": 16,
-    "gapAt": 50,
-    "dead": 0,
-    "grid": 0,
-    "quiet": 15,
-    "quietMin": 10,
-    "homeLight": 70,
-    "travelLight": 35,
-    "readingLight": 65,
-    "readingMin": 15,
-    "perDevice": false,
-    "warning": 15,
-    "clipMinutes": 15,
-    "exclude": "",
-    "displayName": "",
-    "displayPage": "Home",
-    "schedule": "",
-    "zones": [
-      "UTC",
-      "America/New_York"
+  "floating": true,
+  "contextKey": false,
+  "smart": {
+    "hold": 0.42,
+    "command": true,
+    "freeze": true,
+    "roll": true,
+    "continuous": true,
+    "swipe": true,
+    "connected": true,
+    "doubleTitle": true,
+    "doubleTime": 0.3,
+    "returnSpot": true,
+    "undo": true,
+    "undoSeconds": 5,
+    "lock": 20,
+    "suggest": true,
+    "ai": true,
+    "accents": true,
+    "spell": true,
+    "textSize": 17,
+    "ticks": 32,
+    "tokens": false,
+    "split": 50,
+    "leftApp": "com.apple.Safari",
+    "rightApp": "com.apple.Notes",
+    "mixMax": 65,
+    "micTime": 60,
+    "frame": 65,
+    "shotTime": 14,
+    "pointerY": 50,
+    "pace": 45,
+    "nav": {
+      "color": "9ADBC9",
+      "size": 12,
+      "bold": true
+    },
+    "read": {
+      "color": "FFE4A5",
+      "size": 14,
+      "bold": true
+    },
+    "act": {
+      "color": "E0EDF9",
+      "size": 13,
+      "bold": false
+    },
+    "tools": [
+      "AI",
+      "Editor",
+      "Windows",
+      "Files",
+      "Index",
+      "Browse",
+      "Capture",
+      "Words",
+      "Mix",
+      "Talk",
+      "Mic",
+      "Canvas",
+      "Video",
+      "Slides",
+      "Clean"
     ],
-    "series": "25,5,25,5",
-    "hideTitles": true,
-    "hold": 0.7,
-    "callSilent": true,
-    "bookmark": false,
-    "accessory": false
+    "assignments": {},
+    "prompts": {
+      "Shorten": "Make this concise. Preserve facts.",
+      "Polish": "Improve clarity and grammar.",
+      "Translate": "Translate into English.",
+      "Tasks": "Extract action items without inventing any.",
+      "Explain": "Explain in simple terms."
+    },
+    "overrides": {},
+    "oneShot": [
+      "m0",
+      "m1",
+      "m2",
+      "m5",
+      "Capture.Area"
+    ],
+    "autoReturn": true,
+    "autoContext": true,
+    "smartDelay": 0.45
   }
 }

@@ -17,13 +17,19 @@ int main(void) {
         [NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfFile:@"default.json"]
                                         options:0
                                           error:nil];
-    NSDictionary *previous =
-        @{@"pages" : @{@"Home" : @[ @"m1" ]},
-          @"actions" : @{},
-          @"prefs" : @{@"silent" : @YES}};
-    NSDictionary *merged = upgrade(config, previous);
-    assert([merged[@"pages"][@"Home"] count] == 1 && merged[@"pages"][@"Devices"] &&
-           merged[@"prefs"][@"fps"] && [merged[@"prefs"][@"silent"] boolValue]);
+    NSMutableDictionary *legacy = [config mutableCopy];
+    legacy[@"prefs"] = @{@"dead" : @20};
+    legacy[@"favorites"] = @[ @1 ];
+    legacy[@"pages"] =
+        @{@"Home" : @[ @"m1", @"seek" ],
+          @"Playback" : @[ @"seek" ],
+          @"Personal" : @[ @"clock" ]};
+    legacy[@"actions"] = @{@"seek" : @{@"kind" : @"range"}};
+    legacy[@"startup"] = @"Playback";
+    NSDictionary *clean = coreSettings(config, legacy);
+    assert(!clean[@"prefs"] && !clean[@"favorites"] && !clean[@"pages"][@"Playback"]);
+    assert([clean[@"pages"][@"Home"] count] == 1 && clean[@"pages"][@"Personal"]);
+    assert([clean[@"startup"] isEqual:@"Home"] && !clean[@"actions"][@"seek"]);
     Ribbon *r = [Ribbon new];
     r.cfg = config;
     r.row = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 994, 30)];
@@ -31,10 +37,6 @@ int main(void) {
     r.fmt = [NSDateFormatter new];
     r.values = [NSMutableDictionary dictionary];
     r.runtime = [NSMutableDictionary dictionary];
-    r.timers = [NSMutableArray array];
-    r.intervals = [NSMutableArray array];
-    r.scale = 25;
-    r.mediaZoom = 1;
     r.cards = [@[ @[ @"A", @"B" ] ] mutableCopy];
     r.recents = [@[
       @"/Applications/Safari.app", @"/System/Applications/Calendar.app", @"/System/Applications/Music.app"
@@ -56,43 +58,67 @@ int main(void) {
       [r go:@"Home"];
       assert(r.tiles.count > 0);
     }
-    r.cfg = config;
-    [r go:@"Schedule"];
-    [r scheduleActions:@"addClock"];
-    assert(r.timers.count == 1);
-    [r scheduleActions:@"queue0"];
-    assert(!r.timers.count);
-    [r scheduleActions:@"series"];
-    assert(r.deadline > now() && r.intervals.count == 3);
-    LevelSlider *bar = [[LevelSlider alloc] initWithFrame:NSMakeRect(0, 0, 100, 30)];
-    bar.minValue = 0;
-    bar.maxValue = 1;
-    bar.doubleValue = .5;
-    bar.prefs = @{@"cancel" : @YES, @"step" : @YES};
-    [bar beginAt:NSMakePoint(90, 10)];
-    [bar endAt:NSMakePoint(90, 10) cancel:NO];
-    assert(fabs(bar.doubleValue - .51) < .001);
-    [bar beginAt:NSMakePoint(30, 10)];
-    [bar moveTo:NSMakePoint(80, 10)];
-    [bar endAt:NSMakePoint(82, -12) cancel:NO];
-    assert(fabs(bar.doubleValue - .51) < .001);
-    NSLog(@"Page, design, timer queue, interval, migration and slider tests passed");
-    for (int count = 3; count < 19; count++)
-      for (int percent = 0; percent <= 100; percent += 5) {
-        NSMutableArray *ids = [NSMutableArray arrayWithObjects:@"hub", @"volume", @"clock", nil];
-        while (ids.count < count)
-          [ids addObject:@"m1"];
-        NSArray *frames = framesFor(ids, config[@"actions"], @[ @"volume", @"clock" ], 6, 80, percent, 6, NO);
-        CGFloat cut = round(914 * percent / 100.);
-        assert(frames.count == ids.count);
-        for (NSValue *value in frames) {
-          NSRect f = value.rectValue;
-          assert(f.origin.x >= 0 && NSMaxX(f) <= 994 && f.size.width > 0);
-          assert(NSMaxX(f) <= cut || f.origin.x >= cut + 80);
-        }
+    NSMutableDictionary *oled = [config mutableCopy], *pages = [config[@"pages"] mutableCopy];
+    pages[@"Home"] = @[ @"brightness", @"m1", @"volume", @"clock" ];
+    oled[@"pages"] = pages;
+    oled[@"floating"] = oled[@"contextKey"] = @YES;
+    r.cfg = oled;
+    r.front = @"com.apple.finder";
+    [r go:@"Home"];
+    assert(r.tiles.count == 5 && [r.tiles[2].toolTip isEqual:@"Finder"]);
+    [r hit:r.tiles[2]];
+    assert([r.page isEqual:@"Finder"]);
+    for (int i = 1; i <= 3; i += 2) {
+      [r go:@"Home"];
+      if (level(i == 1, NO, 0) < 0)
+        continue;
+      [r hit:r.tiles[i]];
+      assert(r.tiles.count == 1 && [r.tiles.firstObject.uid isEqual:@"home"]);
+      BOOL wide = NO;
+      for (NSView *v in r.row.subviews)
+        if ([v isKindOfClass:NSSlider.class] && v.frame.size.width > 840)
+          wide = YES;
+      assert(wide);
+
+      [r hit:r.tiles.firstObject];
+      assert(r.tiles.count == 5 && !r.runtime[@"expanded"]);
+      NSLog(@"Expanded slider %d and returned home", i);
+    }
+    oled[@"contextKey"] = @NO;
+    [r go:@"Home"];
+    assert(!r.tiles[2].toolTip);
+    [r hit:r.tiles.firstObject];
+    assert([r.page isEqual:@"hub"] && r.tiles.count == 6);
+    [r hit:r.tiles.lastObject];
+    assert(r.tiles.count > 6 && r.runtime[@"allPages"]);
+    [r go:@"Home"];
+    assert(!r.runtime[@"allPages"]);
+    NSLog(@"Core pages, design, migration and slider tests passed");
+    [r openPalette];
+    assert(r.row.subviews.count > 4);
+    [r baseStrip];
+    [r alphabet];
+    RBPad *index = r.row.subviews.lastObject;
+    [index point:NSMakePoint(500, 15) phase:0];
+    [index point:NSMakePoint(500, 15) phase:2];
+    assert([r.page isEqual:@"hub"] && r.offset > 0);
+    NSInteger position = r.offset;
+    for (Tile *b in r.tiles)
+      if ([config[@"actions"][b.uid][@"kind"] isEqual:@"page"]) {
+        [r hit:b];
+        break;
       }
-    assert([estimate(-1) isEqual:@"Estimating…"]);
-    assert([zoneClock(@"UTC", 0) length] > 4);
+    [r hit:r.tiles.firstObject];
+    assert([r.page isEqual:@"hub"] && r.offset == position);
+    [r clean];
+    [r go:@"Write"];
+    assert(r.lockUntil > now() && [r.page isEqual:@"hub"]);
+    [r unlock];
+    [r go:@"Write"];
+    assert([r.page isEqual:@"Write"]);
+    assert([keyHint(@"cs4") isEqual:@"⇧⌘4"]);
+    assert(rbIndex(1, 7) == 6);
+    NSLog(@"Smart navigation, return position, command labels and lock passed");
     pid_t server, strip;
     barProcesses(&server, &strip);
     NSLog(@"Tests passed. Server running %d, Control Strip running %d", server > 0, strip > 0);
