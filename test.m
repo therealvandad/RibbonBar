@@ -32,7 +32,7 @@ int main(void) {
     assert([clean[@"startup"] isEqual:@"Home"] && !clean[@"actions"][@"seek"]);
     Ribbon *r = [Ribbon new];
     r.cfg = config;
-    r.row = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 994, 30)];
+    r.row = [[RBCanvas alloc] initWithFrame:NSMakeRect(0, 0, 994, 30)];
     r.row.wantsLayer = YES;
     r.fmt = [NSDateFormatter new];
     r.values = [NSMutableDictionary dictionary];
@@ -65,6 +65,8 @@ int main(void) {
     r.cfg = oled;
     r.front = @"com.apple.finder";
     [r go:@"Home"];
+    RBCanvas *canvas = canvasOf(r.row);
+    assert(canvas.active && [canvas.style[@"canvasAccent"] length] == 6);
     assert(r.tiles.count == 5 && [r.tiles[2].toolTip isEqual:@"Finder"]);
     [r hit:r.tiles[2]];
     assert([r.page isEqual:@"Finder"]);
@@ -79,6 +81,7 @@ int main(void) {
         if ([v isKindOfClass:NSSlider.class] && v.frame.size.width > 840)
           wide = YES;
       assert(wide);
+      [[canvas snapshot].TIFFRepresentation writeToFile:@"build/canvas-rail.tiff" atomically:YES];
 
       [r hit:r.tiles.firstObject];
       assert(r.tiles.count == 5 && !r.runtime[@"expanded"]);
@@ -119,6 +122,57 @@ int main(void) {
     assert([keyHint(@"cs4") isEqual:@"⇧⌘4"]);
     assert(rbIndex(1, 7) == 6);
     NSLog(@"Smart navigation, return position, command labels and lock passed");
+    NSDictionary *opts = config[@"smart"];
+    NSArray *select = rbCandidates(@"test.any.app", @"selection", YES, NO, opts);
+    assert([select[0] isEqual:@"Copy"] && [select[1] isEqual:@"Find"]);
+    assert(![rbCandidates(@"test.any.app", @"secure", YES, YES, opts) count]);
+    assert(![rbCandidates(@"test.any.app", @"typing", NO, NO, opts) containsObject:@"Words"]);
+    assert(!rbPair(@"1 1", select) && !rbPair(@"0 99", select) && !rbPair(@"run code", select));
+    assert([rbPair(@"1 0", select).firstObject isEqual:@"Find"]);
+    [r go:@"Home"];
+    r.livePID = NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier;
+    [r applyPair:@[ @"Focus", @"Timer" ] model:YES];
+    assert(r.tiles.count == 7);
+    Tile *adaptive = nil;
+    for (Tile *b in r.tiles)
+      if ([b.recommendation isEqual:@"Focus"])
+        adaptive = b;
+    assert(adaptive);
+    NSImage *homeShot = [canvas snapshot];
+    assert(homeShot.size.width == 994 && homeShot.size.height == 30);
+    [homeShot.TIFFRepresentation writeToFile:@"build/canvas-home.tiff" atomically:YES];
+    [canvas touchAt:120];
+    if (!canvas.reduced)
+      assert(canvas.downX == 120 && canvas.frames.valid);
+    adaptive.appPID = -1;
+    [r hit:adaptive];
+    assert([r.page isEqual:@"Home"]);
+    adaptive.appPID = r.livePID;
+    [r hit:adaptive];
+    assert([r.page isEqual:@"Focus"]);
+    if (!canvas.reduced && ![config[@"motion"] isEqual:@"None"]) {
+      assert(canvas.outgoing);
+      canvas.changed = now() - .095;
+      assert([canvas frameWithMotion:YES].size.width == 994);
+    }
+    NSLog(@"Adaptive control routing, private input suppression and model validation passed");
+    [[canvas snapshot].TIFFRepresentation writeToFile:@"build/canvas-page.tiff" atomically:YES];
+    [r strip:@"Test"
+          items:@[ @"Options",
+                   @{@"t" : @"Gain",
+                     @"x" : @.3},
+                   @"Done" ]
+        handler:^(NSInteger i, double v, NSInteger phase){
+        }];
+    assert([canvas.sceneName isEqual:@"tool.Test"]);
+    [[canvas snapshot].TIFFRepresentation writeToFile:@"build/canvas-tool.tiff" atomically:YES];
+    [canvas prepare:config name:@"quiet" reduced:YES];
+    assert(!canvas.outgoing && !canvas.frames);
+    NSMutableDictionary *off = [config mutableCopy], *prefs = [config[@"smart"] mutableCopy];
+    prefs[@"canvas"] = @NO;
+    off[@"smart"] = prefs;
+    [canvas prepare:off name:@"classic" reduced:NO];
+    assert(!canvas.active);
     pid_t server, strip;
     barProcesses(&server, &strip);
     NSLog(@"Tests passed. Server running %d, Control Strip running %d", server > 0, strip > 0);

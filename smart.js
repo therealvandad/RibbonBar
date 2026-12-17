@@ -163,6 +163,72 @@ function editSymbol(box, a, id) {
 }
 function smartSettings(title, field, box) {
   const s = c.smart
+  title('Context across apps')
+  field('Let local AI choose Home controls', s, 'adaptive', 'checkbox')
+  field('Suggestions', s, 'suggestionCount', 'range', [1, 2, 1])
+  field('Wait before ranking (seconds)', s, 'smartDelay', 'range', [0.25, 3, 0.25])
+  field('Use recent clipboard change timing', s, 'copySignal', 'checkbox')
+  field(
+    'Excluded bundle IDs',
+    { list: s.excludedApps.join(', ') },
+    'list',
+    'text',
+    null,
+    (v) =>
+      (s.excludedApps = v
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean)),
+  )
+  const hint = document.createElement('p')
+  hint.textContent =
+    'Uses app identity. With Accessibility enabled, also uses the control type and whether text is selected. Clipboard timing is optional. No text is read.'
+  box.append(hint)
+  const choices = document.createElement('details')
+  choices.innerHTML = '<summary>Allowed suggestions</summary>'
+  for (const name of [
+    'Copy',
+    'Find',
+    'Select all',
+    'Tabs',
+    'Address',
+    'Zoom in',
+    'Quick Look',
+    'Parent',
+    'Words',
+    'Files',
+    'Windows',
+    'Capture',
+    'Ask AI',
+    'Talk',
+    'Clipboard',
+    'Focus',
+    'Sound',
+    'Checklist',
+    'Folders',
+    'Timer',
+    'System',
+    'Calendar',
+    'Notes',
+    'Downloads',
+    'Previous',
+    'Next',
+    'Mute',
+    'Calculator',
+  ]) {
+    const b = document.createElement('button')
+    b.textContent = name
+    b.className = s.hiddenSuggestions.includes(name) ? '' : 'sel'
+    b.onclick = () => {
+      before()
+      s.hiddenSuggestions = s.hiddenSuggestions.includes(name)
+        ? s.hiddenSuggestions.filter((n) => n !== name)
+        : [...s.hiddenSuggestions, name]
+      b.className = s.hiddenSuggestions.includes(name) ? '' : 'sel'
+    }
+    choices.append(b)
+  }
+  box.append(choices)
   title('Smart tools')
   for (const [k, l] of Object.entries({
     autoContext: 'Show the relevant icon in the grid slot',
@@ -332,5 +398,40 @@ function positions(name, slots) {
       row.append(el)
     }
     area.append(row)
+  })
+}
+
+function canvasSettings(title, field, button) {
+  const s = c.smart
+  title('RibbonBar 4 · Canvas')
+  field('Use the full-width canvas', s, 'canvas', 'checkbox')
+  if (!s.canvas) return
+  for (const [name, accent, sun, sound] of [
+    ['Lagoon', '74EBD4', 'FFCA76', '80CBFF'],
+    ['Dusk', 'C6AAFF', 'FFAC90', '81CBFF'],
+    ['Ice', 'D8F6FF', 'F7FAFF', '98DFFF'],
+  ]) {
+    button(name, () => Object.assign(s, { canvasAccent: accent, canvasSun: sun, canvasSound: sound }))
+  }
+  for (const [label, k] of [
+    ['Accent', 'canvasAccent'],
+    ['Brightness', 'canvasSun'],
+    ['Volume', 'canvasSound'],
+  ])
+    field(label, { [k]: '#' + s[k] }, k, 'color', null, (v) => (s[k] = v.slice(1)))
+  field('Use accent across controls', s, 'canvasMono', 'checkbox')
+  field('AI controls', s, 'canvasLabels', 'select', ['Both', 'Icons', 'Text'])
+  field('AI control width', s, 'canvasAIWidth', 'range', [0.7, 3, 0.05])
+  field('Icon size', s, 'canvasIcon', 'range', [12, 24, 1])
+  field('Home tint', s, 'canvasFill', 'range', [0, 0.4, 0.01])
+  field('Meter shape', s, 'canvasMeter', 'select', ['Bars', 'Dots', 'Line'])
+  field('Values on wide meters', s, 'canvasPercent', 'checkbox')
+  field('Touch light', s, 'canvasGlow', 'range', [0, 0.75, 0.01])
+  field('Waves across the bar', s, 'canvasWave', 'checkbox')
+  field('Tool tint', s, 'canvasToolFill', 'range', [0, 0.45, 0.01])
+  field('Tool type size', s, 'canvasToolSize', 'range', [9, 18, 1])
+  field('Tool corners', s, 'canvasPadRadius', 'range', [0, 15, 1])
+  button('Reset canvas', () => {
+    for (const k of Object.keys(d.smart)) if (k.startsWith('canvas')) s[k] = d.smart[k]
   })
 }

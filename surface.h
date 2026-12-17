@@ -10,6 +10,11 @@ typedef void (^RBMove)(double, NSInteger);
 @property BOOL tracking;
 @end
 @implementation RBPad
+- (void)setNeedsDisplay:(BOOL)dirty {
+  [super setNeedsDisplay:dirty];
+  if (dirty && painted(self))
+    self.superview.needsDisplay = YES;
+}
 - (instancetype)initWithFrame:(NSRect)f {
   if ((self = [super initWithFrame:f])) {
     self.allowedTouchTypes = NSTouchTypeMaskDirect;
@@ -20,6 +25,8 @@ typedef void (^RBMove)(double, NSInteger);
   return self;
 }
 - (void)drawRect:(NSRect)rect {
+  if (painted(self))
+    return;
   NSRect r = NSInsetRect(self.bounds, 2, 1);
   [[self.color colorWithAlphaComponent:.115] setFill];
   [[NSBezierPath bezierPathWithRoundedRect:r xRadius:8 yRadius:8] fill];
@@ -48,6 +55,8 @@ typedef void (^RBMove)(double, NSInteger);
     return;
   if (phase >= 2)
     self.tracking = NO;
+  if (phase != 3)
+    [canvasOf(self.superview) touchAt:NSMinX(self.frame) + p.x];
   if (self.move)
     self.move(x, phase);
   self.needsDisplay = YES;

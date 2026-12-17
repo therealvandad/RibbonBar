@@ -2,7 +2,23 @@
 
 A customizable Touch Bar for MacBook Pro. Keep Home steady and bring up tools when you need them.
 
-[Download RibbonBar 3.0.0](https://github.com/therealvandad/RibbonBar/releases/download/v3.0.0/RibbonBar-3.0.0.dmg) · [Guide to all 100 features](IDEAS.md) · [Release and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v3.0.0)
+[Download RibbonBar 4.0.0](https://github.com/therealvandad/RibbonBar/releases/download/v4.0.0/RibbonBar-4.0.0.dmg) · [Guide to all 100 features](IDEAS.md) · [Release and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v4.0.0)
+
+## Full-width canvas
+
+![RibbonBar 4 transition from Home to Focus and back](docs/canvas.gif)
+
+This preview uses the native renderer with simulated taps and sample readings.
+
+Open **Customize RibbonBar → Appearance**. Try Lagoon, Dusk or Ice, or choose individual colors. Change the meter shape, icon size, AI labels and widths, touch light, tool row tint, typography and corners. Choose Ripple, Slide, Fade or None under Motion. Reduce Motion also suppresses the canvas touch waves. **Key → Ink color** overrides the default foreground on an individual key. **Reset canvas** restores canvas defaults. Turn off **Use the full-width canvas** to return to the previous renderer.
+
+The canvas paints Home, page controls, expanded rails and tool rows. Existing AppKit controls handle input and accessibility. macOS still owns the display services and system screens. Some controls, gesture overlays, picture content and hardware-defined areas retain fixed styling.
+
+## Adaptive controls
+
+On compact Home layouts with up to eight slots, one or two controls appear beside Play. Blue controls come from local rules. Mint controls come from the on-device model. Switching apps keeps the rest of Home in place. Tap to run an action. Pause suggestions from the menu bar or configure **Behavior → Context across apps** to change the delay, hide actions or exclude apps by bundle ID.
+
+RibbonBar checks the foreground app identifier. Choose **Enable detailed app context…** in the menu bar to grant Accessibility for focused control types, selection presence and shortcuts. Some apps expose limited information or use different shortcuts. Detected secure fields suppress suggestions. Optional clipboard timing uses a change counter. Ranking excludes document text, URLs, window titles, clipboard contents and screen images.
 
 ## Start here
 
@@ -18,7 +34,7 @@ Editor, Browse, Canvas, Slides and Video are built into RibbonBar. Bring a draft
 
 Windows and Words need Accessibility. Finder and the Music/Spotify mixer can ask for Automation. Capture can require Screen Recording. Mic requests microphone access only when opened and measures levels without saving audio. Talk sends a held Space to a focused Zoom meeting and depends on Zoom's push-to-talk option. Check Zoom's actual mute indicator. No system protections are disabled.
 
-The AI helper requires native Apple silicon execution, macOS 26 or newer, Apple Intelligence enabled and an available on-device model. It has no cloud fallback, external API key or automatic access to other apps. Only submitted text and the selected instruction are passed to the model. The assistant does not execute its answers. You can turn it off in Behavior.
+The AI helper requires native Apple silicon execution, macOS 26 or newer, Apple Intelligence enabled and an available on-device model. It has no cloud fallback, external API key or remote inference. Ask uses submitted text and the selected instruction. Adaptive ranking uses the context described above and a fixed list of allowed actions. The assistant does not execute its answers. You can turn it off in Behavior.
 
 
 ![Liquid Glass sample](gallery/29.png)
@@ -29,7 +45,7 @@ These previews use synthetic values. The physical bar can show different icons, 
 
 ## Install
 
-For a source build, run `bash package.sh`. The disk image is written to `build/RibbonBar-3.0.0.dmg`.
+For a source build, run `bash package.sh`. The disk image is written to `build/RibbonBar-4.0.0.dmg`.
 
 Open the disk image, launch **Install RibbonBar**, and choose **Install**. Start at login is optional. When upgrading, first quit RibbonBar from its menu. The app migrates compatible layouts on first launch. Removed controls and their preferences are discarded. Back up your settings before upgrading. The installer needs neither administrator privileges nor Xcode.
 
@@ -81,7 +97,7 @@ Move `~/Library/LaunchAgents/local.ribbonbar.RibbonBar.plist` to Trash. Quit Rib
 
 ## Development
 
-The Objective-C entry point is `main.m`. Rendering and actions live in `engine.h`, drawing modules and utility modules. Studio is a local WebKit view. The included sample renderer reads only default.json and uses fixed values. It can regenerate the illustrative gallery without capturing your screen.
+The Objective-C entry point is `main.m`. The renderer is in `canvas.h` with integration and actions in `engine.h`. Context selection is in `context.h` and `live.h`. Studio is a local WebKit view. The included sample renderer reads only default.json and uses fixed values. It can regenerate the illustrative gallery without capturing your screen.
 
 ```sh
 clang -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit samples.m -o build/samples

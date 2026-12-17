@@ -102,16 +102,18 @@ function inspect(){
  if(type==='checkbox')e.checked=obj[key];else e.value=obj[key];e.onchange=()=>{before();let v=type==='checkbox'?e.checked:type==='range'||key==='theme'?Number(e.value):e.value;if(fn)fn(v);else obj[key]=v;draw()};row.append(e);box.append(row)}
  function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=()=>{before();fn();draw()};box.append(b)}
  if(panel==='style'){
+ canvasSettings(title,field,button);
  title('Touch Bar');field('Compact pages and OLED Home',c,'floating','checkbox');field('Use Play key for assigned app pages on Home',c,'contextKey','checkbox');
  tokenSettings(title,field);title('Palette');field('Theme',c,'theme','select',['Violet','Midnight','Amber','Phosphor','Mono','Persian','Synthwave','Parchment','Ocean','Copper','Candy','Bauhaus','Cockpit','Darkroom','Handheld','Mountain','Blueprint','Piano','Metro','Sunrise','Custom']);
  let colors=c.themes[c.theme].split(' ').map(x=>'#'+x);for(let i=0;i<5;i++){let e=document.createElement('input');e.type='color';e.value=colors[i];e.onchange=()=>{before();colors[i]=e.value;c.themes[c.theme]=colors.map(x=>x.slice(1)).join(' ');draw()};box.append(e)}
- title('Motion');field('Transition',c,'motion','select',['Ripple','Slide','Fade']);field('Speed',c,'speed','range',[.4,2,.1]);field('Reduce motion',c,'reduce','checkbox');
+ title('Motion');field('Transition',c,'motion','select',['Ripple','Slide','Fade','None']);field('Speed',c,'speed','range',[.4,2,.1]);field('Reduce motion',c,'reduce','checkbox');
  title('Shape');field('Corner radius',c,'radius','range',[0,15,1]);field('Spacing',c,'gap','range',[1,9,1]);field('Type size',c,'size','range',[10,19,1]);field('Outline keys',c,'contrast','checkbox')
  }else if(panel==='behavior'){
  smartSettings(title,field,box);title('Pages');field('Launch page',c,'startup','select',Object.keys(c.pages));field('Keys per subpage',c,'limit','range',[5,13,1]);field('Reverse row',c,'reverse','checkbox');field('Focus minutes',c,'focus','range',[1,90,1]);field('Auto-switch by app',c,'auto','checkbox');title('App assignments');for(let id in c.profiles)field(id.split('.').pop(),c.profiles,id,'select',Object.keys(c.pages))
  }else{
  let list=c.pages[p],id=list[index],a=c.actions[id];if(!a){title('Add a control to get started');return}title(id+' · changes apply across pages');
  field('Label',a,'label','text');field('Width',a,'w','range',[.6,5,.1]);field('Color',{hex:'#'+(a.hex||(c.floating?'000000':c.themes[c.theme].split(' ')[a.color]))},'hex','color',null,v=>a.hex=v.slice(1));button('Use theme',()=>delete a.hex);
+ if(c.smart.canvas){field('Ink color',{foreground:'#'+(a.foreground||c.smart.canvasAccent)},'foreground','color',null,v=>a.foreground=v.slice(1));button('Use automatic ink',()=>delete a.foreground)}
  if(!['app','media'].includes(a.kind))field('SF Symbol',a,'icon','text');
  title('Position');button('←',()=>{if(index>0)list.splice(index-1,0,list.splice(index--,1)[0])});button('→',()=>{if(index<list.length-1)list.splice(index+1,0,list.splice(index++,1)[0])});button('Remove',()=>list.splice(index,1));button('Independent copy',()=>copyKey(list,id,index));editSymbol(box,a,id);
  if(a.kind==='key')title('Shortcut: '+a.value);if(a.kind==='shortcut')title('Apple Shortcut: '+a.value)

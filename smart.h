@@ -125,7 +125,9 @@
     };
     [views addObject:pad];
   }
+  [canvasOf(self.row) prepare:C name:[@"tool." stringByAppendingString:name] reduced:self.reduced];
   self.row.subviews = views;
+  self.row.needsDisplay = YES;
 }
 - (void)message:(NSString *)msg {
   [self strip:@"Notice"

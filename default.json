@@ -5185,6 +5185,22 @@
   "floating": true,
   "contextKey": false,
   "smart": {
+    "canvas": true,
+    "canvasAccent": "74EBD4",
+    "canvasSun": "FFCA76",
+    "canvasSound": "80CBFF",
+    "canvasMono": false,
+    "canvasWave": true,
+    "canvasGlow": 0.32,
+    "canvasIcon": 18,
+    "canvasAIWidth": 1.55,
+    "canvasMeter": "Bars",
+    "canvasPercent": false,
+    "canvasFill": 0.13,
+    "canvasToolFill": 0.12,
+    "canvasToolSize": 12,
+    "canvasPadRadius": 9,
+    "canvasLabels": "Both",
     "hold": 0.42,
     "command": true,
     "freeze": true,
@@ -5264,6 +5280,11 @@
     ],
     "autoReturn": true,
     "autoContext": true,
-    "smartDelay": 0.45
+    "smartDelay": 0.45,
+    "adaptive": true,
+    "copySignal": false,
+    "excludedApps": [],
+    "suggestionCount": 2,
+    "hiddenSuggestions": []
   }
 }

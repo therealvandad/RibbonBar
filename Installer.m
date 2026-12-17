@@ -102,7 +102,7 @@ int main() {
     BOOL login = [files fileExistsAtPath:join(home, @"Library/LaunchAgents/local.ribbonbar.RibbonBar.plist")];
     NSString *payload = join(NSBundle.mainBundle.bundlePath, @"Contents/Helpers/RibbonBar.app");
     NSAlert *a = [NSAlert new];
-    a.messageText = update ? @"Update RibbonBar" : @"Install RibbonBar";
+    a.messageText = update ? @"Update to RibbonBar 4" : @"Install RibbonBar 4";
     a.informativeText =
         @"For a MacBook Pro with a Touch Bar. Installs in your personal Applications folder "
         @"and migrates compatible settings. On-device AI requires Apple silicon and macOS 26 or newer.";
@@ -128,10 +128,10 @@ int main() {
       return 1;
     }
     NSAlert *done = [NSAlert new];
-    done.messageText = @"RibbonBar is ready";
-    done.informativeText =
-        @"Look for the divided rectangle in the menu bar. Choose Customize RibbonBar to "
-        @"choose controls. Hold the grid for Smart tools. Login changes take effect at the next sign-in.";
+    done.messageText = @"RibbonBar 4 is ready";
+    done.informativeText = @"Look for the divided rectangle in the menu bar. Choose Customize RibbonBar to "
+                           @"adjust the canvas in Appearance and AI controls in Behavior. Login changes take "
+                           @"effect at the next sign-in.";
     [done addButtonWithTitle:@"Open RibbonBar"];
     [done addButtonWithTitle:@"Done"];
     if ([done runModal] == NSAlertFirstButtonReturn &&

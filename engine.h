@@ -29,9 +29,16 @@ static NSString *duration(double t) {
 }
 #import "art.h"
 #import "extras.h"
+#import "canvas-api.h"
 #import "surface.h"
 #import "desktop.h"
+#import "context.h"
 @interface Tile : NSButton
+@property NSColor *panel, *outline, *customInk;
+@property BOOL modelPick;
+- (void)paintEffect;
+@property NSString *recommendation;
+@property pid_t appPID;
 @property NSString *uid, *reason, *original;
 @property NSCellImagePosition priorPosition;
 @property BOOL roll;
@@ -47,6 +54,11 @@ static NSString *duration(double t) {
 @property BOOL animateTouch;
 @end
 @implementation Tile
+- (void)setNeedsDisplay:(BOOL)dirty {
+  [super setNeedsDisplay:dirty];
+  if (dirty && painted(self))
+    self.superview.needsDisplay = YES;
+}
 - (void)direct:(NSEvent *)e phase:(NSInteger)phase {
   for (NSTouch *t in [e touchesMatchingPhase:phase == 0   ? NSTouchPhaseBegan
                                              : phase == 1 ? NSTouchPhaseMoved
@@ -58,6 +70,7 @@ static NSString *duration(double t) {
       continue;
     if (phase == 2)
       self.finger = nil;
+    [canvasOf(self.superview) touchAt:[t locationInView:self.superview].x];
     self.track(MAX(0, MIN(1, [t locationInView:self.superview].x / 994)), phase);
     break;
   }
@@ -90,6 +103,11 @@ static NSString *duration(double t) {
 - (void)setTitle:(NSString *)t {
   NSString *old = self.title;
   [super setTitle:t];
+  if (painted(self)) {
+    if (![old isEqual:t])
+      self.superview.needsDisplay = YES;
+    return;
+  }
   if (!self.roll || !self.superview || old.length != t.length || self.image || [old isEqual:t])
     return;
   NSDictionary *attrs = @{NSFontAttributeName : self.font};
@@ -118,6 +136,12 @@ static NSString *duration(double t) {
 }
 - (void)highlight:(BOOL)pressed {
   [super highlight:pressed];
+  if (painted(self)) {
+    self.superview.needsDisplay = YES;
+    if (pressed && !self.track)
+      [canvasOf(self.superview) touchAt:NSMidX(self.frame)];
+    return;
+  }
   if (!self.animateTouch)
     return;
   CABasicAnimation *press = [CABasicAnimation animationWithKeyPath:@"transform.scale"];
@@ -132,6 +156,8 @@ static NSString *duration(double t) {
   [self.layer addAnimation:press forKey:@"pressure"];
 }
 - (void)drawRect:(NSRect)dirty {
+  if (painted(self))
+    return;
   if (self.halo) {
     NSGradient *light = [[NSGradient alloc]
         initWithStartingColor:[self.halo colorWithAlphaComponent:self.highlighted ? .48 : .19]
@@ -152,6 +178,9 @@ static NSString *duration(double t) {
       [[NSBezierPath bezierPathWithRoundedRect:NSMakeRect(x, 15 - h / 2, 2, h) xRadius:1 yRadius:1] fill];
     }
   }
+  [self paintEffect];
+}
+- (void)paintEffect {
   if (!self.effect)
     return;
   double w = self.bounds.size.width, t = self.phase;
@@ -185,7 +214,16 @@ static NSString *duration(double t) {
   [NSGraphicsContext restoreGraphicsState];
 }
 @end
+#import "canvas.h"
 @interface Ribbon () <WKScriptMessageHandler>
+@property NSString *contextID;
+@property NSCache *rankCache;
+@property NSMenuItem *liveStatus;
+@property NSArray *livePair;
+@property pid_t livePID, pairPID;
+@property BOOL probing, ranking, ranked, livePaused;
+@property double stableSince, retryAfter, clipUntil;
+@property NSInteger clipCounter;
 @property NSDictionary *cfg;
 @property(copy) void (^onExit)(void);
 @property double lockUntil;
@@ -222,6 +260,7 @@ static NSString *duration(double t) {
 #import "files.h"
 #import "browse.h"
 #import "work.h"
+#import "live.h"
 
 - (BOOL)reduced {
   return [C[@"reduce"] boolValue] || NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion;
@@ -369,6 +408,9 @@ static NSString *duration(double t) {
     return;
   }
   self.cfg = cfg;
+  self.contextID = nil;
+  self.livePair = nil;
+  [self.rankCache removeAllObjects];
   [self go:m.body[@"page"]];
   if (!self.visible)
     [self show];
@@ -424,6 +466,8 @@ static NSString *duration(double t) {
   if (list.count > lim)
     [ids addObject:@"next"];
   NSString *expanded = self.floating && home ? self.runtime[@"expanded"] : nil;
+  if (home && !expanded)
+    [self injectLive:ids];
   if (expanded)
     ids = [@[ @"home", expanded ] mutableCopy];
   if (quick) {
@@ -435,6 +479,13 @@ static NSString *duration(double t) {
   }
   if (!quick && !(self.floating && home) && ![ids containsObject:@"edit"])
     [ids addObject:@"edit"];
+  RBCanvas *canvas = canvasOf(self.row);
+  NSString *pairName =
+      [ids containsObject:@"live.left"] ? [self.livePair componentsJoinedByString:@"/"] : @"";
+  [canvas prepare:C
+             name:[NSString stringWithFormat:@"page.%@.%ld.%@.%d.%@", self.page, (long)self.offset,
+                                             expanded ?: @"", quick, pairName]
+          reduced:self.reduced];
   for (NSView *b in self.row.subviews.copy)
     [b removeFromSuperview];
   self.tiles = [NSMutableArray array];
@@ -444,6 +495,13 @@ static NSString *duration(double t) {
   if ([C[@"reverse"] boolValue])
     ids = [ids.reverseObjectEnumerator.allObjects mutableCopy];
   NSDictionary *metrics = A;
+  if ([ids containsObject:@"live.left"]) {
+    NSMutableDictionary *m = [A mutableCopy];
+    m[@"live.left"] = m[@"live.right"] = @{@"w" : OPTIONS[@"canvasAIWidth"] ?: @1.55};
+    for (NSString *uid in @[ @"m1", @"volume", @"brightness", @"clock" ])
+      m[uid] = @{@"w" : @([A[uid][@"w"] doubleValue] * .73)};
+    metrics = m;
+  }
   if (self.floating && (!home || expanded)) {
     NSMutableDictionary *weights = [A mutableCopy];
     for (NSString *uid in @[ @"home", @"back", @"next", @"edit", @"hub" ]) {
@@ -462,6 +520,8 @@ static NSString *duration(double t) {
   double unit = (994 - gap * (ids.count - 1)) / sum;
   for (NSString *u in ids) {
     NSDictionary *a = A[u];
+    if (EQ(@"live.left") || EQ(@"live.right"))
+      a = @{@"label" : @"", @"kind" : @"context", @"color" : @0};
     if (!a)
       continue;
     double w = unit * MAX(.5, [metrics[u][@"w"] doubleValue]);
@@ -474,7 +534,7 @@ static NSString *duration(double t) {
       float z = level(light, NO, 0);
 
       if (z >= 0 && w >= 48) {
-        NSSlider *slider = [NSSlider new];
+        NSSlider *slider = [RBControlRail new];
         Rail *cell = custom ? [Instrument new] : [Rail new];
         if (custom)
           ((Instrument *)cell).mode = u;
@@ -491,14 +551,21 @@ static NSString *duration(double t) {
         slider.frame = NSMakeRect(b.frame.origin.x + 21, 0, w - 23, 30);
         [slider setAccessibilityLabel:a[@"label"]];
         NSImageView *icon =
-            [NSImageView imageViewWithImage:[NSImage imageWithSystemSymbolName:light ? @"sun.max.fill"
-                                                                                     : @"speaker.wave.2.fill"
-                                                      accessibilityDescription:a[@"label"]]];
+            [RBRailIcon imageViewWithImage:[NSImage imageWithSystemSymbolName:light ? @"sun.max.fill"
+                                                                                    : @"speaker.wave.2.fill"
+                                                     accessibilityDescription:a[@"label"]]];
         icon.frame = NSMakeRect(b.frame.origin.x, 4, 19, 22);
         icon.contentTintColor = light ? rgb(@"FFCC76") : ink;
+        if (canvas.active && !custom) {
+          NSColor *color = rgb(OPTIONS[ON("canvasMono") ? @"canvasAccent"
+                                       : light          ? @"canvasSun"
+                                                        : @"canvasSound"]);
+          icon.contentTintColor = color;
+          cell.tint = color;
+        }
         [self.row addSubview:icon];
         [self.row addSubview:slider];
-        if (expanded && !self.reduced) {
+        if (expanded && !canvas.active && !self.reduced) {
           slider.wantsLayer = YES;
           CABasicAnimation *grow = [CABasicAnimation animationWithKeyPath:@"transform.scale.x"];
           grow.fromValue = @.26;
@@ -647,11 +714,24 @@ static NSString *duration(double t) {
     if (EQ(@"clock"))
       self.clock = b;
     [self prepareTile:b];
+    if ([a[@"kind"] isEqual:@"context"])
+      [self paintLive:b];
+    if (canvas.active) {
+      b.modelPick = self.ranked;
+      if ([a[@"foreground"] length] == 6)
+        b.customInk = rgb(a[@"foreground"]);
+      if (b.layer.backgroundColor)
+        b.panel = [NSColor colorWithCGColor:b.layer.backgroundColor];
+      if (b.layer.borderWidth > 0 && b.layer.borderColor)
+        b.outline = [NSColor colorWithCGColor:b.layer.borderColor];
+      b.layer.backgroundColor = nil;
+      b.layer.borderWidth = 0;
+    }
     [self.row addSubview:b];
     [self.tiles addObject:b];
   }
   BOOL connected = NO;
-  if (ON("connected") && !self.reduced && prior.count) {
+  if (!canvas.active && ON("connected") && !self.reduced && prior.count) {
     for (Tile *tile in self.tiles) {
       BOOL shared = NO;
       for (Tile *old in prior)
@@ -669,7 +749,7 @@ static NSString *duration(double t) {
       }
     }
   }
-  if (!self.reduced && !connected) {
+  if (!canvas.active && !self.reduced && !connected) {
     CATransition *t = [CATransition animation];
     t.type = [C[@"motion"] isEqual:@"Slide"] ? kCATransitionPush : kCATransitionFade;
     if (self.floating && self.runtime[@"direction"]) {
@@ -686,6 +766,10 @@ static NSString *duration(double t) {
 }
 - (void)slid:(NSSlider *)s {
   [self rememberAdjustment:s];
+  if (painted(s)) {
+    [canvasOf(self.row) touchAt:NSMinX(s.frame) + NSMidX([(NSSliderCell *)s.cell knobRectFlipped:NO])];
+    self.row.needsDisplay = YES;
+  }
   if (level(s.tag == 101, YES, s.floatValue) < 0)
     [self flash:@"Device unavailable"];
 }
@@ -966,6 +1050,10 @@ static NSString *duration(double t) {
   NSString *k = a[@"kind"], *v = a[@"value"];
   if (self.lockUntil > now())
     return;
+  if (b.recommendation) {
+    [self performRecommendation:b];
+    return;
+  }
   if (b.reason) {
     [self message:b.reason];
     return;
@@ -998,7 +1086,10 @@ static NSString *duration(double t) {
       return;
     }
   }
-  if (!self.reduced && [C[@"motion"] isEqual:@"Ripple"]) {
+  if (painted(b)) {
+    if (now() - canvasOf(self.row).lastPress > .2)
+      [canvasOf(self.row) touchAt:NSMidX(b.frame)];
+  } else if (!self.reduced && [C[@"motion"] isEqual:@"Ripple"]) {
     CALayer *dot = [CALayer layer];
     dot.frame = CGRectMake(b.bounds.size.width / 2 - 5, 10, 10, 10);
     dot.cornerRadius = 5;
@@ -1253,6 +1344,7 @@ static NSString *duration(double t) {
       [self.recents removeLastObject];
   }
   self.front = NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier ?: @"";
+  [self updateContext];
   if (R[@"talkGuard"] && ![self.front isEqual:@"us.zoom.xos"])
     [self baseStrip];
   if (R[@"workActive"] && ![self.front isEqual:NSBundle.mainBundle.bundleIdentifier] && ON("autoReturn") &&
@@ -1301,13 +1393,19 @@ static NSString *duration(double t) {
   }
   self.values = [NSMutableDictionary dictionary];
   self.remaining = [C[@"focus"] intValue] * 60;
-  self.row = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 994, 30)];
+  self.row = [[RBCanvas alloc] initWithFrame:NSMakeRect(0, 0, 994, 30)];
   self.row.wantsLayer = YES;
   [self.row.widthAnchor constraintEqualToConstant:994].active = YES;
   [self.row.heightAnchor constraintEqualToConstant:30].active = YES;
   self.row.appearance = [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
   [self go:C[@"startup"] ?: @"Home"];
+  [self registerLive];
   [self activated:nil];
+  [NSTimer scheduledTimerWithTimeInterval:.75
+                                  repeats:YES
+                                    block:^(NSTimer *t) {
+                                      [self updateContext];
+                                    }];
   [NSWorkspace.sharedWorkspace.notificationCenter addObserver:self
                                                      selector:@selector(activated:)
                                                          name:NSWorkspaceDidActivateApplicationNotification
