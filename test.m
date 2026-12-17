@@ -138,18 +138,26 @@ int main(void) {
       if ([b.recommendation isEqual:@"Focus"])
         adaptive = b;
     assert(adaptive);
+    [r applyPair:@[ @"Timer", @"Focus" ] model:YES];
+    assert([r.livePair.firstObject isEqual:@"Focus"] && [r.tiles containsObject:adaptive]);
     NSImage *homeShot = [canvas snapshot];
     assert(homeShot.size.width == 994 && homeShot.size.height == 30);
     [homeShot.TIFFRepresentation writeToFile:@"build/canvas-home.tiff" atomically:YES];
     [canvas touchAt:120];
     if (!canvas.reduced)
       assert(canvas.downX == 120 && canvas.frames.valid);
+    r.usedControls = [NSMutableDictionary dictionary];
     adaptive.appPID = -1;
     [r hit:adaptive];
     assert([r.page isEqual:@"Home"]);
     adaptive.appPID = r.livePID;
     [r hit:adaptive];
     assert([r.page isEqual:@"Focus"]);
+    NSArray *pool = @[ @"Focus", @"Timer", @"Clock" ];
+    assert([[r availableControls:pool pid:r.livePID] isEqual:@[ @"Timer" ]]);
+    assert([[r availableControls:pool pid:-2] containsObject:@"Focus"]);
+    r.usedControls[[NSString stringWithFormat:@"%d/Focus", r.livePID]] = @(now() - 125);
+    assert([[r availableControls:pool pid:r.livePID] containsObject:@"Focus"]);
     if (!canvas.reduced && ![config[@"motion"] isEqual:@"None"]) {
       assert(canvas.outgoing);
       canvas.changed = now() - .095;

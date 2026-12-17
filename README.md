@@ -2,13 +2,15 @@
 
 A customizable Touch Bar for MacBook Pro. Keep Home steady and bring up tools when you need them.
 
-[Download RibbonBar 4.0.0](https://github.com/therealvandad/RibbonBar/releases/download/v4.0.0/RibbonBar-4.0.0.dmg) · [Guide to all 100 features](IDEAS.md) · [Release and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v4.0.0)
+[Download RibbonBar 4.0.1](https://github.com/therealvandad/RibbonBar/releases/download/v4.0.1/RibbonBar-4.0.1.dmg) · [Guide to all 100 features](IDEAS.md) · [Release and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v4.0.1)
 
 ## Full-width canvas
 
 ![RibbonBar 4 transition from Home to Focus and back](docs/canvas.gif)
 
 This preview uses the native renderer with simulated taps and sample readings.
+
+Version 4.0.1 starts with borderless controls on compact pages and tool rows. Turn off **Borderless controls** to restore tinted backgrounds. Tune **Press movement** and **Meter width** in Appearance. Touch animations keep the hit targets stationary.
 
 Open **Customize RibbonBar → Appearance**. Try Lagoon, Dusk or Ice, or choose individual colors. Change the meter shape, icon size, AI labels and widths, touch light, tool row tint, typography and corners. Choose Ripple, Slide, Fade or None under Motion. Reduce Motion also suppresses the canvas touch waves. **Key → Ink color** overrides the default foreground on an individual key. **Reset canvas** restores canvas defaults. Turn off **Use the full-width canvas** to return to the previous renderer.
 
@@ -17,6 +19,8 @@ The canvas paints Home, page controls, expanded rails and tool rows. Existing Ap
 ## Adaptive controls
 
 On compact Home layouts with up to eight slots, one or two controls appear beside Play. Blue controls come from local rules. Mint controls come from the on-device model. Switching apps keeps the rest of Home in place. Tap to run an action. Pause suggestions from the menu bar or configure **Behavior → Context across apps** to change the delay, hide actions or exclude apps by bundle ID.
+
+The bar skips suggestions matching a Home label and keeps an unchanged pair in the same positions. After a tap, most suggestions rest for 45 seconds in that app. Media and Zoom In allow immediate repeats. Set the delay to zero in Behavior to disable it. The recent-action list lives in memory and clears on quit.
 
 RibbonBar checks the foreground app identifier. Choose **Enable detailed app context…** in the menu bar to grant Accessibility for focused control types, selection presence and shortcuts. Some apps expose limited information or use different shortcuts. Detected secure fields suppress suggestions. Optional clipboard timing uses a change counter. Ranking excludes document text, URLs, window titles, clipboard contents and screen images.
 
@@ -45,7 +49,7 @@ These previews use synthetic values. The physical bar can show different icons, 
 
 ## Install
 
-For a source build, run `bash package.sh`. The disk image is written to `build/RibbonBar-4.0.0.dmg`.
+For a source build, run `bash package.sh`. The disk image is written to `build/RibbonBar-4.0.1.dmg`.
 
 Open the disk image, launch **Install RibbonBar**, and choose **Install**. Start at login is optional. When upgrading, first quit RibbonBar from its menu. The app migrates compatible layouts on first launch. Removed controls and their preferences are discarded. Back up your settings before upgrading. The installer needs neither administrator privileges nor Xcode.
 

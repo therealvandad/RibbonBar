@@ -167,6 +167,8 @@ function smartSettings(title, field, box) {
   field('Let local AI choose Home controls', s, 'adaptive', 'checkbox')
   field('Suggestions', s, 'suggestionCount', 'range', [1, 2, 1])
   field('Wait before ranking (seconds)', s, 'smartDelay', 'range', [0.25, 3, 0.25])
+  field('Rest used suggestions (seconds)', s, 'suggestionRest', 'range', [0, 120, 5])
+  field('Skip actions already on Home', s, 'avoidPinned', 'checkbox')
   field('Use recent clipboard change timing', s, 'copySignal', 'checkbox')
   field(
     'Excluded bundle IDs',
@@ -423,6 +425,9 @@ function canvasSettings(title, field, button) {
   field('AI controls', s, 'canvasLabels', 'select', ['Both', 'Icons', 'Text'])
   field('AI control width', s, 'canvasAIWidth', 'range', [0.7, 3, 0.05])
   field('Icon size', s, 'canvasIcon', 'range', [12, 24, 1])
+  field('Borderless controls', s, 'canvasBare', 'checkbox')
+  field('Press movement', s, 'canvasSpring', 'range', [0, 0.15, 0.005])
+  field('Meter width', s, 'canvasSpan', 'range', [88, 180, 2])
   field('Home tint', s, 'canvasFill', 'range', [0, 0.4, 0.01])
   field('Meter shape', s, 'canvasMeter', 'select', ['Bars', 'Dots', 'Line'])
   field('Values on wide meters', s, 'canvasPercent', 'checkbox')

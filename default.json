@@ -5186,6 +5186,11 @@
   "contextKey": false,
   "smart": {
     "canvas": true,
+    "canvasBare": true,
+    "canvasSpring": 0.075,
+    "canvasSpan": 122,
+    "suggestionRest": 45,
+    "avoidPinned": true,
     "canvasAccent": "74EBD4",
     "canvasSun": "FFCA76",
     "canvasSound": "80CBFF",

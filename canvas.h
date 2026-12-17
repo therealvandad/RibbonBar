@@ -117,7 +117,8 @@
   [g drawInRect:NSMakeRect(x - w * .5, -12, w, 54) relativeCenterPosition:NSZeroPoint];
 }
 - (void)meter:(Tile *)key width:(double)w color:(NSColor *)ink {
-  double span = MIN(w - ([self.style[@"canvasPercent"] boolValue] && w >= 175 ? 42 : 14), 154),
+  double span = MIN(w - ([self.style[@"canvasPercent"] boolValue] && w >= 175 ? 42 : 14),
+                    [self.style[@"canvasSpan"] doubleValue]),
          left = (w - span) / 2, v = MAX(0, key.reading), length = span - 31;
   NSString *mode = self.style[@"canvasMeter"];
   if ([mode isEqual:@"Line"]) {
@@ -206,6 +207,8 @@
     ink = self.accent;
   if ([s[@"canvasMono"] boolValue])
     ink = self.accent;
+  if ([s[@"canvasBare"] boolValue] && !b.effect && !b.explicitPanel && ![s[@"canvasMono"] boolValue])
+    ink = [ink blendedColorWithFraction:b.meter ? .20 : .13 ofColor:NSColor.whiteColor] ?: ink;
   if (b.customInk)
     ink = b.customInk;
   if (b.reason)
@@ -215,11 +218,11 @@
   NSBezierPath *path = [NSBezierPath bezierPathWithRoundedRect:NSInsetRect(b.bounds, 1, 1)
                                                        xRadius:b.layer.cornerRadius
                                                        yRadius:b.layer.cornerRadius];
-  if (b.panel && !b.recommendation) {
+  if (b.panel && !b.recommendation && (b.explicitPanel || ![s[@"canvasBare"] boolValue] || b.effect)) {
     [b.panel setFill];
     [path fill];
   }
-  if (featured) {
+  if (featured && ![s[@"canvasBare"] boolValue]) {
     double a = [s[@"canvasFill"] doubleValue];
     if (a > 0)
       wash(path, @[ [ink colorWithAlphaComponent:a * .42], [ink colorWithAlphaComponent:a] ], 90);
@@ -235,7 +238,8 @@
     return;
   }
   if (b.meter && w >= 96 && b.reading >= 0) {
-    double span = MIN(w - ([self.style[@"canvasPercent"] boolValue] && w >= 175 ? 42 : 14), 154);
+    double span = MIN(w - ([self.style[@"canvasPercent"] boolValue] && w >= 175 ? 42 : 14),
+                      [self.style[@"canvasSpan"] doubleValue]);
     [self meter:b width:w color:ink];
     NSAffineTransform *p = [NSAffineTransform transform];
     [p translateXBy:(w - span) / 2 yBy:0];
@@ -264,7 +268,10 @@
   NSBezierPath *shape = [NSBezierPath bezierPathWithRoundedRect:rect
                                                         xRadius:[self.style[@"canvasPadRadius"] doubleValue]
                                                         yRadius:[self.style[@"canvasPadRadius"] doubleValue]];
-  [[ink colorWithAlphaComponent:p.tracking ? .29 : [self.style[@"canvasToolFill"] doubleValue]] setFill];
+  [[ink colorWithAlphaComponent:p.tracking ? .18
+                                : [self.style[@"canvasBare"] boolValue]
+                                    ? 0
+                                    : [self.style[@"canvasToolFill"] doubleValue]] setFill];
   [shape fill];
   [shape addClip];
   if (p.picture)
@@ -291,6 +298,17 @@
     NSAffineTransform *p = [NSAffineTransform transform];
     [p translateXBy:NSMinX(v.frame) yBy:NSMinY(v.frame)];
     [p concat];
+    // Transform only the paint. The physical hit area stays fixed during spring feedback.
+    double age = (now() - self.lastPress) * self.speed;
+    if (!self.reduced && age >= 0 && age < .48 && [v isKindOfClass:Tile.class] &&
+        self.downX >= NSMinX(v.frame) && self.downX < NSMaxX(v.frame)) {
+      double scale = 1 - [self.style[@"canvasSpring"] doubleValue] * exp(-age * 9) * sin(age * 22) * 1.8;
+      NSAffineTransform *press = [NSAffineTransform transform];
+      [press translateXBy:NSMidX(v.bounds) yBy:15];
+      [press scaleBy:scale];
+      [press translateXBy:-NSMidX(v.bounds) yBy:-15];
+      [press concat];
+    }
     if ([v isKindOfClass:RBControlRail.class]) {
       Rail *cell = (Rail *)[(NSSlider *)v cell];
       NSRect track = NSInsetRect(v.bounds, 9, 0);
@@ -343,8 +361,8 @@
   }
   double age = (t - self.lastPress) * self.speed / .48;
   if (!self.reduced && age < 1) {
-    double intensity = [self.style[@"canvasGlow"] doubleValue] * (1 - age);
-    [self light:self.downX width:90 + 190 * age color:self.accent intensity:intensity];
+    double intensity = [self.style[@"canvasGlow"] doubleValue] * pow(1 - age, 2);
+    [self light:self.downX width:85 + 175 * (1 - pow(1 - age, 3)) color:self.accent intensity:intensity];
     if ([self.style[@"canvasWave"] boolValue])
       for (int i = -1; i <= 1; i += 2)
         [self light:self.downX + i * 330 * (1 - pow(1 - age, 2))

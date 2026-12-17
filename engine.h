@@ -35,7 +35,7 @@ static NSString *duration(double t) {
 #import "context.h"
 @interface Tile : NSButton
 @property NSColor *panel, *outline, *customInk;
-@property BOOL modelPick;
+@property BOOL modelPick, explicitPanel;
 - (void)paintEffect;
 @property NSString *recommendation;
 @property pid_t appPID;
@@ -218,6 +218,7 @@ static NSString *duration(double t) {
 @interface Ribbon () <WKScriptMessageHandler>
 @property NSString *contextID;
 @property NSCache *rankCache;
+@property NSMutableDictionary *usedControls;
 @property NSMenuItem *liveStatus;
 @property NSArray *livePair;
 @property pid_t livePID, pairPID;
@@ -717,6 +718,7 @@ static NSString *duration(double t) {
     if ([a[@"kind"] isEqual:@"context"])
       [self paintLive:b];
     if (canvas.active) {
+      b.explicitPanel = !self.floating || a[@"hex"] != nil;
       b.modelPick = self.ranked;
       if ([a[@"foreground"] length] == 6)
         b.customInk = rgb(a[@"foreground"]);

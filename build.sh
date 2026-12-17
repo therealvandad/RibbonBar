@@ -19,8 +19,8 @@ cat > "$app/Contents/Info.plist" <<'XML'
 <key>CFBundleIdentifier</key><string>local.ribbonbar.RibbonBar</string>
 <key>CFBundleName</key><string>RibbonBar</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>400</string>
-<key>CFBundleShortVersionString</key><string>4.0.0</string>
+<key>CFBundleVersion</key><string>401</string>
+<key>CFBundleShortVersionString</key><string>4.0.1</string>
 <key>CFBundleIconFile</key><string>Ribbon.icns</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>

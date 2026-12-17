@@ -16,8 +16,8 @@ cat > "$pkg/Contents/Info.plist" <<'XML'
 <key>CFBundleIdentifier</key><string>local.ribbonbar.Setup</string>
 <key>CFBundleName</key><string>Install RibbonBar</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>400</string>
-<key>CFBundleShortVersionString</key><string>4.0.0</string>
+<key>CFBundleVersion</key><string>401</string>
+<key>CFBundleShortVersionString</key><string>4.0.1</string>
 <key>CFBundleIconFile</key><string>Ribbon.icns</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 </dict></plist>
@@ -26,6 +26,6 @@ clang -arch arm64 -arch x86_64 -fobjc-arc -framework Cocoa Installer.m -o "$pkg/
 codesign --force -s - "$pkg"
 codesign --verify --deep --strict "$pkg"
 printf '%s\n' 'Open Install RibbonBar. Requires macOS 13 or later and a physical Touch Bar.' 'This build is ad-hoc signed and not notarized. macOS may block it.' 'Source and build instructions: https://github.com/therealvandad/RibbonBar' > "$stage/Read me.txt"
-hdiutil create -ov -quiet -fs HFS+ -volname "RibbonBar 4.0" -srcfolder "$stage" -format UDZO build/RibbonBar-4.0.0.dmg
-hdiutil verify build/RibbonBar-4.0.0.dmg
-(cd build && shasum -a 256 RibbonBar-4.0.0.dmg > SHA256SUMS.txt)
+hdiutil create -ov -quiet -fs HFS+ -volname "RibbonBar 4.0" -srcfolder "$stage" -format UDZO build/RibbonBar-4.0.1.dmg
+hdiutil verify build/RibbonBar-4.0.1.dmg
+(cd build && shasum -a 256 RibbonBar-4.0.1.dmg > SHA256SUMS.txt)

@@ -11,6 +11,7 @@
               keyEquivalent:@""
                     atIndex:3]
       .target = self;
+  self.usedControls = [NSMutableDictionary dictionary];
   self.rankCache = [NSCache new];
   self.rankCache.countLimit = 48;
 }
@@ -41,6 +42,10 @@
     pair = [pair subarrayWithRange:NSMakeRange(0, [OPTIONS[@"suggestionCount"] integerValue])];
   BOOL missing = pair.count && self.tiles.count <= 8 && !R[@"expanded"] &&
                  ![[self.tiles valueForKey:@"uid"] containsObject:@"live.left"];
+  // Keep the same physical positions when the model merely reverses the two choices.
+  if (pair.count == 2 && self.pairPID == self.livePID &&
+      [[NSSet setWithArray:pair] isEqual:[NSSet setWithArray:self.livePair ?: @[]]])
+    pair = self.livePair;
   if (!missing && [self.livePair isEqual:pair] && self.ranked == model && self.pairPID == self.livePID)
     return;
   self.livePair = pair;
@@ -79,6 +84,28 @@
     });
   });
 }
+- (NSArray *)availableControls:(NSArray *)source pid:(pid_t)pid {
+  NSMutableArray *out = [NSMutableArray array];
+  NSMutableSet *pinned = [NSMutableSet set];
+  if (ON("avoidPinned"))
+    for (NSString *uid in PAGES[@"Home"]) {
+      NSString *title = A[uid][@"label"];
+      if (title.length)
+        [pinned addObject:title.lowercaseString];
+    }
+  double time = now(), delay = [OPTIONS[@"suggestionRest"] doubleValue];
+  for (NSString *key in self.usedControls.allKeys)
+    if (time - [self.usedControls[key] doubleValue] >= delay)
+      [self.usedControls removeObjectForKey:key];
+  for (NSString *name in source) {
+    if ([pinned containsObject:name.lowercaseString])
+      continue;
+    if (self.usedControls[[NSString stringWithFormat:@"%d/%@", pid, name]])
+      continue;
+    [out addObject:name];
+  }
+  return out;
+}
 - (void)considerApp:(NSString *)bid pid:(pid_t)pid role:(NSString *)role trusted:(BOOL)trusted {
   BOOL recent = NO;
   if (ON("copySignal")) {
@@ -89,11 +116,11 @@
     recent = now() < self.clipUntil;
   }
   self.livePID = pid;
-  NSArray *choices = rbCandidates(bid, role, trusted, recent, OPTIONS);
+  NSArray *choices = [self availableControls:rbCandidates(bid, role, trusted, recent, OPTIONS) pid:pid];
   if (choices.count < 2) {
     self.contextID = nil;
-    [self applyPair:@[] model:NO];
-    self.liveStatus.title = @"Suggestions hidden";
+    [self applyPair:choices model:NO];
+    self.liveStatus.title = choices.count ? @"One available action" : @"Suggestions hidden";
     return;
   }
   NSString *key =
@@ -208,5 +235,9 @@
   } else if ([kind isEqual:@"media"]) {
     tile.tag = 7 + [value intValue];
     [self tap:tile];
+  }
+  if ([OPTIONS[@"suggestionRest"] doubleValue] > 0 && ![kind isEqual:@"media"] &&
+      ![name isEqual:@"Zoom in"]) {
+    self.usedControls[[NSString stringWithFormat:@"%d/%@", tile.appPID, name]] = @(now());
   }
 }
