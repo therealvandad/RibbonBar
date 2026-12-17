@@ -1,0 +1,6147 @@
+{
+  "actions": {
+    "a0": {
+      "label": "Finder",
+      "kind": "app",
+      "value": "/System/Library/CoreServices/Finder.app",
+      "icon": "",
+      "color": 0,
+      "w": 0.94
+    },
+    "a1": {
+      "label": "Chrome",
+      "kind": "app",
+      "value": "/Applications/Google Chrome.app",
+      "icon": "",
+      "color": 0,
+      "w": 0.94
+    },
+    "a2": {
+      "label": "ChatGPT",
+      "kind": "app",
+      "value": "/Applications/ChatGPT.app",
+      "icon": "",
+      "color": 0,
+      "w": 0.94
+    },
+    "a3": {
+      "label": "Code",
+      "kind": "app",
+      "value": "/Applications/Visual Studio Code.app",
+      "icon": "",
+      "color": 0,
+      "w": 0.94
+    },
+    "a4": {
+      "label": "Terminal",
+      "kind": "app",
+      "value": "/System/Applications/Utilities/Terminal.app",
+      "icon": "",
+      "color": 0,
+      "w": 0.94
+    },
+    "a5": {
+      "label": "Music",
+      "kind": "app",
+      "value": "/System/Applications/Music.app",
+      "icon": "",
+      "color": 0,
+      "w": 0.94
+    },
+    "a6": {
+      "label": "Calendar",
+      "kind": "app",
+      "value": "/System/Applications/Calendar.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a7": {
+      "label": "Notes",
+      "kind": "app",
+      "value": "/System/Applications/Notes.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a8": {
+      "label": "Mail",
+      "kind": "app",
+      "value": "/System/Applications/Mail.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a9": {
+      "label": "Safari",
+      "kind": "app",
+      "value": "/Applications/Safari.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a10": {
+      "label": "Calculator",
+      "kind": "app",
+      "value": "/System/Applications/Calculator.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a11": {
+      "label": "OBS",
+      "kind": "app",
+      "value": "/Applications/OBS.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a12": {
+      "label": "Settings",
+      "kind": "app",
+      "value": "/System/Applications/System Settings.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a13": {
+      "label": "Monitor",
+      "kind": "app",
+      "value": "/System/Applications/Utilities/Activity Monitor.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a14": {
+      "label": "Xcode",
+      "kind": "app",
+      "value": "/Applications/Xcode.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a15": {
+      "label": "Arduino",
+      "kind": "app",
+      "value": "/Applications/Arduino IDE.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "a16": {
+      "label": "Reminders",
+      "kind": "app",
+      "value": "/System/Applications/Reminders.app",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "m0": {
+      "label": "Prev",
+      "kind": "media",
+      "value": 0,
+      "icon": "backward.fill",
+      "color": 1,
+      "w": 1
+    },
+    "m1": {
+      "label": "Play",
+      "kind": "media",
+      "value": 1,
+      "icon": "playpause.fill",
+      "color": 1,
+      "w": 1
+    },
+    "m2": {
+      "label": "Next",
+      "kind": "media",
+      "value": 2,
+      "icon": "forward.fill",
+      "color": 1,
+      "w": 1
+    },
+    "m3": {
+      "label": "Dim",
+      "kind": "media",
+      "value": 3,
+      "icon": "sun.min.fill",
+      "color": 2,
+      "w": 1
+    },
+    "m4": {
+      "label": "Bright",
+      "kind": "media",
+      "value": 4,
+      "icon": "sun.max.fill",
+      "color": 2,
+      "w": 1
+    },
+    "m5": {
+      "label": "Mute",
+      "kind": "media",
+      "value": 5,
+      "icon": "speaker.slash.fill",
+      "color": 3,
+      "w": 1
+    },
+    "m6": {
+      "label": "Louder",
+      "kind": "media",
+      "value": 6,
+      "icon": "speaker.wave.3.fill",
+      "color": 3,
+      "w": 1
+    },
+    "m7": {
+      "label": "Softer",
+      "kind": "media",
+      "value": 7,
+      "icon": "speaker.wave.1.fill",
+      "color": 3,
+      "w": 1
+    },
+    "edit": {
+      "label": "Studio",
+      "kind": "local",
+      "value": "",
+      "icon": "slider.horizontal.3",
+      "color": 1,
+      "w": 0.68
+    },
+    "auto": {
+      "label": "Auto",
+      "kind": "local",
+      "value": "",
+      "icon": "wand.and.stars",
+      "color": 1,
+      "w": 1
+    },
+    "theme": {
+      "label": "Theme",
+      "kind": "local",
+      "value": "",
+      "icon": "paintpalette.fill",
+      "color": 1,
+      "w": 1
+    },
+    "hub": {
+      "label": "Pages",
+      "kind": "local",
+      "value": "",
+      "icon": "square.grid.2x2.fill",
+      "color": 1,
+      "w": 0.68
+    },
+    "home": {
+      "label": "Home",
+      "kind": "local",
+      "value": "",
+      "icon": "house.fill",
+      "color": 1,
+      "w": 0.68
+    },
+    "back": {
+      "label": "Back",
+      "kind": "local",
+      "value": "",
+      "icon": "chevron.left",
+      "color": 1,
+      "w": 0.68
+    },
+    "next": {
+      "label": "Next",
+      "kind": "local",
+      "value": "",
+      "icon": "chevron.right",
+      "color": 1,
+      "w": 0.68
+    },
+    "clock": {
+      "label": "Clock",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.35
+    },
+    "battery": {
+      "label": "Battery",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.35
+    },
+    "cpu": {
+      "label": "Cpu",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "ram": {
+      "label": "Ram",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "disk": {
+      "label": "Disk",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "uptime": {
+      "label": "Uptime",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "date": {
+      "label": "Date",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "persian": {
+      "label": "Persian",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "timer": {
+      "label": "Timer",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "elapsed": {
+      "label": "Elapsed",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "dice": {
+      "label": "Dice",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "tempo": {
+      "label": "Tempo",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "points": {
+      "label": "Points",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "count": {
+      "label": "Count",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.65
+    },
+    "start": {
+      "label": "Focus",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "pause": {
+      "label": "Pause",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "plus": {
+      "label": "+5 min",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "reset": {
+      "label": "Reset",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "short": {
+      "label": "Break",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "long": {
+      "label": "Long",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "watch": {
+      "label": "Start/Stop",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "lap": {
+      "label": "Lap",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "clear": {
+      "label": "Clear",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "roll": {
+      "label": "Roll",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "target": {
+      "label": "Hit center",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 4
+    },
+    "pet": {
+      "label": "Pet",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 4
+    },
+    "wave": {
+      "label": "Aurora",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 4
+    },
+    "bpm": {
+      "label": "Tap BPM",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "minus": {
+      "label": "−5 min",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "plusCount": {
+      "label": "+1",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "minusCount": {
+      "label": "−1",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "s0": {
+      "label": "Battery",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Battery-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s1": {
+      "label": "Sound",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Sound-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s2": {
+      "label": "Displays",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Displays-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s3": {
+      "label": "Keyboard",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Keyboard-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s4": {
+      "label": "Wi-Fi",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Wi-Fi-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s5": {
+      "label": "Bluetooth",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Bluetooth-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s6": {
+      "label": "Network",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Network-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s7": {
+      "label": "Accessibility",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Accessibility-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s8": {
+      "label": "Trackpad",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Trackpad-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s9": {
+      "label": "Notifications",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Notifications-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s10": {
+      "label": "Focus",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Focus-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s11": {
+      "label": "Wallpaper",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s12": {
+      "label": "General",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.General-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "s13": {
+      "label": "PrivacySecurity",
+      "kind": "url",
+      "value": "x-apple.systempreferences:com.apple.PrivacySecurity-Settings.extension",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f0": {
+      "label": "Downloads",
+      "kind": "folder",
+      "value": "~/Downloads",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f1": {
+      "label": "Desktop",
+      "kind": "folder",
+      "value": "~/Desktop",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f2": {
+      "label": "Documents",
+      "kind": "folder",
+      "value": "~/Documents",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f3": {
+      "label": "Developer",
+      "kind": "folder",
+      "value": "~/Developer",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f4": {
+      "label": "Pictures",
+      "kind": "folder",
+      "value": "~/Pictures",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f5": {
+      "label": "Movies",
+      "kind": "folder",
+      "value": "~/Movies",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f6": {
+      "label": "Music",
+      "kind": "folder",
+      "value": "~/Music",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f7": {
+      "label": "Applications",
+      "kind": "folder",
+      "value": "~/Applications",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f8": {
+      "label": "Home",
+      "kind": "folder",
+      "value": "~",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "f9": {
+      "label": "Trash",
+      "kind": "folder",
+      "value": "~/.Trash",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "Browser.New": {
+      "label": "New",
+      "kind": "key",
+      "value": "ct",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Browser.Reopen": {
+      "label": "Reopen",
+      "kind": "key",
+      "value": "cst",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Browser.Bookmark": {
+      "label": "Bookmark",
+      "kind": "key",
+      "value": "cd",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Browser.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Browser.Next hit": {
+      "label": "Next hit",
+      "kind": "key",
+      "value": "cg",
+      "icon": "",
+      "color": 2,
+      "w": 1.08
+    },
+    "Browser.Prev hit": {
+      "label": "Prev hit",
+      "kind": "key",
+      "value": "csg",
+      "icon": "",
+      "color": 2,
+      "w": 1.08
+    },
+    "Browser.URL": {
+      "label": "URL",
+      "kind": "key",
+      "value": "cl",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Browser.Zoom +": {
+      "label": "Zoom +",
+      "kind": "key",
+      "value": "c=",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Browser.Zoom −": {
+      "label": "Zoom −",
+      "kind": "key",
+      "value": "c-",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Browser.100%": {
+      "label": "100%",
+      "kind": "key",
+      "value": "c0",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Browser.Private": {
+      "label": "Private",
+      "kind": "key",
+      "value": "csn",
+      "icon": "",
+      "color": 3,
+      "w": 0.9450000000000001
+    },
+    "Browser.History": {
+      "label": "History",
+      "kind": "key",
+      "value": "cy",
+      "icon": "",
+      "color": 3,
+      "w": 0.9450000000000001
+    },
+    "Browser.Reload": {
+      "label": "Reload",
+      "kind": "key",
+      "value": "csr",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Browser.Back": {
+      "label": "Back",
+      "kind": "key",
+      "value": "c[",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Browser.Forward": {
+      "label": "Forward",
+      "kind": "key",
+      "value": "c]",
+      "icon": "",
+      "color": 4,
+      "w": 0.9450000000000001
+    },
+    "Browser.Next tab": {
+      "label": "Next tab",
+      "kind": "key",
+      "value": "xtab",
+      "icon": "",
+      "color": 4,
+      "w": 1.08
+    },
+    "Browser.Prev tab": {
+      "label": "Prev tab",
+      "kind": "key",
+      "value": "xstab",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Browser.Inspect": {
+      "label": "Inspect",
+      "kind": "key",
+      "value": "coi",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Browser.Source": {
+      "label": "Source",
+      "kind": "key",
+      "value": "cou",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Browser.Downloads": {
+      "label": "Downloads",
+      "kind": "key",
+      "value": "coj",
+      "icon": "",
+      "color": 1,
+      "w": 1.215
+    },
+    "Finder.Window": {
+      "label": "Window",
+      "kind": "key",
+      "value": "cn",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Finder.Folder": {
+      "label": "Folder",
+      "kind": "key",
+      "value": "csn",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Finder.Parent": {
+      "label": "Parent",
+      "kind": "key",
+      "value": "cup",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Finder.Open": {
+      "label": "Open",
+      "kind": "key",
+      "value": "cdown",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Finder.Preview": {
+      "label": "Preview",
+      "kind": "key",
+      "value": "space",
+      "icon": "",
+      "color": 2,
+      "w": 0.9450000000000001
+    },
+    "Finder.Hidden": {
+      "label": "Hidden",
+      "kind": "key",
+      "value": "cs.",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Finder.Path": {
+      "label": "Path",
+      "kind": "key",
+      "value": "coC",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Finder.Copy": {
+      "label": "Copy",
+      "kind": "key",
+      "value": "cc",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Finder.Duplicate": {
+      "label": "Duplicate",
+      "kind": "key",
+      "value": "cd",
+      "icon": "",
+      "color": 3,
+      "w": 1.215
+    },
+    "Finder.Alias": {
+      "label": "Alias",
+      "kind": "key",
+      "value": "cl",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Finder.Info": {
+      "label": "Info",
+      "kind": "key",
+      "value": "ci",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Finder.List": {
+      "label": "List",
+      "kind": "key",
+      "value": "c2",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Finder.Icons": {
+      "label": "Icons",
+      "kind": "key",
+      "value": "c1",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Finder.Columns": {
+      "label": "Columns",
+      "kind": "key",
+      "value": "c3",
+      "icon": "",
+      "color": 4,
+      "w": 0.9450000000000001
+    },
+    "Finder.Gallery": {
+      "label": "Gallery",
+      "kind": "key",
+      "value": "c4",
+      "icon": "",
+      "color": 4,
+      "w": 0.9450000000000001
+    },
+    "Finder.Go": {
+      "label": "Go",
+      "kind": "key",
+      "value": "csg",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Finder.Undo": {
+      "label": "Undo",
+      "kind": "key",
+      "value": "cz",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Finder.Home": {
+      "label": "Home",
+      "kind": "key",
+      "value": "csh",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Finder.Downloads": {
+      "label": "Downloads",
+      "kind": "key",
+      "value": "coL",
+      "icon": "",
+      "color": 1,
+      "w": 1.215
+    },
+    "Code.Symbol": {
+      "label": "Symbol",
+      "kind": "key",
+      "value": "cso",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Code.File": {
+      "label": "File",
+      "kind": "key",
+      "value": "cp",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Code.Actions": {
+      "label": "Actions",
+      "kind": "key",
+      "value": "csP",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Code.Terminal": {
+      "label": "Terminal",
+      "kind": "key",
+      "value": "xBT",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Code.Breakpoint": {
+      "label": "Breakpoint",
+      "kind": "key",
+      "value": "F9",
+      "icon": "",
+      "color": 2,
+      "w": 1.35
+    },
+    "Code.Step": {
+      "label": "Step",
+      "kind": "key",
+      "value": "F10",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Code.Into": {
+      "label": "Into",
+      "kind": "key",
+      "value": "F11",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Code.Run": {
+      "label": "Run",
+      "kind": "key",
+      "value": "F5",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Code.Rename": {
+      "label": "Rename",
+      "kind": "key",
+      "value": "F2",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Code.Definition": {
+      "label": "Definition",
+      "kind": "key",
+      "value": "F12",
+      "icon": "",
+      "color": 3,
+      "w": 1.35
+    },
+    "Code.References": {
+      "label": "References",
+      "kind": "key",
+      "value": "sF12",
+      "icon": "",
+      "color": 3,
+      "w": 1.35
+    },
+    "Code.Format": {
+      "label": "Format",
+      "kind": "key",
+      "value": "soF",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Code.Wrap": {
+      "label": "Wrap",
+      "kind": "key",
+      "value": "oz",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Code.Split": {
+      "label": "Split",
+      "kind": "key",
+      "value": "cBS",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Code.Fix": {
+      "label": "Fix",
+      "kind": "key",
+      "value": "c.",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Code.Errors": {
+      "label": "Errors",
+      "kind": "key",
+      "value": "csM",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Code.Search": {
+      "label": "Search",
+      "kind": "key",
+      "value": "csF",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Code.Debug": {
+      "label": "Debug",
+      "kind": "key",
+      "value": "csD",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Code.Back": {
+      "label": "Back",
+      "kind": "key",
+      "value": "x-",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Code.Save": {
+      "label": "Save",
+      "kind": "key",
+      "value": "cs",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Terminal.New tab": {
+      "label": "New tab",
+      "kind": "key",
+      "value": "ct",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Terminal.Split": {
+      "label": "Split",
+      "kind": "key",
+      "value": "cd",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Terminal.History": {
+      "label": "History",
+      "kind": "key",
+      "value": "xr",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Terminal.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Terminal.Prev prompt": {
+      "label": "Prev prompt",
+      "kind": "key",
+      "value": "cup",
+      "icon": "",
+      "color": 2,
+      "w": 1.485
+    },
+    "Terminal.Clear": {
+      "label": "Clear",
+      "kind": "key",
+      "value": "ck",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Terminal.Bigger": {
+      "label": "Bigger",
+      "kind": "key",
+      "value": "c=",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Terminal.Smaller": {
+      "label": "Smaller",
+      "kind": "key",
+      "value": "c-",
+      "icon": "",
+      "color": 2,
+      "w": 0.9450000000000001
+    },
+    "Terminal.Default": {
+      "label": "Default",
+      "kind": "key",
+      "value": "c0",
+      "icon": "",
+      "color": 3,
+      "w": 0.9450000000000001
+    },
+    "Terminal.Tabs": {
+      "label": "Tabs",
+      "kind": "key",
+      "value": "csBS",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Terminal.Next": {
+      "label": "Next",
+      "kind": "key",
+      "value": "cs]",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Terminal.Previous": {
+      "label": "Previous",
+      "kind": "key",
+      "value": "cs[",
+      "icon": "",
+      "color": 3,
+      "w": 1.08
+    },
+    "Write.Undo": {
+      "label": "Undo",
+      "kind": "key",
+      "value": "cz",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Write.Redo": {
+      "label": "Redo",
+      "kind": "key",
+      "value": "csz",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Write.Bold": {
+      "label": "Bold",
+      "kind": "key",
+      "value": "cb",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Write.Italic": {
+      "label": "Italic",
+      "kind": "key",
+      "value": "ci",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Write.Underline": {
+      "label": "Underline",
+      "kind": "key",
+      "value": "cu",
+      "icon": "",
+      "color": 2,
+      "w": 1.215
+    },
+    "Write.Select": {
+      "label": "Select",
+      "kind": "key",
+      "value": "ca",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Write.Copy": {
+      "label": "Copy",
+      "kind": "key",
+      "value": "cc",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Write.Plain paste": {
+      "label": "Plain paste",
+      "kind": "key",
+      "value": "cosv",
+      "icon": "",
+      "color": 2,
+      "w": 1.485
+    },
+    "Write.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Write.Save": {
+      "label": "Save",
+      "kind": "key",
+      "value": "cs",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Write.Print": {
+      "label": "Print",
+      "kind": "key",
+      "value": "cp",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Write.Start": {
+      "label": "Start",
+      "kind": "key",
+      "value": "cleft",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Write.End": {
+      "label": "End",
+      "kind": "key",
+      "value": "cright",
+      "icon": "",
+      "color": 4,
+      "w": 0.9
+    },
+    "Mail.Compose": {
+      "label": "Compose",
+      "kind": "key",
+      "value": "cn",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Mail.Reply": {
+      "label": "Reply",
+      "kind": "key",
+      "value": "cr",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Mail.Reply all": {
+      "label": "Reply all",
+      "kind": "key",
+      "value": "csr",
+      "icon": "",
+      "color": 1,
+      "w": 1.215
+    },
+    "Mail.Forward": {
+      "label": "Forward",
+      "kind": "key",
+      "value": "csf",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Mail.Flag": {
+      "label": "Flag",
+      "kind": "key",
+      "value": "csl",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Mail.Unread": {
+      "label": "Unread",
+      "kind": "key",
+      "value": "csu",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Mail.Attach": {
+      "label": "Attach",
+      "kind": "key",
+      "value": "csA",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Mail.Search": {
+      "label": "Search",
+      "kind": "key",
+      "value": "cof",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Mail.New mail": {
+      "label": "New mail",
+      "kind": "key",
+      "value": "csn",
+      "icon": "",
+      "color": 3,
+      "w": 1.08
+    },
+    "Slides.Back": {
+      "label": "Back",
+      "kind": "key",
+      "value": "left",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Slides.Next": {
+      "label": "Next",
+      "kind": "key",
+      "value": "right",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Slides.First": {
+      "label": "First",
+      "kind": "key",
+      "value": "home",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Slides.Last": {
+      "label": "Last",
+      "kind": "key",
+      "value": "end",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Slides.Black": {
+      "label": "Black",
+      "kind": "key",
+      "value": "b",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Slides.White": {
+      "label": "White",
+      "kind": "key",
+      "value": "w",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Slides.Current": {
+      "label": "Current",
+      "kind": "key",
+      "value": "csreturn",
+      "icon": "",
+      "color": 2,
+      "w": 0.9450000000000001
+    },
+    "Slides.End": {
+      "label": "End",
+      "kind": "key",
+      "value": "esc",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Photos.Prev": {
+      "label": "Prev",
+      "kind": "key",
+      "value": "left",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Photos.Next": {
+      "label": "Next",
+      "kind": "key",
+      "value": "right",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Photos.Favorite": {
+      "label": "Favorite",
+      "kind": "key",
+      "value": ".",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Photos.Edit": {
+      "label": "Edit",
+      "kind": "key",
+      "value": "return",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Photos.Zoom": {
+      "label": "Zoom",
+      "kind": "key",
+      "value": "z",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Photos.Info": {
+      "label": "Info",
+      "kind": "key",
+      "value": "ci",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Photos.Rotate": {
+      "label": "Rotate",
+      "kind": "key",
+      "value": "cr",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Photos.Search": {
+      "label": "Search",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Photos.Original": {
+      "label": "Original",
+      "kind": "key",
+      "value": "m",
+      "icon": "",
+      "color": 3,
+      "w": 1.08
+    },
+    "Studio 3D.Grab": {
+      "label": "Grab",
+      "kind": "key",
+      "value": "g",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Studio 3D.Rotate": {
+      "label": "Rotate",
+      "kind": "key",
+      "value": "r",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Studio 3D.Scale": {
+      "label": "Scale",
+      "kind": "key",
+      "value": "s",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Studio 3D.Y": {
+      "label": "Y",
+      "kind": "key",
+      "value": "y",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Studio 3D.Z": {
+      "label": "Z",
+      "kind": "key",
+      "value": "z",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Studio 3D.Edit": {
+      "label": "Edit",
+      "kind": "key",
+      "value": "tab",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Studio 3D.Shade": {
+      "label": "Shade",
+      "kind": "key",
+      "value": "z",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Studio 3D.Insert": {
+      "label": "Insert",
+      "kind": "key",
+      "value": "i",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Studio 3D.Play": {
+      "label": "Play",
+      "kind": "key",
+      "value": "space",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Studio 3D.Render": {
+      "label": "Render",
+      "kind": "key",
+      "value": "F12",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Studio 3D.Undo": {
+      "label": "Undo",
+      "kind": "key",
+      "value": "cz",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Sheets.Fill down": {
+      "label": "Fill down",
+      "kind": "key",
+      "value": "cd",
+      "icon": "",
+      "color": 1,
+      "w": 1.215
+    },
+    "Sheets.Fill right": {
+      "label": "Fill right",
+      "kind": "key",
+      "value": "cr",
+      "icon": "",
+      "color": 1,
+      "w": 1.35
+    },
+    "Sheets.Filter": {
+      "label": "Filter",
+      "kind": "key",
+      "value": "csf",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Sheets.Format": {
+      "label": "Format",
+      "kind": "key",
+      "value": "c1",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Sheets.Percent": {
+      "label": "Percent",
+      "kind": "key",
+      "value": "xs5",
+      "icon": "",
+      "color": 2,
+      "w": 0.9450000000000001
+    },
+    "Sheets.Number": {
+      "label": "Number",
+      "kind": "key",
+      "value": "xs1",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Sheets.Date": {
+      "label": "Date",
+      "kind": "key",
+      "value": "x;",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Sheets.Time": {
+      "label": "Time",
+      "kind": "key",
+      "value": "xs;",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Sheets.Sum": {
+      "label": "Sum",
+      "kind": "key",
+      "value": "csT",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Sheets.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Reading.Prev": {
+      "label": "Prev",
+      "kind": "key",
+      "value": "pageup",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Reading.Next": {
+      "label": "Next",
+      "kind": "key",
+      "value": "pagedown",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Reading.First": {
+      "label": "First",
+      "kind": "key",
+      "value": "home",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Reading.Last": {
+      "label": "Last",
+      "kind": "key",
+      "value": "end",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Reading.Zoom +": {
+      "label": "Zoom +",
+      "kind": "key",
+      "value": "c=",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Reading.Zoom −": {
+      "label": "Zoom −",
+      "kind": "key",
+      "value": "c-",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Reading.Actual": {
+      "label": "Actual",
+      "kind": "key",
+      "value": "c0",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Reading.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Reading.Next hit": {
+      "label": "Next hit",
+      "kind": "key",
+      "value": "cg",
+      "icon": "",
+      "color": 3,
+      "w": 1.08
+    },
+    "Reading.Rotate": {
+      "label": "Rotate",
+      "kind": "key",
+      "value": "cr",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Reading.Highlight": {
+      "label": "Highlight",
+      "kind": "key",
+      "value": "cxh",
+      "icon": "",
+      "color": 3,
+      "w": 1.215
+    },
+    "Web.DevTools": {
+      "label": "DevTools",
+      "kind": "key",
+      "value": "coi",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Web.Console": {
+      "label": "Console",
+      "kind": "key",
+      "value": "coj",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Web.Inspect": {
+      "label": "Inspect",
+      "kind": "key",
+      "value": "csc",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Web.Devices": {
+      "label": "Devices",
+      "kind": "key",
+      "value": "csm",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Web.Hard reload": {
+      "label": "Hard reload",
+      "kind": "key",
+      "value": "csr",
+      "icon": "",
+      "color": 2,
+      "w": 1.485
+    },
+    "Web.Source": {
+      "label": "Source",
+      "kind": "key",
+      "value": "cou",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Web.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Web.History": {
+      "label": "History",
+      "kind": "key",
+      "value": "cy",
+      "icon": "",
+      "color": 2,
+      "w": 0.9450000000000001
+    },
+    "Meet.Mic": {
+      "label": "Mic",
+      "kind": "key",
+      "value": "csa",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Meet.Camera": {
+      "label": "Camera",
+      "kind": "key",
+      "value": "csv",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Meet.Hand": {
+      "label": "Hand",
+      "kind": "key",
+      "value": "oy",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Meet.Chat": {
+      "label": "Chat",
+      "kind": "key",
+      "value": "csh",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Meet.Gallery": {
+      "label": "Gallery",
+      "kind": "key",
+      "value": "csw",
+      "icon": "",
+      "color": 2,
+      "w": 0.9450000000000001
+    },
+    "Capture.Area": {
+      "label": "Area",
+      "kind": "key",
+      "value": "cs4",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Capture.Screen": {
+      "label": "Screen",
+      "kind": "key",
+      "value": "cs3",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Capture.Copy area": {
+      "label": "Copy area",
+      "kind": "key",
+      "value": "csx4",
+      "icon": "",
+      "color": 1,
+      "w": 1.215
+    },
+    "Capture.Copy all": {
+      "label": "Copy all",
+      "kind": "key",
+      "value": "csx3",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Capture.Record": {
+      "label": "Record",
+      "kind": "key",
+      "value": "cs5",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Capture.Touch Bar": {
+      "label": "Touch Bar",
+      "kind": "key",
+      "value": "cs6",
+      "icon": "",
+      "color": 2,
+      "w": 1.215
+    },
+    "Capture.Copy bar": {
+      "label": "Copy bar",
+      "kind": "key",
+      "value": "csx6",
+      "icon": "",
+      "color": 2,
+      "w": 1.08
+    },
+    "Windows.Minimize": {
+      "label": "Minimize",
+      "kind": "key",
+      "value": "cm",
+      "icon": "",
+      "color": 1,
+      "w": 1.08
+    },
+    "Windows.Full screen": {
+      "label": "Full screen",
+      "kind": "key",
+      "value": "cxf",
+      "icon": "",
+      "color": 1,
+      "w": 1.485
+    },
+    "Windows.Hide others": {
+      "label": "Hide others",
+      "kind": "key",
+      "value": "coh",
+      "icon": "",
+      "color": 1,
+      "w": 1.485
+    },
+    "Windows.Desktop": {
+      "label": "Desktop",
+      "kind": "key",
+      "value": "F11",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Windows.Cycle": {
+      "label": "Cycle",
+      "kind": "key",
+      "value": "cBT",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Windows.Dock": {
+      "label": "Dock",
+      "kind": "key",
+      "value": "cod",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Windows.Spotlight": {
+      "label": "Spotlight",
+      "kind": "key",
+      "value": "cspace",
+      "icon": "",
+      "color": 2,
+      "w": 1.215
+    },
+    "Arduino.Verify": {
+      "label": "Verify",
+      "kind": "key",
+      "value": "cr",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Arduino.Serial": {
+      "label": "Serial",
+      "kind": "key",
+      "value": "csM",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Arduino.Format": {
+      "label": "Format",
+      "kind": "key",
+      "value": "ct",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Arduino.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Arduino.Save": {
+      "label": "Save",
+      "kind": "key",
+      "value": "cs",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Arduino.Open": {
+      "label": "Open",
+      "kind": "key",
+      "value": "co",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Arduino.New": {
+      "label": "New",
+      "kind": "key",
+      "value": "cn",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Calendar.Today": {
+      "label": "Today",
+      "kind": "key",
+      "value": "ct",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Calendar.Day": {
+      "label": "Day",
+      "kind": "key",
+      "value": "c1",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Calendar.Week": {
+      "label": "Week",
+      "kind": "key",
+      "value": "c2",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Calendar.Month": {
+      "label": "Month",
+      "kind": "key",
+      "value": "c3",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Calendar.Year": {
+      "label": "Year",
+      "kind": "key",
+      "value": "c4",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Calendar.Next": {
+      "label": "Next",
+      "kind": "key",
+      "value": "cright",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Calendar.Prev": {
+      "label": "Prev",
+      "kind": "key",
+      "value": "cleft",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Calendar.New": {
+      "label": "New",
+      "kind": "key",
+      "value": "cn",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Calendar.Find": {
+      "label": "Find",
+      "kind": "key",
+      "value": "cf",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Video.Frame −": {
+      "label": "Frame −",
+      "kind": "key",
+      "value": "left",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Video.Frame +": {
+      "label": "Frame +",
+      "kind": "key",
+      "value": "right",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Video.Reverse": {
+      "label": "Reverse",
+      "kind": "key",
+      "value": "j",
+      "icon": "",
+      "color": 1,
+      "w": 0.9450000000000001
+    },
+    "Video.Pause": {
+      "label": "Pause",
+      "kind": "key",
+      "value": "k",
+      "icon": "",
+      "color": 1,
+      "w": 0.9
+    },
+    "Video.Play": {
+      "label": "Play",
+      "kind": "key",
+      "value": "l",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Video.In": {
+      "label": "In",
+      "kind": "key",
+      "value": "i",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Video.Out": {
+      "label": "Out",
+      "kind": "key",
+      "value": "o",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Video.Blade": {
+      "label": "Blade",
+      "kind": "key",
+      "value": "cb",
+      "icon": "",
+      "color": 2,
+      "w": 0.9
+    },
+    "Video.Snap": {
+      "label": "Snap",
+      "kind": "key",
+      "value": "n",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Video.Marker": {
+      "label": "Marker",
+      "kind": "key",
+      "value": "m",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Video.Fit": {
+      "label": "Fit",
+      "kind": "key",
+      "value": "sz",
+      "icon": "",
+      "color": 3,
+      "w": 0.9
+    },
+    "Video.Next cut": {
+      "label": "Next cut",
+      "kind": "key",
+      "value": "down",
+      "icon": "",
+      "color": 3,
+      "w": 1.08
+    },
+    "Video.Previous": {
+      "label": "Previous",
+      "kind": "key",
+      "value": "up",
+      "icon": "",
+      "color": 4,
+      "w": 1.08
+    },
+    "t0": {
+      "label": "Half space",
+      "kind": "text",
+      "value": "‌",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "t1": {
+      "label": "،",
+      "kind": "text",
+      "value": "،",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "t2": {
+      "label": "؟",
+      "kind": "text",
+      "value": "؟",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "t3": {
+      "label": "«",
+      "kind": "text",
+      "value": "«",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "t4": {
+      "label": "»",
+      "kind": "text",
+      "value": "»",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "t5": {
+      "label": "؛",
+      "kind": "text",
+      "value": "؛",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "t6": {
+      "label": "—",
+      "kind": "text",
+      "value": "—",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "t7": {
+      "label": "…",
+      "kind": "text",
+      "value": "…",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "t8": {
+      "label": "✓",
+      "kind": "text",
+      "value": "✓",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "t9": {
+      "label": "→",
+      "kind": "text",
+      "value": "→",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "t10": {
+      "label": "•",
+      "kind": "text",
+      "value": "•",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "t11": {
+      "label": "ریال",
+      "kind": "text",
+      "value": "ریال",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "t12": {
+      "label": "سلام",
+      "kind": "text",
+      "value": "سلام، وقت بخیر",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "t13": {
+      "label": "ممنون",
+      "kind": "text",
+      "value": "با تشکر",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "c0": {
+      "label": "lower",
+      "kind": "clip",
+      "value": 0,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "c1": {
+      "label": "UPPER",
+      "kind": "clip",
+      "value": 1,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "c2": {
+      "label": "Title",
+      "kind": "clip",
+      "value": 2,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "c3": {
+      "label": "Trim",
+      "kind": "clip",
+      "value": 3,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "c4": {
+      "label": "Unique",
+      "kind": "clip",
+      "value": 4,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "c5": {
+      "label": "Join",
+      "kind": "clip",
+      "value": 5,
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "c6": {
+      "label": "Split",
+      "kind": "clip",
+      "value": 6,
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "c7": {
+      "label": "Spaces",
+      "kind": "clip",
+      "value": 7,
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "c8": {
+      "label": "Clean URL",
+      "kind": "clip",
+      "value": 8,
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "c9": {
+      "label": "Latin",
+      "kind": "clip",
+      "value": 9,
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "c10": {
+      "label": "فارسی",
+      "kind": "clip",
+      "value": 10,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "c11": {
+      "label": "ی ک",
+      "kind": "clip",
+      "value": 11,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "c12": {
+      "label": "Words",
+      "kind": "clip",
+      "value": 12,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "c13": {
+      "label": "Chars",
+      "kind": "clip",
+      "value": 13,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "c14": {
+      "label": "Reverse",
+      "kind": "clip",
+      "value": 14,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "c15": {
+      "label": "Sort",
+      "kind": "clip",
+      "value": 15,
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "c16": {
+      "label": "Lines",
+      "kind": "clip",
+      "value": 16,
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "c17": {
+      "label": "Date",
+      "kind": "clip",
+      "value": 17,
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "c18": {
+      "label": "Time",
+      "kind": "clip",
+      "value": 18,
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "c19": {
+      "label": "Solar",
+      "kind": "clip",
+      "value": 19,
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Browser": {
+      "label": "Browser",
+      "kind": "page",
+      "value": "Browser",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Finder": {
+      "label": "Finder",
+      "kind": "page",
+      "value": "Finder",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Code": {
+      "label": "Code",
+      "kind": "page",
+      "value": "Code",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Terminal": {
+      "label": "Terminal",
+      "kind": "page",
+      "value": "Terminal",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Write": {
+      "label": "Write",
+      "kind": "page",
+      "value": "Write",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Mail": {
+      "label": "Mail",
+      "kind": "page",
+      "value": "Mail",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Slides": {
+      "label": "Slides",
+      "kind": "page",
+      "value": "Slides",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Photos": {
+      "label": "Photos",
+      "kind": "page",
+      "value": "Photos",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Studio 3D": {
+      "label": "Studio 3D",
+      "kind": "page",
+      "value": "Studio 3D",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Sheets": {
+      "label": "Sheets",
+      "kind": "page",
+      "value": "Sheets",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Reading": {
+      "label": "Reading",
+      "kind": "page",
+      "value": "Reading",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Web": {
+      "label": "Web",
+      "kind": "page",
+      "value": "Web",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Meet": {
+      "label": "Meet",
+      "kind": "page",
+      "value": "Meet",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Capture": {
+      "label": "Capture",
+      "kind": "page",
+      "value": "Capture",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Windows": {
+      "label": "Windows",
+      "kind": "page",
+      "value": "Windows",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Arduino": {
+      "label": "Arduino",
+      "kind": "page",
+      "value": "Arduino",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Calendar": {
+      "label": "Calendar",
+      "kind": "page",
+      "value": "Calendar",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Video": {
+      "label": "Video",
+      "kind": "page",
+      "value": "Video",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Home": {
+      "label": "Home",
+      "kind": "page",
+      "value": "Home",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Launch": {
+      "label": "Launch",
+      "kind": "page",
+      "value": "Launch",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Mac": {
+      "label": "Mac",
+      "kind": "page",
+      "value": "Mac",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Folders": {
+      "label": "Folders",
+      "kind": "page",
+      "value": "Folders",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Settings": {
+      "label": "Settings",
+      "kind": "page",
+      "value": "Settings",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Persian": {
+      "label": "Persian",
+      "kind": "page",
+      "value": "Persian",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Clipboard": {
+      "label": "Clipboard",
+      "kind": "page",
+      "value": "Clipboard",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Focus": {
+      "label": "Focus",
+      "kind": "page",
+      "value": "Focus",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "@Play": {
+      "label": "Play",
+      "kind": "page",
+      "value": "Play",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Flow": {
+      "label": "Flow",
+      "kind": "page",
+      "value": "Flow",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "@Sound": {
+      "label": "Sound",
+      "kind": "page",
+      "value": "Sound",
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "@Customize": {
+      "label": "Customize",
+      "kind": "page",
+      "value": "Customize",
+      "icon": "",
+      "color": 2,
+      "w": 1
+    },
+    "live0": {
+      "label": "Time",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live1": {
+      "label": "Week",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live2": {
+      "label": "Tehran",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live3": {
+      "label": "Seconds",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live4": {
+      "label": "Thermal",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live5": {
+      "label": "Network in",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live6": {
+      "label": "Network out",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live7": {
+      "label": "IP",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live8": {
+      "label": "Battery cycles",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live9": {
+      "label": "Charging",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live10": {
+      "label": "Power",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "live11": {
+      "label": "CPU graph",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 4,
+      "w": 1.6
+    },
+    "@System": {
+      "label": "System",
+      "kind": "page",
+      "value": "System",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Power": {
+      "label": "Power",
+      "kind": "page",
+      "value": "Power",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Network": {
+      "label": "Network",
+      "kind": "page",
+      "value": "Network",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Time": {
+      "label": "Time",
+      "kind": "page",
+      "value": "Time",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Sliders": {
+      "label": "Sliders",
+      "kind": "page",
+      "value": "Sliders",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "@Music lab": {
+      "label": "Music lab",
+      "kind": "page",
+      "value": "Music lab",
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "note0": {
+      "label": "C",
+      "kind": "note",
+      "value": 0,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "note1": {
+      "label": "D",
+      "kind": "note",
+      "value": 2,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "note2": {
+      "label": "E",
+      "kind": "note",
+      "value": 4,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "note3": {
+      "label": "F",
+      "kind": "note",
+      "value": 5,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "note4": {
+      "label": "G",
+      "kind": "note",
+      "value": 7,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "note5": {
+      "label": "A",
+      "kind": "note",
+      "value": 9,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "note6": {
+      "label": "B",
+      "kind": "note",
+      "value": 11,
+      "icon": "",
+      "color": 1,
+      "w": 1
+    },
+    "note7": {
+      "label": "C↑",
+      "kind": "note",
+      "value": 12,
+      "icon": "",
+      "color": 3,
+      "w": 1
+    },
+    "octdown": {
+      "label": "Oct −",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "octup": {
+      "label": "Oct +",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 0,
+      "w": 1
+    },
+    "volume": {
+      "label": "Volume",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 0,
+      "w": 2.65
+    },
+    "brightness": {
+      "label": "Light",
+      "kind": "local",
+      "value": "",
+      "icon": "",
+      "color": 0,
+      "w": 2.65
+    },
+    "@Classic": {
+      "label": "Classic",
+      "kind": "page",
+      "value": "Classic",
+      "icon": "",
+      "color": 4,
+      "w": 1
+    },
+    "silk": {
+      "label": "Twin waves",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "moon": {
+      "label": "Eclipse",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "sparks": {
+      "label": "Fireflies",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "topo": {
+      "label": "Contour lines",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "signal": {
+      "label": "Signal sweep",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "petals": {
+      "label": "Petal drift",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "orbit": {
+      "label": "Satellite",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "reels": {
+      "label": "Twin reels",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "breath": {
+      "label": "Breathing",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "prism": {
+      "label": "Spectrum",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "jumpLaunch": {
+      "label": "Launch",
+      "kind": "page",
+      "value": "Launch",
+      "icon": "square.grid.3x3",
+      "color": 4,
+      "w": 1
+    },
+    "velvet": {
+      "label": "Silk folds",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "jumpFocus": {
+      "label": "Focus",
+      "kind": "page",
+      "value": "Focus",
+      "icon": "timer",
+      "color": 2,
+      "w": 1
+    },
+    "snow": {
+      "label": "Snowfall",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "ecg": {
+      "label": "Heartbeat",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "sunset": {
+      "label": "Sunset",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "pixel": {
+      "label": "Pixel run",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "jumpPlay": {
+      "label": "Play",
+      "kind": "page",
+      "value": "Play",
+      "icon": "gamecontroller",
+      "color": 3,
+      "w": 1
+    },
+    "meter": {
+      "label": "Meter dance",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "jumpCode": {
+      "label": "Code",
+      "kind": "page",
+      "value": "Code",
+      "icon": "chevron.left.forwardslash.chevron.right",
+      "color": 3,
+      "w": 1
+    },
+    "jumpTerminal": {
+      "label": "Terminal",
+      "kind": "page",
+      "value": "Terminal",
+      "icon": "terminal",
+      "color": 4,
+      "w": 1
+    },
+    "jumpCapture": {
+      "label": "Capture",
+      "kind": "page",
+      "value": "Capture",
+      "icon": "camera",
+      "color": 2,
+      "w": 1
+    },
+    "stars": {
+      "label": "Starfield",
+      "kind": "art",
+      "icon": "",
+      "color": 0,
+      "w": 4.4,
+      "value": "Sound"
+    },
+    "sunArc": {
+      "kind": "level",
+      "value": "brightness",
+      "label": "Light · Equinox",
+      "icon": "",
+      "color": 0,
+      "w": 4.5
+    },
+    "soundGlass": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Equinox",
+      "icon": "",
+      "color": 0,
+      "w": 4.5
+    },
+    "soundWave": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Echo",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "sunDawn": {
+      "kind": "level",
+      "value": "brightness",
+      "label": "Light · Solstice",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "sunTicks": {
+      "kind": "level",
+      "value": "brightness",
+      "label": "Light · Telemetry",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "soundTicks": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Telemetry",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "soundPearl": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Opal",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "soundBlocks": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Cascade",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "sunBlocks": {
+      "kind": "level",
+      "value": "brightness",
+      "label": "Light · Cascade",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "sunHalo": {
+      "kind": "level",
+      "value": "brightness",
+      "label": "Light · Eclipse",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "soundHalo": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Eclipse",
+      "icon": "",
+      "color": 0,
+      "w": 5
+    },
+    "soundGlow": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Volume · Afterglow",
+      "icon": "",
+      "color": 0,
+      "w": 4.5
+    },
+    "soundCrystal": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Liquid Glass",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "soundAurora": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Northern Lights",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "jumpLight": {
+      "kind": "page",
+      "value": "Sliders",
+      "label": "Light",
+      "color": 0,
+      "w": 1,
+      "icon": "sun.max"
+    },
+    "island": {
+      "kind": "art",
+      "value": "Sound",
+      "label": "Dynamic Island",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "soundGem": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Black Diamond",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "sunOcean": {
+      "kind": "level",
+      "value": "brightness",
+      "label": "Ocean",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "city": {
+      "kind": "art",
+      "value": "Calendar",
+      "label": "Tiny City",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "soundDust": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Magnetic",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "soundLine": {
+      "kind": "level",
+      "value": "volume",
+      "label": "Obsidian",
+      "color": 0,
+      "w": 8,
+      "icon": ""
+    },
+    "jumpSettings": {
+      "kind": "page",
+      "value": "Settings",
+      "label": "Settings",
+      "color": 0,
+      "w": 1,
+      "icon": "gearshape"
+    },
+    "recent0": {
+      "label": "Recent 1",
+      "kind": "recent",
+      "value": 0,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "recent1": {
+      "label": "Recent 2",
+      "kind": "recent",
+      "value": 1,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "recent2": {
+      "label": "Recent 3",
+      "kind": "recent",
+      "value": 2,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "smart": {
+      "label": "Open tools",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "stash": {
+      "label": "Keep clip",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "recall": {
+      "label": "Recall",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "wipe": {
+      "label": "Forget",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "metal": {
+      "label": "Titanium",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "ghost": {
+      "label": "Ghost",
+      "kind": "art",
+      "value": "Launch",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "silk2": {
+      "label": "Silk",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "mono": {
+      "label": "Monolith",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "sunPorcelain": {
+      "label": "Ceramic",
+      "kind": "level",
+      "value": "brightness",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "precision": {
+      "label": "Platinum",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "conceal": {
+      "label": "Invisible",
+      "kind": "art",
+      "value": "Launch",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "vortex": {
+      "label": "Black Hole",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "nova": {
+      "label": "Supernova",
+      "kind": "art",
+      "value": "Focus",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "lava": {
+      "label": "Lava Lamp",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "electric": {
+      "label": "Lightning",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "drops": {
+      "label": "Rain",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "galaxy": {
+      "label": "Galaxy",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "sunFire": {
+      "label": "Fire",
+      "kind": "level",
+      "value": "brightness",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "dayline": {
+      "label": "Living Timeline",
+      "kind": "art",
+      "value": "Time",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "album": {
+      "label": "Adaptive Music",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "radar": {
+      "label": "Activity Radar",
+      "kind": "art",
+      "value": "System",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "quiet": {
+      "label": "Quiet Intelligence",
+      "kind": "art",
+      "value": "Power",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "spring": {
+      "label": "Elastic Slider",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "dial": {
+      "label": "Touch Dial",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "morph": {
+      "label": "Morph",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "trail": {
+      "label": "Touch Trail",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "gravity": {
+      "label": "Gravity Dock",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "pinch": {
+      "label": "Pinch Control",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "momentum": {
+      "label": "Momentum",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "radial": {
+      "label": "Radial Expansion",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "mercury": {
+      "label": "Liquid Switch",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "garden": {
+      "label": "Digital Ecosystem",
+      "kind": "art",
+      "value": "Focus",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "dragon": {
+      "label": "Tiny Dragon",
+      "kind": "art",
+      "value": "Play",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "space": {
+      "label": "Deep Space",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "weather": {
+      "label": "Weather World",
+      "kind": "art",
+      "value": "Weather",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "heart": {
+      "label": "Heartbeat",
+      "kind": "art",
+      "value": "System",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "vinyl": {
+      "label": "Golden Record",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "fish": {
+      "label": "Digital Aquarium",
+      "kind": "level",
+      "value": "volume",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "dream": {
+      "label": "Dream Mode",
+      "kind": "art",
+      "value": "Time",
+      "w": 5,
+      "color": 0,
+      "icon": ""
+    },
+    "util31": {
+      "label": "Sentence",
+      "kind": "utility",
+      "value": 31,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util32": {
+      "label": "No spaces",
+      "kind": "utility",
+      "value": 32,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util33": {
+      "label": "Read time",
+      "kind": "utility",
+      "value": 33,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util34": {
+      "label": "Longest",
+      "kind": "utility",
+      "value": 34,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util35": {
+      "label": "Bullets",
+      "kind": "utility",
+      "value": 35,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util36": {
+      "label": "Outline",
+      "kind": "utility",
+      "value": 36,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util37": {
+      "label": "No blanks",
+      "kind": "utility",
+      "value": 37,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util38": {
+      "label": "Paragraphs",
+      "kind": "utility",
+      "value": 38,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util39": {
+      "label": "URL slug",
+      "kind": "utility",
+      "value": 39,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util40": {
+      "label": "Trim ends",
+      "kind": "utility",
+      "value": 40,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "@Words": {
+      "label": "Words",
+      "kind": "page",
+      "value": "Words",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "util41": {
+      "label": "۱۲۳",
+      "kind": "utility",
+      "value": 41,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util42": {
+      "label": "ZWNJ #",
+      "kind": "utility",
+      "value": 42,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util43": {
+      "label": "، ؛ ؟",
+      "kind": "utility",
+      "value": 43,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util44": {
+      "label": ", ; ?",
+      "kind": "utility",
+      "value": 44,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util45": {
+      "label": "Diacritics",
+      "kind": "utility",
+      "value": 45,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util46": {
+      "label": "Half spaces",
+      "kind": "utility",
+      "value": 46,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util47": {
+      "label": "Solar",
+      "kind": "utility",
+      "value": 47,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util48": {
+      "label": "Decimal",
+      "kind": "utility",
+      "value": 48,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util49": {
+      "label": "Thousands",
+      "kind": "utility",
+      "value": 49,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util50": {
+      "label": "THR / UTC",
+      "kind": "utility",
+      "value": 50,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Farsi": {
+      "label": "Farsi",
+      "kind": "page",
+      "value": "Farsi",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "util51": {
+      "label": "Format",
+      "kind": "utility",
+      "value": 51,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util52": {
+      "label": "Compact",
+      "kind": "utility",
+      "value": 52,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util53": {
+      "label": "Validate",
+      "kind": "utility",
+      "value": 53,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util54": {
+      "label": "Entries",
+      "kind": "utility",
+      "value": 54,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util55": {
+      "label": "Epoch →",
+      "kind": "utility",
+      "value": 55,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util56": {
+      "label": "Unix now",
+      "kind": "utility",
+      "value": 56,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util57": {
+      "label": "UUID",
+      "kind": "utility",
+      "value": 57,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util58": {
+      "label": "HEX → RGB",
+      "kind": "utility",
+      "value": 58,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util59": {
+      "label": "Fence",
+      "kind": "utility",
+      "value": 59,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util60": {
+      "label": "UTF-8",
+      "kind": "utility",
+      "value": 60,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "@Data": {
+      "label": "Data",
+      "kind": "page",
+      "value": "Data",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "util61": {
+      "label": "Review",
+      "kind": "utility",
+      "value": 61,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util62": {
+      "label": "Tea",
+      "kind": "utility",
+      "value": 62,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util63": {
+      "label": "+30s",
+      "kind": "utility",
+      "value": 63,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util64": {
+      "label": "Pause watch",
+      "kind": "utility",
+      "value": 64,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util65": {
+      "label": "−30s",
+      "kind": "utility",
+      "value": 65,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util66": {
+      "label": "Copy timer",
+      "kind": "utility",
+      "value": 66,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "util67": {
+      "label": "Copy watch",
+      "kind": "utility",
+      "value": 67,
+      "w": 1.1,
+      "color": 4,
+      "icon": ""
+    },
+    "util68": {
+      "label": "Day #",
+      "kind": "utility",
+      "value": 68,
+      "w": 1.1,
+      "color": 1,
+      "icon": ""
+    },
+    "util69": {
+      "label": "Days left",
+      "kind": "utility",
+      "value": 69,
+      "w": 1.1,
+      "color": 2,
+      "icon": ""
+    },
+    "util70": {
+      "label": "Quarter",
+      "kind": "utility",
+      "value": 70,
+      "w": 1.1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Timers": {
+      "label": "Timers",
+      "kind": "page",
+      "value": "Timers",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "util8": {
+      "label": "Wake log",
+      "kind": "utility",
+      "value": 8,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util18": {
+      "label": "Last page",
+      "kind": "utility",
+      "value": 18,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util73": {
+      "label": "1 min",
+      "kind": "utility",
+      "value": 73,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util80": {
+      "label": "Minutes",
+      "kind": "utility",
+      "value": 80,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util95": {
+      "label": "Daily note",
+      "kind": "utility",
+      "value": 95,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util98": {
+      "label": "Random",
+      "kind": "utility",
+      "value": 98,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util99": {
+      "label": "Prefix",
+      "kind": "utility",
+      "value": 99,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "util100": {
+      "label": "Key map",
+      "kind": "utility",
+      "value": 100,
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "@Quick": {
+      "label": "Quick",
+      "kind": "page",
+      "value": "Quick",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Recovery": {
+      "label": "Recovery",
+      "kind": "page",
+      "value": "Recovery",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Snippets": {
+      "label": "Snippets",
+      "kind": "page",
+      "value": "Snippets",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Prompts": {
+      "label": "Prompts",
+      "kind": "page",
+      "value": "Prompts",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Git": {
+      "label": "Git",
+      "kind": "page",
+      "value": "Git",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Checklist": {
+      "label": "Checklist",
+      "kind": "page",
+      "value": "Checklist",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "@Study": {
+      "label": "Study",
+      "kind": "page",
+      "value": "Study",
+      "w": 1,
+      "color": 3,
+      "icon": ""
+    },
+    "safe": {
+      "label": "Safe layout",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "relink": {
+      "label": "Reconnect",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "branch": {
+      "label": "Branch",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "status": {
+      "label": "Changes",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "staged": {
+      "label": "Staged",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "recentCommits": {
+      "label": "Log",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "remote": {
+      "label": "Ahead",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "diffstat": {
+      "label": "Diff",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "gitcopy": {
+      "label": "Copy ID",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "selectRepo": {
+      "label": "Folder",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "taskAdd": {
+      "label": "+ Task",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "taskBack": {
+      "label": "‹",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "taskNow": {
+      "label": "Inbox",
+      "kind": "utility",
+      "value": "",
+      "w": 4,
+      "color": 0,
+      "icon": ""
+    },
+    "taskNext": {
+      "label": "›",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "taskDone": {
+      "label": "Done",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "taskUndo": {
+      "label": "Undo",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "taskFlag": {
+      "label": "Flag",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "card": {
+      "label": "Question",
+      "kind": "utility",
+      "value": "",
+      "w": 4,
+      "color": 0,
+      "icon": ""
+    },
+    "flip": {
+      "label": "Flip",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "rightAnswer": {
+      "label": "Got it",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "wrongAnswer": {
+      "label": "Retry",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "mix": {
+      "label": "Shuffle",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "cardCount": {
+      "label": "Score",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "importCards": {
+      "label": "Import",
+      "kind": "utility",
+      "value": "",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "review": {
+      "label": "Review",
+      "kind": "text",
+      "value": "Review correctness, tests and maintainability. Cite specific lines and explain impact.",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "edges": {
+      "label": "Cases",
+      "kind": "text",
+      "value": "List edge cases and propose one test for each.",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "summary": {
+      "label": "Summary",
+      "kind": "text",
+      "value": "Summarize in exactly three bullets.",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "tasks": {
+      "label": "Tasks",
+      "kind": "text",
+      "value": "Turn the following notes into a prioritized checklist.",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "explain": {
+      "label": "Explain",
+      "kind": "text",
+      "value": "Explain this unfamiliar code in plain language.",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    },
+    "compare": {
+      "label": "Compare",
+      "kind": "text",
+      "value": "Compare both options using the same criteria. List tradeoffs and uncertainties.",
+      "w": 1,
+      "color": 0,
+      "icon": ""
+    }
+  },
+  "pages": {
+    "Home": [
+      "soundCrystal",
+      "clock"
+    ],
+    "Browser": [
+      "Browser.New",
+      "Browser.Reopen",
+      "Browser.Bookmark",
+      "Browser.Find",
+      "Browser.Next hit",
+      "Browser.Prev hit",
+      "Browser.URL",
+      "Browser.Zoom +",
+      "Browser.Zoom −",
+      "Browser.100%",
+      "Browser.Private",
+      "Browser.History",
+      "Browser.Reload",
+      "Browser.Back",
+      "Browser.Forward",
+      "Browser.Next tab",
+      "Browser.Prev tab",
+      "Browser.Inspect",
+      "Browser.Source",
+      "Browser.Downloads"
+    ],
+    "Finder": [
+      "Finder.Window",
+      "Finder.Folder",
+      "Finder.Parent",
+      "Finder.Open",
+      "Finder.Preview",
+      "Finder.Hidden",
+      "Finder.Path",
+      "Finder.Copy",
+      "Finder.Duplicate",
+      "Finder.Alias",
+      "Finder.Info",
+      "Finder.List",
+      "Finder.Icons",
+      "Finder.Columns",
+      "Finder.Gallery",
+      "Finder.Go",
+      "Finder.Undo",
+      "Finder.Home",
+      "Finder.Downloads"
+    ],
+    "Code": [
+      "Code.Symbol",
+      "Code.File",
+      "Code.Actions",
+      "Code.Terminal",
+      "Code.Breakpoint",
+      "Code.Step",
+      "Code.Into",
+      "Code.Run",
+      "Code.Rename",
+      "Code.Definition",
+      "Code.References",
+      "Code.Format",
+      "Code.Wrap",
+      "Code.Split",
+      "Code.Fix",
+      "Code.Errors",
+      "Code.Search",
+      "Code.Debug",
+      "Code.Back",
+      "Code.Save"
+    ],
+    "Terminal": [
+      "Terminal.New tab",
+      "Terminal.Split",
+      "Terminal.History",
+      "Terminal.Find",
+      "Terminal.Prev prompt",
+      "Terminal.Clear",
+      "Terminal.Bigger",
+      "Terminal.Smaller",
+      "Terminal.Default",
+      "Terminal.Tabs",
+      "Terminal.Next",
+      "Terminal.Previous"
+    ],
+    "Write": [
+      "Write.Undo",
+      "Write.Redo",
+      "Write.Bold",
+      "Write.Italic",
+      "Write.Underline",
+      "Write.Select",
+      "Write.Copy",
+      "Write.Plain paste",
+      "Write.Find",
+      "Write.Save",
+      "Write.Print",
+      "Write.Start",
+      "Write.End"
+    ],
+    "Mail": [
+      "Mail.Compose",
+      "Mail.Reply",
+      "Mail.Reply all",
+      "Mail.Forward",
+      "Mail.Flag",
+      "Mail.Unread",
+      "Mail.Attach",
+      "Mail.Search",
+      "Mail.New mail"
+    ],
+    "Slides": [
+      "Slides.Back",
+      "Slides.Next",
+      "Slides.First",
+      "Slides.Last",
+      "Slides.Black",
+      "Slides.White",
+      "Slides.Current",
+      "Slides.End"
+    ],
+    "Photos": [
+      "Photos.Prev",
+      "Photos.Next",
+      "Photos.Favorite",
+      "Photos.Edit",
+      "Photos.Zoom",
+      "Photos.Info",
+      "Photos.Rotate",
+      "Photos.Search",
+      "Photos.Original"
+    ],
+    "Studio 3D": [
+      "Studio 3D.Grab",
+      "Studio 3D.Rotate",
+      "Studio 3D.Scale",
+      "Studio 3D.Y",
+      "Studio 3D.Z",
+      "Studio 3D.Edit",
+      "Studio 3D.Shade",
+      "Studio 3D.Insert",
+      "Studio 3D.Play",
+      "Studio 3D.Render",
+      "Studio 3D.Undo"
+    ],
+    "Sheets": [
+      "Sheets.Fill down",
+      "Sheets.Fill right",
+      "Sheets.Filter",
+      "Sheets.Format",
+      "Sheets.Percent",
+      "Sheets.Number",
+      "Sheets.Date",
+      "Sheets.Time",
+      "Sheets.Sum",
+      "Sheets.Find"
+    ],
+    "Reading": [
+      "Reading.Prev",
+      "Reading.Next",
+      "Reading.First",
+      "Reading.Last",
+      "Reading.Zoom +",
+      "Reading.Zoom −",
+      "Reading.Actual",
+      "Reading.Find",
+      "Reading.Next hit",
+      "Reading.Rotate",
+      "Reading.Highlight"
+    ],
+    "Web": [
+      "Web.DevTools",
+      "Web.Console",
+      "Web.Inspect",
+      "Web.Devices",
+      "Web.Hard reload",
+      "Web.Source",
+      "Web.Find",
+      "Web.History"
+    ],
+    "Meet": [
+      "Meet.Mic",
+      "Meet.Camera",
+      "Meet.Hand",
+      "Meet.Chat",
+      "Meet.Gallery"
+    ],
+    "Capture": [
+      "Capture.Area",
+      "Capture.Screen",
+      "Capture.Copy area",
+      "Capture.Copy all",
+      "Capture.Record",
+      "Capture.Touch Bar",
+      "Capture.Copy bar"
+    ],
+    "Windows": [
+      "Windows.Minimize",
+      "Windows.Full screen",
+      "Windows.Hide others",
+      "Windows.Desktop",
+      "Windows.Cycle",
+      "Windows.Dock",
+      "Windows.Spotlight"
+    ],
+    "Arduino": [
+      "Arduino.Verify",
+      "Arduino.Serial",
+      "Arduino.Format",
+      "Arduino.Find",
+      "Arduino.Save",
+      "Arduino.Open",
+      "Arduino.New"
+    ],
+    "Calendar": [
+      "Calendar.Today",
+      "Calendar.Day",
+      "Calendar.Week",
+      "Calendar.Month",
+      "Calendar.Year",
+      "Calendar.Next",
+      "Calendar.Prev",
+      "Calendar.New",
+      "Calendar.Find"
+    ],
+    "Video": [
+      "Video.Frame −",
+      "Video.Frame +",
+      "Video.Reverse",
+      "Video.Pause",
+      "Video.Play",
+      "Video.In",
+      "Video.Out",
+      "Video.Blade",
+      "Video.Snap",
+      "Video.Marker",
+      "Video.Fit",
+      "Video.Next cut",
+      "Video.Previous"
+    ],
+    "Launch": [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8",
+      "a9",
+      "a10",
+      "a11",
+      "a12",
+      "a13",
+      "a14",
+      "a15",
+      "a16"
+    ],
+    "Mac": [
+      "cpu",
+      "ram",
+      "disk",
+      "uptime",
+      "battery",
+      "a13",
+      "s0",
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "Folders": [
+      "f0",
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9"
+    ],
+    "Settings": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "Persian": [
+      "persian",
+      "c9",
+      "c10",
+      "c11",
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8",
+      "t9",
+      "t10",
+      "t11",
+      "t12",
+      "t13"
+    ],
+    "Clipboard": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19"
+    ],
+    "Focus": [
+      "start",
+      "short",
+      "long",
+      "minus",
+      "timer",
+      "plus",
+      "pause",
+      "reset",
+      "watch",
+      "elapsed",
+      "clear",
+      "lap"
+    ],
+    "Play": [
+      "pet",
+      "target",
+      "points",
+      "roll",
+      "dice",
+      "bpm",
+      "tempo"
+    ],
+    "Flow": [
+      "wave",
+      "date",
+      "clock",
+      "plusCount",
+      "count",
+      "minusCount",
+      "theme"
+    ],
+    "Sound": [
+      "a5",
+      "m0",
+      "m1",
+      "m2",
+      "m5",
+      "m7",
+      "m6",
+      "s1",
+      "s5",
+      "m3",
+      "m4",
+      "s2"
+    ],
+    "Customize": [
+      "theme",
+      "auto",
+      "@Sliders",
+      "@Music lab",
+      "@Power",
+      "@System",
+      "@Network"
+    ],
+    "System": [
+      "cpu",
+      "live11",
+      "ram",
+      "disk",
+      "live4",
+      "uptime",
+      "a13"
+    ],
+    "Power": [
+      "battery",
+      "live8",
+      "live9",
+      "live10",
+      "s0"
+    ],
+    "Network": [
+      "live5",
+      "live6",
+      "live7",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "Time": [
+      "clock",
+      "live0",
+      "live1",
+      "live2",
+      "live3",
+      "date",
+      "persian",
+      "a6"
+    ],
+    "Sliders": [
+      "m5",
+      "volume",
+      "m3",
+      "brightness",
+      "m4"
+    ],
+    "Music lab": [
+      "octdown",
+      "note0",
+      "note1",
+      "note2",
+      "note3",
+      "note4",
+      "note5",
+      "note6",
+      "note7",
+      "octup",
+      "bpm"
+    ],
+    "Classic": [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "m0",
+      "m1",
+      "m2",
+      "brightness",
+      "m5",
+      "volume",
+      "battery",
+      "clock"
+    ],
+    "Words": [
+      "util31",
+      "util32",
+      "util33",
+      "util34",
+      "util35",
+      "util36",
+      "util37",
+      "util38",
+      "util39",
+      "util40"
+    ],
+    "Farsi": [
+      "util41",
+      "util42",
+      "util43",
+      "util44",
+      "util45",
+      "util46",
+      "util47",
+      "util48",
+      "util49",
+      "util50"
+    ],
+    "Data": [
+      "util51",
+      "util52",
+      "util53",
+      "util54",
+      "util55",
+      "util56",
+      "util57",
+      "util58",
+      "util59",
+      "util60"
+    ],
+    "Timers": [
+      "util61",
+      "util62",
+      "util63",
+      "util64",
+      "util65",
+      "util66",
+      "util67",
+      "util68",
+      "util69",
+      "util70"
+    ],
+    "Quick": [
+      "util18",
+      "util73",
+      "util80",
+      "util95",
+      "util98",
+      "util99",
+      "util100",
+      "util8"
+    ],
+    "Recovery": [
+      "safe",
+      "relink",
+      "util8",
+      "edit"
+    ],
+    "Snippets": [
+      "stash",
+      "recall",
+      "wipe",
+      "Write.Copy",
+      "Write.Plain paste"
+    ],
+    "Prompts": [
+      "review",
+      "edges",
+      "summary",
+      "tasks",
+      "explain",
+      "compare"
+    ],
+    "Git": [
+      "branch",
+      "status",
+      "staged",
+      "recentCommits",
+      "remote",
+      "diffstat",
+      "gitcopy",
+      "selectRepo"
+    ],
+    "Checklist": [
+      "taskAdd",
+      "taskBack",
+      "taskNow",
+      "taskNext",
+      "taskDone",
+      "taskUndo",
+      "taskFlag"
+    ],
+    "Study": [
+      "card",
+      "flip",
+      "rightAnswer",
+      "wrongAnswer",
+      "mix",
+      "cardCount",
+      "importCards"
+    ]
+  },
+  "profiles": {
+    "com.google.Chrome": "Browser",
+    "com.apple.finder": "Finder",
+    "com.microsoft.VSCode": "Code",
+    "com.apple.Terminal": "Terminal",
+    "com.apple.mail": "Mail",
+    "com.microsoft.Powerpoint": "Slides",
+    "com.apple.Photos": "Photos",
+    "org.blenderfoundation.blender": "Studio 3D",
+    "com.microsoft.Excel": "Sheets",
+    "com.apple.Preview": "Reading",
+    "us.zoom.xos": "Meet",
+    "cc.arduino.IDE2": "Arduino",
+    "com.apple.iCal": "Calendar",
+    "com.apple.FinalCut": "Video"
+  },
+  "themes": [
+    "191923 7842D6 D37A16 157DCF 098775",
+    "101827 164E63 036987 088395 06A89D",
+    "20160D 683B17 965911 B36A00 754827",
+    "07160B 185126 236834 11734D 248441",
+    "16161A 393940 4A4A52 585861 303038",
+    "122134 005B72 A25527 23489B 0E806C",
+    "251330 A62C94 C14E68 6045BD 217CA1",
+    "221F1A 796247 875438 6A5530 58503C",
+    "061B26 095875 1752A2 147D92 0B617A",
+    "191416 783F36 A65425 85502D 694039",
+    "24192C 904576 B75E6D 5F65B0 39757D",
+    "1A1A20 AC2626 B87800 1749AD 33333A",
+    "151F2C 2D517A 8A4418 40627B 106775",
+    "180303 530608 810705 A6050B 651010",
+    "101D12 263D22 364B22 55602F 6A7138",
+    "11151D 4C6286 697587 27578A 325273",
+    "0D1733 153671 215991 18668E 185B87",
+    "19191A 39383E 514F54 75737C 37323E",
+    "151518 B22642 C36D12 1D61BB 16814D",
+    "241A34 53397C 9F4163 B95846 CE7824",
+    "101415 102323 17211F 112022 102323"
+  ],
+  "theme": 20,
+  "auto": false,
+  "reduce": false,
+  "speed": 1,
+  "radius": 14,
+  "gap": 7,
+  "focus": 25,
+  "size": 13,
+  "limit": 7,
+  "pins": [],
+  "opacity": 1,
+  "motion": "Ripple",
+  "startup": "Home",
+  "fps": 30,
+  "reverse": false,
+  "contrast": false,
+  "volume": 0.6,
+  "looks": [
+    {
+      "name": "Tide",
+      "accent": "80F4DF",
+      "bg": "0C1C1C",
+      "radius": 15,
+      "gap": 8,
+      "keys": [
+        "m1",
+        "silk",
+        "volume",
+        "clock"
+      ],
+      "motion": "Twin waves",
+      "desc": "Aqua threads drift between playback and volume."
+    },
+    {
+      "name": "Lunar",
+      "accent": "D4D8FF",
+      "bg": "12131B",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "brightness",
+        "moon",
+        "clock"
+      ],
+      "motion": "Eclipse",
+      "desc": "A crescent crosses a quiet night sky."
+    },
+    {
+      "name": "Ember",
+      "accent": "FFAD70",
+      "bg": "23160F",
+      "radius": 7,
+      "gap": 9,
+      "keys": [
+        "timer",
+        "sparks",
+        "m1",
+        "volume"
+      ],
+      "motion": "Fireflies",
+      "desc": "Warm sparks drift beside your focus timer."
+    },
+    {
+      "name": "Contour",
+      "accent": "AEBBFF",
+      "bg": "111420",
+      "radius": 12,
+      "gap": 6,
+      "keys": [
+        "m0",
+        "m1",
+        "m2",
+        "topo",
+        "volume"
+      ],
+      "motion": "Contour lines",
+      "desc": "Layered violet curves frame transport keys."
+    },
+    {
+      "name": "Ink",
+      "accent": "F0F0EE",
+      "bg": "090909",
+      "radius": 3,
+      "gap": 9,
+      "keys": [
+        "brightness",
+        "clock",
+        "volume"
+      ],
+      "motion": "Ink wash",
+      "desc": "A monochrome strip with a soft dissolve."
+    },
+    {
+      "name": "Relay",
+      "accent": "BCF87E",
+      "bg": "121B0E",
+      "radius": 4,
+      "gap": 7,
+      "keys": [
+        "cpu",
+        "signal",
+        "battery",
+        "clock"
+      ],
+      "motion": "Signal sweep",
+      "desc": "A scanning line links live Mac stats."
+    },
+    {
+      "name": "Peach",
+      "accent": "FFB9AD",
+      "bg": "24171C",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "m1",
+        "petals",
+        "date",
+        "clock"
+      ],
+      "motion": "Petal drift",
+      "desc": "A soft floral trail between music and date."
+    },
+    {
+      "name": "Orbit",
+      "accent": "77CAFF",
+      "bg": "0A1723",
+      "radius": 15,
+      "gap": 8,
+      "keys": [
+        "brightness",
+        "orbit",
+        "volume"
+      ],
+      "motion": "Satellite",
+      "desc": "Two lights orbit a miniature planet."
+    },
+    {
+      "name": "Tape",
+      "accent": "FFD07E",
+      "bg": "1F180C",
+      "radius": 5,
+      "gap": 8,
+      "keys": [
+        "m0",
+        "m1",
+        "reels",
+        "m2",
+        "volume"
+      ],
+      "motion": "Twin reels",
+      "desc": "A miniature tape deck with rotating spools."
+    },
+    {
+      "name": "Zen",
+      "accent": "C5DDA6",
+      "bg": "131A12",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "timer",
+        "breath",
+        "clock"
+      ],
+      "motion": "Breathing",
+      "desc": "A slow expanding circle guides paced breathing."
+    },
+    {
+      "name": "Prism",
+      "accent": "CCAEFF",
+      "bg": "151121",
+      "radius": 8,
+      "gap": 6,
+      "keys": [
+        "m1",
+        "prism",
+        "volume",
+        "battery"
+      ],
+      "motion": "Spectrum",
+      "desc": "A ray splits into a spectrum of color."
+    },
+    {
+      "name": "Linear",
+      "accent": "75E5FF",
+      "bg": "0A171C",
+      "radius": 1,
+      "gap": 9,
+      "keys": [
+        "jumpLaunch",
+        "brightness",
+        "volume",
+        "m5"
+      ],
+      "motion": "Slide",
+      "desc": "Sharp rails slide into place."
+    },
+    {
+      "name": "Velvet",
+      "accent": "FF9DBF",
+      "bg": "210E19",
+      "radius": 14,
+      "gap": 8,
+      "keys": [
+        "jumpFocus",
+        "velvet",
+        "m1",
+        "clock"
+      ],
+      "motion": "Silk folds",
+      "desc": "Rose ribbons unfurl from a focus shortcut."
+    },
+    {
+      "name": "Polar",
+      "accent": "B6E9FF",
+      "bg": "101C22",
+      "radius": 10,
+      "gap": 8,
+      "keys": [
+        "date",
+        "snow",
+        "battery"
+      ],
+      "motion": "Snowfall",
+      "desc": "Tiny flakes settle above the date."
+    },
+    {
+      "name": "Pulse",
+      "accent": "FF797D",
+      "bg": "210E11",
+      "radius": 7,
+      "gap": 9,
+      "keys": [
+        "cpu",
+        "ecg",
+        "clock"
+      ],
+      "motion": "Heartbeat",
+      "desc": "A single luminous pulse travels across the strip."
+    },
+    {
+      "name": "Dusk",
+      "accent": "FFB191",
+      "bg": "211522",
+      "radius": 12,
+      "gap": 8,
+      "keys": [
+        "brightness",
+        "sunset",
+        "clock"
+      ],
+      "motion": "Sunset",
+      "desc": "A setting sun glides behind a ridgeline."
+    },
+    {
+      "name": "Pixel",
+      "accent": "80F7AC",
+      "bg": "091C12",
+      "radius": 2,
+      "gap": 6,
+      "keys": [
+        "jumpPlay",
+        "pixel",
+        "m1",
+        "volume"
+      ],
+      "motion": "Pixel run",
+      "desc": "A pixel companion walks across a dotted path."
+    },
+    {
+      "name": "Studio",
+      "accent": "F6D991",
+      "bg": "1C190F",
+      "radius": 6,
+      "gap": 8,
+      "keys": [
+        "jumpCode",
+        "jumpTerminal",
+        "meter",
+        "jumpCapture"
+      ],
+      "motion": "Meter dance",
+      "desc": "Decorative gold bars frame developer tools."
+    },
+    {
+      "name": "Frost",
+      "accent": "B9D2FF",
+      "bg": "121B29",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "m5",
+        "volume",
+        "clock"
+      ],
+      "motion": "Glass",
+      "desc": "Three controls glide into softly lit capsules."
+    },
+    {
+      "name": "Void",
+      "accent": "F2F1FF",
+      "bg": "050507",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "stars",
+        "clock"
+      ],
+      "motion": "Starfield",
+      "desc": "A field of stars and the time. Tap the stars for sound."
+    },
+    {
+      "name": "Equinox",
+      "accent": "7DE1FF",
+      "bg": "0B121C",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "m1",
+        "sunArc",
+        "soundGlass",
+        "clock"
+      ],
+      "motion": "Dual horizon",
+      "desc": "Slide the golden sun for brightness and the blue comet for volume."
+    },
+    {
+      "name": "Echo",
+      "accent": "65FFD4",
+      "bg": "071914",
+      "radius": 13,
+      "gap": 9,
+      "keys": [
+        "m1",
+        "soundWave",
+        "m5"
+      ],
+      "motion": "Sound sculpture",
+      "desc": "Drag the turquoise waveform. Its peak follows your volume."
+    },
+    {
+      "name": "Solstice",
+      "accent": "FFD294",
+      "bg": "1E150D",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "sunDawn",
+        "clock"
+      ],
+      "motion": "Daybreak",
+      "desc": "Move the sun along a mountain ridge to change brightness."
+    },
+    {
+      "name": "Telemetry",
+      "accent": "FF9258",
+      "bg": "16120F",
+      "radius": 6,
+      "gap": 9,
+      "keys": [
+        "sunTicks",
+        "soundTicks",
+        "battery"
+      ],
+      "motion": "Precision dials",
+      "desc": "Twin graduated rulers with live percentages and a moving needle."
+    },
+    {
+      "name": "Opal",
+      "accent": "CCB5FF",
+      "bg": "160F21",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "m1",
+        "soundPearl",
+        "clock"
+      ],
+      "motion": "Iridescent ribbon",
+      "desc": "A pearl pulls a woven violet ribbon across the volume track."
+    },
+    {
+      "name": "Cascade",
+      "accent": "F8FCFF",
+      "bg": "101416",
+      "radius": 10,
+      "gap": 9,
+      "keys": [
+        "m5",
+        "soundBlocks",
+        "sunBlocks"
+      ],
+      "motion": "Piano keys",
+      "desc": "White and amber segments rise and fall under your finger."
+    },
+    {
+      "name": "Eclipse",
+      "accent": "F1D4AA",
+      "bg": "19140F",
+      "radius": 15,
+      "gap": 9,
+      "keys": [
+        "sunHalo",
+        "soundHalo",
+        "clock"
+      ],
+      "motion": "Light wells",
+      "desc": "Two slim rings drift along gold and ice-blue rails."
+    },
+    {
+      "name": "Afterglow",
+      "accent": "FF98BE",
+      "bg": "20101C",
+      "radius": 14,
+      "gap": 9,
+      "keys": [
+        "m0",
+        "m1",
+        "m2",
+        "soundGlow"
+      ],
+      "motion": "Neon trail",
+      "desc": "Playback controls beside a tapering pink volume trail."
+    },
+    {
+      "name": "Liquid Glass",
+      "accent": "D3EBFF",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "soundCrystal",
+        "clock"
+      ],
+      "motion": "Refraction",
+      "desc": "Drag the crystal to set volume."
+    },
+    {
+      "name": "Northern Lights",
+      "accent": "72FFCC",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "m1",
+        "soundAurora"
+      ],
+      "motion": "Aurora",
+      "desc": "Drag the white point across the curtains for volume."
+    },
+    {
+      "name": "Dynamic Island",
+      "accent": "ABCAFF",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "jumpLight",
+        "island",
+        "clock"
+      ],
+      "motion": "Floating capsule",
+      "desc": "Tap the animated capsule for playback controls."
+    },
+    {
+      "name": "Black Diamond",
+      "accent": "E3E9F7",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "soundGem"
+      ],
+      "motion": "Facets",
+      "desc": "Slide the cut gemstone to set volume."
+    },
+    {
+      "name": "Ocean",
+      "accent": "88EEFF",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "sunOcean"
+      ],
+      "motion": "Breaking waves",
+      "desc": "Sail across the strip to adjust brightness."
+    },
+    {
+      "name": "Tiny City",
+      "accent": "FFE0AD",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "city",
+        "clock"
+      ],
+      "motion": "Twilight",
+      "desc": "Tap the moving skyline to open your calendar page."
+    },
+    {
+      "name": "Magnetic",
+      "accent": "FFB643",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "soundDust"
+      ],
+      "motion": "Particle field",
+      "desc": "Drag the gold ring to set volume."
+    },
+    {
+      "name": "Obsidian",
+      "accent": "E5E8ED",
+      "bg": "000000",
+      "radius": 14,
+      "gap": 7,
+      "keys": [
+        "m5",
+        "soundLine",
+        "jumpSettings"
+      ],
+      "motion": "Silver line",
+      "desc": "Mute, set volume or open settings."
+    },
+    {
+      "name": "Titanium",
+      "accent": "C8D5E4",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "m5",
+        "metal",
+        "clock"
+      ],
+      "motion": "Brushed alloy",
+      "desc": "Volume with a knurled metallic handle."
+    },
+    {
+      "name": "Ghost",
+      "accent": "9CA5BC",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "ghost",
+        "clock"
+      ],
+      "motion": "Soft fade",
+      "desc": "Tap the ghost line for apps."
+    },
+    {
+      "name": "Silk",
+      "accent": "BBA1FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "m1",
+        "silk2",
+        "clock"
+      ],
+      "motion": "Woven folds",
+      "desc": "A violet ribbon follows your volume."
+    },
+    {
+      "name": "Monolith",
+      "accent": "BAF6FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "mono"
+      ],
+      "motion": "Single line",
+      "desc": "Slide the white point for volume."
+    },
+    {
+      "name": "Ceramic",
+      "accent": "FFE8CF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "sunPorcelain",
+        "clock"
+      ],
+      "motion": "Ivory",
+      "desc": "A warm porcelain brightness rail."
+    },
+    {
+      "name": "Platinum",
+      "accent": "E2E7F5",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "precision",
+        "live3"
+      ],
+      "motion": "Precision scale",
+      "desc": "Hairline volume ticks and a seconds clock."
+    },
+    {
+      "name": "Invisible",
+      "accent": "626873",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "conceal"
+      ],
+      "motion": "Low light",
+      "desc": "Tap a faint guide to open the launcher. Navigation stays visible."
+    },
+    {
+      "name": "Black Hole",
+      "accent": "F4B080",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "vortex",
+        "m5"
+      ],
+      "motion": "Accretion",
+      "desc": "The gravity well is your volume handle."
+    },
+    {
+      "name": "Supernova",
+      "accent": "FFBB99",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "timer",
+        "nova"
+      ],
+      "motion": "Starburst",
+      "desc": "A looping burst opens the focus tools."
+    },
+    {
+      "name": "Lava Lamp",
+      "accent": "FF6879",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "lava",
+        "clock"
+      ],
+      "motion": "Floating blobs",
+      "desc": "Drag the largest blob to set volume."
+    },
+    {
+      "name": "Lightning",
+      "accent": "95AAFF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "electric",
+        "m1"
+      ],
+      "motion": "Electric arc",
+      "desc": "Adjust volume along the lightning bolt."
+    },
+    {
+      "name": "Rain",
+      "accent": "87D5FA",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "drops",
+        "clock"
+      ],
+      "motion": "Rain rings",
+      "desc": "Slide through the falling rain to move a ripple."
+    },
+    {
+      "name": "Galaxy",
+      "accent": "C59AFF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "galaxy",
+        "m1"
+      ],
+      "motion": "Spiral",
+      "desc": "Drag the star cluster for volume."
+    },
+    {
+      "name": "Fire",
+      "accent": "FF8830",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "sunFire"
+      ],
+      "motion": "Embers",
+      "desc": "Flame height follows brightness."
+    },
+    {
+      "name": "Predictive Dock",
+      "accent": "90C2FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "recent0",
+        "recent1",
+        "recent2"
+      ],
+      "motion": "Recent activity",
+      "desc": "Your last three apps this session, with fallbacks."
+    },
+    {
+      "name": "Smart Center",
+      "accent": "86F2CB",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "smart"
+      ],
+      "motion": "Context",
+      "desc": "Open the current app’s tools or the page browser."
+    },
+    {
+      "name": "Living Timeline",
+      "accent": "FFD88E",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "dayline",
+        "clock"
+      ],
+      "motion": "Daylight",
+      "desc": "A 24-hour day marker opens the Time page."
+    },
+    {
+      "name": "Context Bubble",
+      "accent": "E8B4F7",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "Write.Copy",
+        "c12",
+        "@Clipboard",
+        "Write.Plain paste"
+      ],
+      "motion": "Text tools",
+      "desc": "Copy and work on text from the clipboard."
+    },
+    {
+      "name": "Adaptive Music",
+      "accent": "D5A5FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "m0",
+        "m1",
+        "m2",
+        "album"
+      ],
+      "motion": "Ambient spectrum",
+      "desc": "A color-cycling music rail. No album data."
+    },
+    {
+      "name": "Smart Clipboard",
+      "accent": "7FE8DF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "stash",
+        "recall",
+        "wipe",
+        "@Clipboard"
+      ],
+      "motion": "Manual memory",
+      "desc": "Save one text clip in RAM, recall it or erase it."
+    },
+    {
+      "name": "Activity Radar",
+      "accent": "94FFAE",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "cpu",
+        "radar",
+        "ram"
+      ],
+      "motion": "Activity",
+      "desc": "A sweeping radar opens system details."
+    },
+    {
+      "name": "Workspace Memory",
+      "accent": "C8B0FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "recent0",
+        "recent1",
+        "@Launch"
+      ],
+      "motion": "App recall",
+      "desc": "Reopen the previous two apps. Window positions are excluded."
+    },
+    {
+      "name": "Quiet Intelligence",
+      "accent": "F0D8B1",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "quiet",
+        "battery"
+      ],
+      "motion": "Power",
+      "desc": "A quiet pulse opens energy details."
+    },
+    {
+      "name": "Elastic Slider",
+      "accent": "8EFCFF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "spring",
+        "m5"
+      ],
+      "motion": "Elastic",
+      "desc": "A coiled volume rail stretches with your finger."
+    },
+    {
+      "name": "Touch Dial",
+      "accent": "F2BB78",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "dial",
+        "clock"
+      ],
+      "motion": "Rotary marks",
+      "desc": "A rotating dial follows a horizontal volume drag."
+    },
+    {
+      "name": "Morph",
+      "accent": "CCBEFF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "m1",
+        "morph"
+      ],
+      "motion": "Morphing thumb",
+      "desc": "Volume turns a dot into a pill."
+    },
+    {
+      "name": "Touch Trail",
+      "accent": "76D5FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "trail"
+      ],
+      "motion": "Trace",
+      "desc": "A fading tail follows the volume handle."
+    },
+    {
+      "name": "Gravity Dock",
+      "accent": "ACDEFF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "gravity",
+        "@Launch"
+      ],
+      "motion": "Gravity",
+      "desc": "Dots magnify along the volume rail beside the launcher."
+    },
+    {
+      "name": "Secret Layers",
+      "accent": "DFC9FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "@Launch",
+        "@Sound",
+        "@Mac"
+      ],
+      "motion": "Drawers",
+      "desc": "One tap opens a second layer of related controls."
+    },
+    {
+      "name": "Pinch Control",
+      "accent": "FFBBDF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "pinch"
+      ],
+      "motion": "Paired marks",
+      "desc": "A one-finger volume drag spreads two markers."
+    },
+    {
+      "name": "Momentum",
+      "accent": "9DB6FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "momentum",
+        "clock"
+      ],
+      "motion": "Flywheel",
+      "desc": "Orbiting points follow your volume position."
+    },
+    {
+      "name": "Radial Expansion",
+      "accent": "F5CF85",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "radial",
+        "@Customize"
+      ],
+      "motion": "Fan",
+      "desc": "Volume unfolds a fan of gold spokes."
+    },
+    {
+      "name": "Liquid Switch",
+      "accent": "E4F6FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "m5",
+        "mercury"
+      ],
+      "motion": "Mercury",
+      "desc": "A liquid capsule changes shape alongside mute."
+    },
+    {
+      "name": "Digital Ecosystem",
+      "accent": "91ED98",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "garden",
+        "timer"
+      ],
+      "motion": "Meadow",
+      "desc": "Animated shoots open your focus controls."
+    },
+    {
+      "name": "Tiny Dragon",
+      "accent": "FF9961",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "dragon",
+        "@Play"
+      ],
+      "motion": "Flight",
+      "desc": "A tiny flying dragon leads to the game shelf."
+    },
+    {
+      "name": "Deep Space",
+      "accent": "B5CDFF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "space"
+      ],
+      "motion": "Warp",
+      "desc": "Slide to travel through stars while adjusting volume."
+    },
+    {
+      "name": "Weather World",
+      "accent": "BCE5FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "weather",
+        "clock"
+      ],
+      "motion": "Clouds",
+      "desc": "Illustrated cloud animation. Tap to open Weather."
+    },
+    {
+      "name": "Heartbeat",
+      "accent": "FD7999",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "cpu",
+        "heart"
+      ],
+      "motion": "Load pulse",
+      "desc": "CPU usage scales the pulse. Tap for system details."
+    },
+    {
+      "name": "Golden Record",
+      "accent": "EDC878",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "m0",
+        "m1",
+        "m2",
+        "vinyl"
+      ],
+      "motion": "Turntable",
+      "desc": "The spinning record adjusts output volume."
+    },
+    {
+      "name": "Time Machine",
+      "accent": "B0D4FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "recent2",
+        "recent1",
+        "recent0"
+      ],
+      "motion": "Recent apps",
+      "desc": "A chronological trail of recently active apps."
+    },
+    {
+      "name": "Digital Aquarium",
+      "accent": "62E6EC",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "fish",
+        "clock"
+      ],
+      "motion": "Reef",
+      "desc": "The fish swims toward the volume handle."
+    },
+    {
+      "name": "Dream Mode",
+      "accent": "C7A8FF",
+      "bg": "10141B",
+      "radius": 13,
+      "gap": 7,
+      "keys": [
+        "dream",
+        "battery",
+        "clock"
+      ],
+      "motion": "Generative",
+      "desc": "A changing field of color opens the time tools."
+    }
+  ],
+  "look": 28
+}

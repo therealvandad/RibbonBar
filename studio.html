@@ -1,0 +1,96 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline';style-src 'unsafe-inline';"><title>RibbonBar Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#f8f9ff;font:14px -apple-system,sans-serif;color-scheme:dark}header,nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:18px 22px 10px}h1{font-size:21px;letter-spacing:-.7px;margin:0 auto 0 0}strong{color:#8cebd9}button,input,select{border:1px solid #373846;color:inherit;font:inherit;background:#21232e;border-radius:9px;padding:8px 11px;max-width:100%}button{cursor:pointer}button:hover{border-color:#ad90fe}button:disabled{opacity:.45}input[type=range]{accent-color:#b196ff;max-width:150px}input[type=color]{height:32px;width:50px;padding:2px}input[type=checkbox]{accent-color:#9574ee}.hot{background:#b89aff;color:#1b1031;font-weight:600}.sel{background:#312754;border-color:#ad90fe}nav{padding:8px 22px}#strip{margin:7px 22px;display:flex;background:black;padding:6px;border-radius:12px;min-height:52px;align-items:center;overflow-x:auto}#strip button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 2px;min-width:34px;border:0;height:36px}#strip .picked{outline:2px solid #8cebd9;outline-offset:-2px}main{display:grid;grid-template-columns:1.55fr 1fr;height:calc(100vh - 224px);min-height:300px;gap:12px;padding:8px 22px}aside,section{background:#191b24;border-radius:14px;padding:17px;overflow:auto}p,small,footer{color:#adb1c6;line-height:1.5}label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:6px}label input,label select{max-width:62%}h2{font-size:16px;margin:0 0 12px}h3{margin:16px 0 8px;font-size:13px;color:#bfadfc}footer{padding:3px 22px;font-size:12px}#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:7px;margin-top:12px}#items button{text-align:left;overflow-wrap:anywhere}#items small{display:block;font-size:11px}#items.list{display:block}#items.list div{padding:9px 0;border-bottom:1px solid #333542}#items.list button{float:right}#query{flex:1;min-width:100px}#note{color:#8cebd9}hr{border:0;border-bottom:1px solid #343646;margin:18px 0}#page{min-width:115px}#message{font-size:12px;color:#8cebd9}option{color:white}output{min-width:28px}
+#looks{position:fixed;inset:0;background:#0b0c10;z-index:5;overflow:auto;padding:0 32px 32px}#looks header{position:sticky;top:0;background:#0b0c10;z-index:1;padding:20px 0}#looks article{border-radius:16px;background:#15161e;padding:15px 20px;margin-bottom:12px;border:1px solid #252631}#looks article:hover{border-color:var(--ink)}#looks img{width:100%;display:block;background:black;border:8px solid black;border-radius:10px;margin-top:12px;box-sizing:border-box}#looks b{font-size:17px;color:var(--ink)}#looks small{margin-left:10px}#looks button{margin-left:auto}#looks span{color:#a7abbe}#looks h1{font-size:23px}#looks article button{color:var(--ink)}#looks article.active{border-color:var(--ink)}
+</style>
+<header><h1><strong>▥</strong> RibbonBar Studio</h1><span id=message></span><button id=gallery>78 designs</button><button id=undo>Undo</button><button id=restore>Restore defaults</button><button class=hot id=apply>Apply to Touch Bar</button></header>
+<nav><select id=page></select><button id=create>+ Page</button><button id=dup>Duplicate</button><button id=prev>‹</button><span id=pos></span><button id=next>›</button><small>Drag to reorder · Select a key to edit</small></nav>
+<div id=strip></div>
+<main><section><div class=row><button id=library>Controls</button><button id=ideas>1,100 ideas</button><button id=custom>+ Custom</button></div><p class=row><input placeholder="Find a control…" id=query><select id=filter></select></p><div id=note></div><div id=items></div></section>
+<aside><div class=row><button id=key>Key</button><button id=style>Appearance</button><button id=behavior>Behavior</button></div><div id=inspector></div></aside></main>
+<footer>Shortcuts need Accessibility and the matching app. Text keys copy to the clipboard. Apply saves locally and opens this page.</footer>
+<div id=looks hidden><header><h1>78 designs</h1><span>Illustrative previews · click Use design to apply</span><button id=done>Customize</button></header><div id=cards></div></div><script>
+const $=s=>document.getElementById(s), bridge=window.webkit.messageHandlers.studio, esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), opt=(v,x=v)=>'<option value="'+esc(v)+'">'+esc(x)+'</option>', clone=x=>JSON.parse(JSON.stringify(x));
+let c,d,all,p='Home',index=0,mode='library',panel='style',hist=[],drag;
+function init(config,defaults,ideas){c=config;d=defaults;all=ideas;draw();tabs('library');showLooks()}
+function before(){hist.push([clone(c),p,index]);if(hist.length>40)hist.shift();$('message').textContent='Unsaved changes';$('undo').disabled=false}
+function saved(){$('message').textContent='Saved on this Mac'}
+function act(id,fn){$(id).onclick=fn}
+function draw(){
+ $('page').innerHTML=Object.keys(c.pages).map(x=>opt(x)).join('');$('page').value=p;$('undo').disabled=!hist.length;
+ const list=c.pages[p],limit=p==='Home'?16:c.limit;
+ index=Math.max(0,Math.min(index,list.length-1));let start=Math.floor(index/limit)*limit;
+ $('pos').textContent=(Math.floor(index/limit)+1)+' / '+Math.max(1,Math.ceil(list.length/limit));$('prev').disabled=start===0;$('next').disabled=start+limit>=list.length;
+ let strip=$('strip');strip.replaceChildren();strip.style.gap=c.gap+'px';strip.style.flexDirection=c.reverse?'row-reverse':'row';
+ list.slice(start,start+limit).forEach((id,j)=>{
+ let a=c.actions[id],b=document.createElement('button'),i=start+j;b.textContent=a.label;b.title=id;b.draggable=true;b.style.cssText='flex:'+a.w+';background:#'+(a.hex||c.themes[c.theme].split(' ')[a.color])+';border-radius:'+c.radius+'px;font-size:'+c.size+'px';
+ if(index===i)b.className='picked';b.onclick=()=>{index=i;panel='key';draw()};b.ondragstart=()=>drag=i;b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();if(drag==null)return;before();list.splice(i,0,list.splice(drag,1)[0]);drag=null;index=i;draw()};strip.append(b)
+ });inspect()
+}
+function tabs(m){
+ mode=m;for(let x of ['library','ideas','custom'])$(x).className=m===x?'sel':'';
+ $('query').parentElement.style.display=m==='custom'?'none':'flex';$('query').value='';$('query').placeholder=m==='ideas'?'Search ideas by number or name':'Find a control…';
+ $('filter').innerHTML=opt('','All')+(m==='ideas'?['Built','Shortcut','Partial','Planned']:[...new Set(Object.values(c.actions).map(a=>a.kind))]).map(x=>opt(x)).join('');items()
+}
+function add(id){before();c.pages[p].push(id);index=c.pages[p].length-1;panel='key';draw()}
+function items(){
+ let q=$('query').value.toLowerCase(),f=$('filter').value,box=$('items');box.className=mode==='library'?'':'list';box.replaceChildren();
+ if(mode==='ideas'){
+ let rows=all.filter(r=>(!f||r[3]===f)&&r.join(' ').toLowerCase().includes(q));
+ $('note').textContent=rows.length+' entries · “Bind” links a Shortcut you already have.';
+ for(let [id,g,t,status] of rows){let el=document.createElement('div');el.innerHTML='<button>Bind</button><small>'+id+' / '+esc(g)+' · <strong>'+status+'</strong></small><br>'+esc(t);el.firstChild.onclick=()=>{tabs('custom');$('name').value=t.slice(0,12);$('value').value=t};box.append(el)}return}
+ if(mode==='custom'){
+ $('note').textContent='Add your own control';
+ box.innerHTML='<label>Kind<select id=kind>'+['shortcut','text','app','folder','url','key'].map(x=>opt(x,x==='shortcut'?'Apple Shortcut':x)).join('')+'</select></label><label>Key label<input maxlength=25 id=name></label><label>Value<input id=value></label><p id=help></p><button id=insert>Add to page</button>';
+ $('kind').onchange=()=>{$('help').textContent=({shortcut:'Exact name of an existing Apple Shortcut. Tapping the key runs it.',text:'A reusable snippet. Tapping copies it. Avoid private information.',app:'Absolute path ending in .app',folder:'Absolute path, beginning with /',url:'A full https:// address',key:'Active app shortcut. Prefix c for Command, o for Option, x for Control, s for Shift. Example: cs4 for screenshot.'})[$('kind').value]};$('kind').onchange();
+ act('insert',()=>{let kind=$('kind').value,label=$('name').value.trim(),value=$('value').value;if(!label||!value||kind==='url'&&!/^https:\/\//.test(value)||['app','folder'].includes(kind)&&!value.startsWith('/')||kind==='app'&&!value.endsWith('.app')||kind==='key'&&!/^[cosx]*([a-z0-9]|return|esc|space|tab|up|down|left|right|F(5|9|10|11|12))$/.test(value)){ $('note').textContent='Check the label and value.';return}
+ let id='user'+Date.now();c.actions[id]={kind,label,value,w:1.2,color:3,icon:''};add(id);tabs('library')});return}
+ let rows=Object.entries(c.actions).filter(([id,a])=>(!f||a.kind===f)&&(id+' '+a.label+' '+a.kind).toLowerCase().includes(q));
+ $('note').textContent=rows.length+' controls · Click to add to '+p;
+ for(let [id,a] of rows){let b=document.createElement('button');b.innerHTML=esc(a.label)+'<small>'+esc(a.kind==='key'?id.split('.')[0]:a.kind)+'</small>';b.title=id;b.onclick=()=>add(id);box.append(b)}
+}
+function inspect(){
+ let box=$('inspector');box.replaceChildren();for(let x of ['key','style','behavior'])$(x).className=panel===x?'sel':'';
+ function title(t){let h=document.createElement('h3');h.textContent=t;box.append(h)}
+ function field(label,obj,key,type,choices,fn){
+ let row=document.createElement('label');row.textContent=label;let e=document.createElement(type==='select'?'select':'input');if(type==='select')e.innerHTML=choices.map((x,i)=>opt(key==='theme'?i:x,x)).join('');else e.type=type;
+ if(type==='range'){[e.min,e.max,e.step]=choices;let o=document.createElement('output');o.textContent=obj[key];row.append(o);e.oninput=()=>o.textContent=e.value}
+ if(type==='checkbox')e.checked=obj[key];else e.value=obj[key];e.onchange=()=>{before();let v=type==='checkbox'?e.checked:type==='range'||key==='theme'?Number(e.value):e.value;if(fn)fn(v);else obj[key]=v;draw()};row.append(e);box.append(row)}
+ function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=()=>{before();fn();draw()};box.append(b)}
+ if(panel==='style'){
+ title('Palette');field('Theme',c,'theme','select',['Violet','Midnight','Amber','Phosphor','Mono','Persian','Synthwave','Parchment','Ocean','Copper','Candy','Bauhaus','Cockpit','Darkroom','Handheld','Mountain','Blueprint','Piano','Metro','Sunrise','Custom']);
+ let colors=c.themes[c.theme].split(' ').map(x=>'#'+x);for(let i=0;i<5;i++){let e=document.createElement('input');e.type='color';e.value=colors[i];e.onchange=()=>{before();colors[i]=e.value;c.themes[c.theme]=colors.map(x=>x.slice(1)).join(' ');draw()};box.append(e)}
+ title('Motion');field('Transition',c,'motion','select',['Ripple','Slide','Fade']);field('Speed',c,'speed','range',[.4,2,.1]);field('Reduce motion',c,'reduce','checkbox');
+ title('Shape');field('Corner radius',c,'radius','range',[0,15,1]);field('Spacing',c,'gap','range',[1,9,1]);field('Type size',c,'size','range',[10,19,1]);field('Outline keys',c,'contrast','checkbox')
+ }else if(panel==='behavior'){
+ title('Pages');field('Launch page',c,'startup','select',Object.keys(c.pages));field('Keys per subpage',c,'limit','range',[5,13,1]);field('Reverse row',c,'reverse','checkbox');field('Focus minutes',c,'focus','range',[1,90,1]);field('Auto-switch by app',c,'auto','checkbox');title('App assignments');for(let id in c.profiles)field(id.split('.').pop(),c.profiles,id,'select',Object.keys(c.pages))
+ }else{
+ let list=c.pages[p],id=list[index],a=c.actions[id];if(!a){title('Add a control to get started');return}title(id+' · changes apply across pages');
+ field('Label',a,'label','text');field('Width',a,'w','range',[.6,5,.1]);field('Color',{hex:'#'+(a.hex||c.themes[c.theme].split(' ')[a.color])},'hex','color',null,v=>a.hex=v.slice(1));button('Use theme',()=>delete a.hex);
+ if(!['app','media'].includes(a.kind))field('SF Symbol',a,'icon','text');
+ title('Position');button('←',()=>{if(index>0)list.splice(index-1,0,list.splice(index--,1)[0])});button('→',()=>{if(index<list.length-1)list.splice(index+1,0,list.splice(index++,1)[0])});button('Remove',()=>list.splice(index,1));button('Copy',()=>list.splice(index,0,id));
+ title('Persistent keys · up to two');button(c.pins.includes(id)?'Unpin':'Pin',()=>{c.pins=c.pins.includes(id)?c.pins.filter(x=>x!==id):[...c.pins,id].slice(-2)});title('Pinned: '+c.pins.map(i=>c.actions[i].label).join(', '));
+ if(a.kind==='key')title('Shortcut: '+a.value);if(a.kind==='shortcut')title('Apple Shortcut: '+a.value)
+ }
+}
+for(let x of ['key','style','behavior'])act(x,()=>{panel=x;inspect()});
+for(let x of ['library','ideas','custom'])act(x,()=>tabs(x));
+$('query').oninput=$('filter').onchange=items;
+$('page').onchange=()=>{p=$('page').value;index=0;draw();items()};
+for(let x of ['create','dup'])act(x,()=>{let input=document.createElement('input');input.placeholder='New page name ↵';input.maxLength=18;input.onkeydown=e=>{if(e.key==='Escape')input.remove();let n=input.value.trim();if(e.key!=='Enter'||!n||n in c.pages||n==='hub')return;before();c.pages[n]=x==='dup'?[...c.pages[p]]:[];c.actions['@'+n]={kind:'page',label:n,value:n,w:1,icon:'',color:1};p=n;index=0;input.remove();draw();tabs('library')};$('page').after(input);input.focus()});
+for(let x of ['prev','next'])act(x,()=>{index+=(x==='prev'?-1:1)*(p==='Home'?16:c.limit);draw()});
+act('undo',()=>{if(hist.length){[c,p,index]=hist.pop();draw();items();$('message').textContent='Review before applying'}});
+act('restore',()=>{before();c=clone(d);p='Home';index=0;draw();tabs('library')});
+act('apply',()=>{bridge.postMessage({cfg:c,page:p})});
+function showLooks(){
+ $('looks').hidden=false;$('cards').replaceChildren();
+ [...c.looks.keys()].sort((a,b)=>(a<36)-(b<36)||(a<28)-(b<28)||(a<20)-(b<20)).forEach(i=>{let l=c.looks[i];
+ let el=document.createElement('article'),n=String(i+1).padStart(2,'0');el.style.setProperty('--ink','#'+l.accent);if(i===c.look)el.className='active';
+ el.innerHTML='<div class=row><b>'+n+'　'+esc(l.name)+'</b><small>'+esc(l.motion)+'　·　'+esc(l.desc)+'</small><button>'+(c.look===i?'Selected':'Use design')+'</button></div><img src="gallery/'+n+'.png" alt="'+esc(l.name)+'">';
+ el.querySelector('button').onclick=()=>{before();p='Home';index=0;c.look=i;c.theme=20;c.pages.Home=[...l.keys];c.gap=l.gap;c.radius=l.radius;c.motion=[11,18,23,25].includes(i)?'Slide':i===4?'Fade':'Ripple';draw();items();bridge.postMessage({cfg:c,page:p});showLooks()};$('cards').append(el)
+ })
+}
+act('gallery',showLooks);act('done',()=>{$('looks').hidden=true});
+document.onkeydown=e=>{if(e.key==='Escape')$('looks').hidden=true};
+bridge.postMessage('load')
+</script>
