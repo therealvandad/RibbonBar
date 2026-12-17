@@ -2,15 +2,12 @@
 set -eu
 cd "$(dirname "$0")"
 app="$HOME/Applications/RibbonBar.app"
-resources="$HOME/Library/Application Support/RibbonBar"
 if [ -e "$app" ]; then
   echo 'An existing RibbonBar app was found. Quit it and move it aside before installing.' >&2
   exit 1
 fi
 bash build.sh
-mkdir -p "$resources" "$HOME/Applications"
-cp studio.html default.json catalog.json "$resources/"
-ditto gallery "$resources/gallery"
+mkdir -p "$HOME/Applications"
 ditto build/RibbonBar.app "$app"
 if [ "${1:-}" = "--login" ]; then
   mkdir -p "$HOME/Library/LaunchAgents"

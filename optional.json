@@ -1,0 +1,1055 @@
+{
+  "Browser": {
+    "bundle": "com.google.Chrome",
+    "keys": [
+      "Browser.New",
+      "Browser.Reopen",
+      "Browser.Bookmark",
+      "Browser.Find",
+      "Browser.Next hit",
+      "Browser.Prev hit",
+      "Browser.URL",
+      "Browser.Zoom +",
+      "Browser.Zoom −",
+      "Browser.100%",
+      "Browser.Private",
+      "Browser.History",
+      "Browser.Reload",
+      "Browser.Back",
+      "Browser.Forward",
+      "Browser.Next tab",
+      "Browser.Prev tab",
+      "Browser.Inspect",
+      "Browser.Source",
+      "Browser.Downloads"
+    ],
+    "actions": {
+      "Browser.New": {
+        "label": "New",
+        "kind": "key",
+        "value": "ct",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Browser.Reopen": {
+        "label": "Reopen",
+        "kind": "key",
+        "value": "cst",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Browser.Bookmark": {
+        "label": "Bookmark",
+        "kind": "key",
+        "value": "cd",
+        "icon": "",
+        "color": 1,
+        "w": 1.08
+      },
+      "Browser.Find": {
+        "label": "Find",
+        "kind": "key",
+        "value": "cf",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Browser.Next hit": {
+        "label": "Next hit",
+        "kind": "key",
+        "value": "cg",
+        "icon": "",
+        "color": 2,
+        "w": 1.08
+      },
+      "Browser.Prev hit": {
+        "label": "Prev hit",
+        "kind": "key",
+        "value": "csg",
+        "icon": "",
+        "color": 2,
+        "w": 1.08
+      },
+      "Browser.URL": {
+        "label": "URL",
+        "kind": "key",
+        "value": "cl",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Browser.Zoom +": {
+        "label": "Zoom +",
+        "kind": "key",
+        "value": "c=",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Browser.Zoom −": {
+        "label": "Zoom −",
+        "kind": "key",
+        "value": "c-",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Browser.100%": {
+        "label": "100%",
+        "kind": "key",
+        "value": "c0",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Browser.Private": {
+        "label": "Private",
+        "kind": "key",
+        "value": "csn",
+        "icon": "",
+        "color": 3,
+        "w": 0.9450000000000001
+      },
+      "Browser.History": {
+        "label": "History",
+        "kind": "key",
+        "value": "cy",
+        "icon": "",
+        "color": 3,
+        "w": 0.9450000000000001
+      },
+      "Browser.Reload": {
+        "label": "Reload",
+        "kind": "key",
+        "value": "csr",
+        "icon": "",
+        "color": 4,
+        "w": 0.9
+      },
+      "Browser.Back": {
+        "label": "Back",
+        "kind": "key",
+        "value": "c[",
+        "icon": "",
+        "color": 4,
+        "w": 0.9
+      },
+      "Browser.Forward": {
+        "label": "Forward",
+        "kind": "key",
+        "value": "c]",
+        "icon": "",
+        "color": 4,
+        "w": 0.9450000000000001
+      },
+      "Browser.Next tab": {
+        "label": "Next tab",
+        "kind": "key",
+        "value": "xtab",
+        "icon": "",
+        "color": 4,
+        "w": 1.08
+      },
+      "Browser.Prev tab": {
+        "label": "Prev tab",
+        "kind": "key",
+        "value": "xstab",
+        "icon": "",
+        "color": 1,
+        "w": 1.08
+      },
+      "Browser.Inspect": {
+        "label": "Inspect",
+        "kind": "key",
+        "value": "coi",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Browser.Source": {
+        "label": "Source",
+        "kind": "key",
+        "value": "cou",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Browser.Downloads": {
+        "label": "Downloads",
+        "kind": "key",
+        "value": "coj",
+        "icon": "",
+        "color": 1,
+        "w": 1.215
+      },
+      "@Browser": {
+        "label": "Browser",
+        "kind": "page",
+        "value": "Browser",
+        "icon": "",
+        "color": 1,
+        "w": 1
+      }
+    }
+  },
+  "Code": {
+    "bundle": "com.microsoft.VSCode",
+    "keys": [
+      "Code.Symbol",
+      "Code.File",
+      "Code.Actions",
+      "Code.Terminal",
+      "Code.Breakpoint",
+      "Code.Step",
+      "Code.Into",
+      "Code.Run",
+      "Code.Rename",
+      "Code.Definition",
+      "Code.References",
+      "Code.Format",
+      "Code.Wrap",
+      "Code.Split",
+      "Code.Fix",
+      "Code.Errors",
+      "Code.Search",
+      "Code.Debug",
+      "Code.Back",
+      "Code.Save"
+    ],
+    "actions": {
+      "Code.Symbol": {
+        "label": "Symbol",
+        "kind": "key",
+        "value": "cso",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Code.File": {
+        "label": "File",
+        "kind": "key",
+        "value": "cp",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Code.Actions": {
+        "label": "Actions",
+        "kind": "key",
+        "value": "csP",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Code.Terminal": {
+        "label": "Terminal",
+        "kind": "key",
+        "value": "xBT",
+        "icon": "",
+        "color": 1,
+        "w": 1.08
+      },
+      "Code.Breakpoint": {
+        "label": "Breakpoint",
+        "kind": "key",
+        "value": "F9",
+        "icon": "",
+        "color": 2,
+        "w": 1.35
+      },
+      "Code.Step": {
+        "label": "Step",
+        "kind": "key",
+        "value": "F10",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Code.Into": {
+        "label": "Into",
+        "kind": "key",
+        "value": "F11",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Code.Run": {
+        "label": "Run",
+        "kind": "key",
+        "value": "F5",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Code.Rename": {
+        "label": "Rename",
+        "kind": "key",
+        "value": "F2",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Code.Definition": {
+        "label": "Definition",
+        "kind": "key",
+        "value": "F12",
+        "icon": "",
+        "color": 3,
+        "w": 1.35
+      },
+      "Code.References": {
+        "label": "References",
+        "kind": "key",
+        "value": "sF12",
+        "icon": "",
+        "color": 3,
+        "w": 1.35
+      },
+      "Code.Format": {
+        "label": "Format",
+        "kind": "key",
+        "value": "soF",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Code.Wrap": {
+        "label": "Wrap",
+        "kind": "key",
+        "value": "oz",
+        "icon": "",
+        "color": 4,
+        "w": 0.9
+      },
+      "Code.Split": {
+        "label": "Split",
+        "kind": "key",
+        "value": "cBS",
+        "icon": "",
+        "color": 4,
+        "w": 0.9
+      },
+      "Code.Fix": {
+        "label": "Fix",
+        "kind": "key",
+        "value": "c.",
+        "icon": "",
+        "color": 4,
+        "w": 0.9
+      },
+      "Code.Errors": {
+        "label": "Errors",
+        "kind": "key",
+        "value": "csM",
+        "icon": "",
+        "color": 4,
+        "w": 0.9
+      },
+      "Code.Search": {
+        "label": "Search",
+        "kind": "key",
+        "value": "csF",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Code.Debug": {
+        "label": "Debug",
+        "kind": "key",
+        "value": "csD",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Code.Back": {
+        "label": "Back",
+        "kind": "key",
+        "value": "x-",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Code.Save": {
+        "label": "Save",
+        "kind": "key",
+        "value": "cs",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "@Code": {
+        "label": "Code",
+        "kind": "page",
+        "value": "Code",
+        "icon": "",
+        "color": 3,
+        "w": 1
+      }
+    }
+  },
+  "Slides": {
+    "bundle": "com.microsoft.Powerpoint",
+    "keys": [
+      "Slides.Back",
+      "Slides.Next",
+      "Slides.First",
+      "Slides.Last",
+      "Slides.Black",
+      "Slides.White",
+      "Slides.Current",
+      "Slides.End"
+    ],
+    "actions": {
+      "Slides.Back": {
+        "label": "Back",
+        "kind": "key",
+        "value": "left",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Slides.Next": {
+        "label": "Next",
+        "kind": "key",
+        "value": "right",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Slides.First": {
+        "label": "First",
+        "kind": "key",
+        "value": "home",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Slides.Last": {
+        "label": "Last",
+        "kind": "key",
+        "value": "end",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Slides.Black": {
+        "label": "Black",
+        "kind": "key",
+        "value": "b",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Slides.White": {
+        "label": "White",
+        "kind": "key",
+        "value": "w",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Slides.Current": {
+        "label": "Current",
+        "kind": "key",
+        "value": "csreturn",
+        "icon": "",
+        "color": 2,
+        "w": 0.9450000000000001
+      },
+      "Slides.End": {
+        "label": "End",
+        "kind": "key",
+        "value": "esc",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "@Slides": {
+        "label": "Slides",
+        "kind": "page",
+        "value": "Slides",
+        "icon": "",
+        "color": 3,
+        "w": 1
+      }
+    }
+  },
+  "Studio 3D": {
+    "bundle": "org.blenderfoundation.blender",
+    "keys": [
+      "Studio 3D.Grab",
+      "Studio 3D.Rotate",
+      "Studio 3D.Scale",
+      "Studio 3D.Y",
+      "Studio 3D.Z",
+      "Studio 3D.Edit",
+      "Studio 3D.Shade",
+      "Studio 3D.Insert",
+      "Studio 3D.Play",
+      "Studio 3D.Render",
+      "Studio 3D.Undo"
+    ],
+    "actions": {
+      "Studio 3D.Grab": {
+        "label": "Grab",
+        "kind": "key",
+        "value": "g",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Studio 3D.Rotate": {
+        "label": "Rotate",
+        "kind": "key",
+        "value": "r",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Studio 3D.Scale": {
+        "label": "Scale",
+        "kind": "key",
+        "value": "s",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Studio 3D.Y": {
+        "label": "Y",
+        "kind": "key",
+        "value": "y",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Studio 3D.Z": {
+        "label": "Z",
+        "kind": "key",
+        "value": "z",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Studio 3D.Edit": {
+        "label": "Edit",
+        "kind": "key",
+        "value": "tab",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Studio 3D.Shade": {
+        "label": "Shade",
+        "kind": "key",
+        "value": "z",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Studio 3D.Insert": {
+        "label": "Insert",
+        "kind": "key",
+        "value": "i",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Studio 3D.Play": {
+        "label": "Play",
+        "kind": "key",
+        "value": "space",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Studio 3D.Render": {
+        "label": "Render",
+        "kind": "key",
+        "value": "F12",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Studio 3D.Undo": {
+        "label": "Undo",
+        "kind": "key",
+        "value": "cz",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "@Studio 3D": {
+        "label": "Studio 3D",
+        "kind": "page",
+        "value": "Studio 3D",
+        "icon": "",
+        "color": 1,
+        "w": 1
+      }
+    }
+  },
+  "Sheets": {
+    "bundle": "com.microsoft.Excel",
+    "keys": [
+      "Sheets.Fill down",
+      "Sheets.Fill right",
+      "Sheets.Filter",
+      "Sheets.Format",
+      "Sheets.Percent",
+      "Sheets.Number",
+      "Sheets.Date",
+      "Sheets.Time",
+      "Sheets.Sum",
+      "Sheets.Find"
+    ],
+    "actions": {
+      "Sheets.Fill down": {
+        "label": "Fill down",
+        "kind": "key",
+        "value": "cd",
+        "icon": "",
+        "color": 1,
+        "w": 1.215
+      },
+      "Sheets.Fill right": {
+        "label": "Fill right",
+        "kind": "key",
+        "value": "cr",
+        "icon": "",
+        "color": 1,
+        "w": 1.35
+      },
+      "Sheets.Filter": {
+        "label": "Filter",
+        "kind": "key",
+        "value": "csf",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Sheets.Format": {
+        "label": "Format",
+        "kind": "key",
+        "value": "c1",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Sheets.Percent": {
+        "label": "Percent",
+        "kind": "key",
+        "value": "xs5",
+        "icon": "",
+        "color": 2,
+        "w": 0.9450000000000001
+      },
+      "Sheets.Number": {
+        "label": "Number",
+        "kind": "key",
+        "value": "xs1",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Sheets.Date": {
+        "label": "Date",
+        "kind": "key",
+        "value": "x;",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Sheets.Time": {
+        "label": "Time",
+        "kind": "key",
+        "value": "xs;",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Sheets.Sum": {
+        "label": "Sum",
+        "kind": "key",
+        "value": "csT",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Sheets.Find": {
+        "label": "Find",
+        "kind": "key",
+        "value": "cf",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "@Sheets": {
+        "label": "Sheets",
+        "kind": "page",
+        "value": "Sheets",
+        "icon": "",
+        "color": 2,
+        "w": 1
+      }
+    }
+  },
+  "Meet": {
+    "bundle": "us.zoom.xos",
+    "keys": [
+      "Meet.Mic",
+      "Meet.Camera",
+      "Meet.Hand",
+      "Meet.Chat",
+      "Meet.Gallery"
+    ],
+    "actions": {
+      "Meet.Mic": {
+        "label": "Mic",
+        "kind": "key",
+        "value": "csa",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Meet.Camera": {
+        "label": "Camera",
+        "kind": "key",
+        "value": "csv",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Meet.Hand": {
+        "label": "Hand",
+        "kind": "key",
+        "value": "oy",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Meet.Chat": {
+        "label": "Chat",
+        "kind": "key",
+        "value": "csh",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Meet.Gallery": {
+        "label": "Gallery",
+        "kind": "key",
+        "value": "csw",
+        "icon": "",
+        "color": 2,
+        "w": 0.9450000000000001
+      },
+      "@Meet": {
+        "label": "Meet",
+        "kind": "page",
+        "value": "Meet",
+        "icon": "",
+        "color": 1,
+        "w": 1
+      }
+    }
+  },
+  "Arduino": {
+    "bundle": "cc.arduino.IDE2",
+    "keys": [
+      "Arduino.Verify",
+      "Arduino.Serial",
+      "Arduino.Format",
+      "Arduino.Find",
+      "Arduino.Save",
+      "Arduino.Open",
+      "Arduino.New"
+    ],
+    "actions": {
+      "Arduino.Verify": {
+        "label": "Verify",
+        "kind": "key",
+        "value": "cr",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Arduino.Serial": {
+        "label": "Serial",
+        "kind": "key",
+        "value": "csM",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Arduino.Format": {
+        "label": "Format",
+        "kind": "key",
+        "value": "ct",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Arduino.Find": {
+        "label": "Find",
+        "kind": "key",
+        "value": "cf",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Arduino.Save": {
+        "label": "Save",
+        "kind": "key",
+        "value": "cs",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Arduino.Open": {
+        "label": "Open",
+        "kind": "key",
+        "value": "co",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Arduino.New": {
+        "label": "New",
+        "kind": "key",
+        "value": "cn",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "@Arduino": {
+        "label": "Arduino",
+        "kind": "page",
+        "value": "Arduino",
+        "icon": "",
+        "color": 4,
+        "w": 1
+      }
+    }
+  },
+  "Video": {
+    "bundle": "com.apple.FinalCut",
+    "keys": [
+      "Video.Frame −",
+      "Video.Frame +",
+      "Video.Reverse",
+      "Video.Pause",
+      "Video.Play",
+      "Video.In",
+      "Video.Out",
+      "Video.Blade",
+      "Video.Snap",
+      "Video.Marker",
+      "Video.Fit",
+      "Video.Next cut",
+      "Video.Previous"
+    ],
+    "actions": {
+      "Video.Frame −": {
+        "label": "Frame −",
+        "kind": "key",
+        "value": "left",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Video.Frame +": {
+        "label": "Frame +",
+        "kind": "key",
+        "value": "right",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Video.Reverse": {
+        "label": "Reverse",
+        "kind": "key",
+        "value": "j",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Video.Pause": {
+        "label": "Pause",
+        "kind": "key",
+        "value": "k",
+        "icon": "",
+        "color": 1,
+        "w": 0.9
+      },
+      "Video.Play": {
+        "label": "Play",
+        "kind": "key",
+        "value": "l",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Video.In": {
+        "label": "In",
+        "kind": "key",
+        "value": "i",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Video.Out": {
+        "label": "Out",
+        "kind": "key",
+        "value": "o",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Video.Blade": {
+        "label": "Blade",
+        "kind": "key",
+        "value": "cb",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Video.Snap": {
+        "label": "Snap",
+        "kind": "key",
+        "value": "n",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Video.Marker": {
+        "label": "Marker",
+        "kind": "key",
+        "value": "m",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Video.Fit": {
+        "label": "Fit",
+        "kind": "key",
+        "value": "sz",
+        "icon": "",
+        "color": 3,
+        "w": 0.9
+      },
+      "Video.Next cut": {
+        "label": "Next cut",
+        "kind": "key",
+        "value": "down",
+        "icon": "",
+        "color": 3,
+        "w": 1.08
+      },
+      "Video.Previous": {
+        "label": "Previous",
+        "kind": "key",
+        "value": "up",
+        "icon": "",
+        "color": 4,
+        "w": 1.08
+      },
+      "@Video": {
+        "label": "Video",
+        "kind": "page",
+        "value": "Video",
+        "icon": "",
+        "color": 2,
+        "w": 1
+      }
+    }
+  },
+  "Web": {
+    "bundle": "com.google.Chrome",
+    "keys": [
+      "Web.DevTools",
+      "Web.Console",
+      "Web.Inspect",
+      "Web.Devices",
+      "Web.Hard reload",
+      "Web.Source",
+      "Web.Find",
+      "Web.History"
+    ],
+    "actions": {
+      "Web.DevTools": {
+        "label": "DevTools",
+        "kind": "key",
+        "value": "coi",
+        "icon": "",
+        "color": 1,
+        "w": 1.08
+      },
+      "Web.Console": {
+        "label": "Console",
+        "kind": "key",
+        "value": "coj",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Web.Inspect": {
+        "label": "Inspect",
+        "kind": "key",
+        "value": "csc",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Web.Devices": {
+        "label": "Devices",
+        "kind": "key",
+        "value": "csm",
+        "icon": "",
+        "color": 1,
+        "w": 0.9450000000000001
+      },
+      "Web.Hard reload": {
+        "label": "Hard reload",
+        "kind": "key",
+        "value": "csr",
+        "icon": "",
+        "color": 2,
+        "w": 1.485
+      },
+      "Web.Source": {
+        "label": "Source",
+        "kind": "key",
+        "value": "cou",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Web.Find": {
+        "label": "Find",
+        "kind": "key",
+        "value": "cf",
+        "icon": "",
+        "color": 2,
+        "w": 0.9
+      },
+      "Web.History": {
+        "label": "History",
+        "kind": "key",
+        "value": "cy",
+        "icon": "",
+        "color": 2,
+        "w": 0.9450000000000001
+      },
+      "@Web": {
+        "label": "Web",
+        "kind": "page",
+        "value": "Web",
+        "icon": "",
+        "color": 4,
+        "w": 1
+      }
+    }
+  }
+}

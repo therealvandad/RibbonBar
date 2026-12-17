@@ -1,12 +1,19 @@
 #import <QuartzCore/QuartzCore.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <WebKit/WebKit.h>
 #import <mach/mach.h>
 static NSString *root(void) {
   return [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/RibbonBar"];
 }
 static NSString *path(NSString *s) { return [root() stringByAppendingPathComponent:s]; }
+static NSString *resource(NSString *name) {
+  return [NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:name];
+}
 static NSDictionary *load(NSString *s) {
-  NSData *d = [NSData dataWithContentsOfFile:path(s)];
+  NSData *d = [NSData
+      dataWithContentsOfFile:[@[ @"default.json", @"optional.json", @"catalog.json" ] containsObject:s]
+                                 ? resource(s)
+                                 : path(s)];
   return d ? [NSJSONSerialization JSONObjectWithData:d options:0 error:nil] : nil;
 }
 static NSColor *rgb(NSString *s) {
@@ -116,22 +123,43 @@ static NSString *duration(double t) {
     self.studio.title = @"RibbonBar   /   Studio";
     self.studio.contentView = self.web;
     [self.studio center];
-    [self.web loadFileURL:[NSURL fileURLWithPath:path(@"studio.html")]
-        allowingReadAccessToURL:[NSURL fileURLWithPath:root()]];
+    [self.web loadFileURL:[NSURL fileURLWithPath:resource(@"studio.html")]
+        allowingReadAccessToURL:[NSURL fileURLWithPath:NSBundle.mainBundle.resourcePath]];
   }
   [NSApp activateIgnoringOtherApps:YES];
   [self.studio makeKeyAndOrderFront:nil];
 }
 - (void)userContentController:(WKUserContentController *)ctrl didReceiveScriptMessage:(WKScriptMessage *)m {
-  if (!m.frameInfo.mainFrame || ![m.frameInfo.request.URL.path isEqual:path(@"studio.html")])
+  if (!m.frameInfo.mainFrame || ![m.frameInfo.request.URL.path isEqual:resource(@"studio.html")])
     return;
+  if ([m.body isEqual:@"chooseApp"]) {
+    NSOpenPanel *panel = NSOpenPanel.openPanel;
+    panel.directoryURL = [NSURL fileURLWithPath:@"/Applications"];
+    panel.allowedContentTypes = @[ UTTypeApplicationBundle ];
+    [panel beginSheetModalForWindow:self.studio
+                  completionHandler:^(NSModalResponse result) {
+                    if (result != NSModalResponseOK)
+                      return;
+                    [self.web
+                        callAsyncJavaScript:@"appPicked(label,value)"
+                                  arguments:@{
+                                    @"label" : panel.URL.lastPathComponent.stringByDeletingPathExtension,
+                                    @"value" : panel.URL.path
+                                  }
+                                    inFrame:nil
+                             inContentWorld:WKContentWorld.pageWorld
+                          completionHandler:nil];
+                  }];
+    return;
+  }
   if ([m.body isEqual:@"load"]) {
-    NSString *json = [[NSString alloc]
-        initWithData:[NSJSONSerialization
-                         dataWithJSONObject:@[ C, load(@"default.json"), load(@"catalog.json") ]
-                                    options:0
-                                      error:nil]
-            encoding:4];
+    NSString *json =
+        [[NSString alloc] initWithData:[NSJSONSerialization dataWithJSONObject:@[
+                            C, load(@"default.json"), load(@"catalog.json"), load(@"optional.json")
+                          ]
+                                                                       options:0
+                                                                         error:nil]
+                              encoding:4];
     [self.web evaluateJavaScript:[NSString stringWithFormat:@"init(...%@)", json] completionHandler:nil];
     return;
   }
@@ -685,6 +713,11 @@ static NSString *duration(double t) {
   if ([k isEqual:@"key"]) {
     NSString *group = [u componentsSeparatedByString:@"."].firstObject;
     NSDictionary *targets = load(@"default.json")[@"profiles"];
+    NSString *bundle = load(@"optional.json")[group][@"bundle"];
+    if (bundle && ![NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier isEqual:bundle]) {
+      [self flash:[@"Open " stringByAppendingString:group]];
+      return;
+    }
     if ([targets.allValues containsObject:group] &&
         ![targets[NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier ?: @""] isEqual:group]) {
       [self flash:[@"Open " stringByAppendingString:group]];
@@ -833,7 +866,20 @@ static NSString *duration(double t) {
   self.tasks = [load(@"tasks.json") mutableCopy] ?: [NSMutableArray array];
   self.cards = [@[ @[ @"List files", @"ls" ], @[ @"Current directory", @"pwd" ], @[ @"Show date", @"date" ] ]
       mutableCopy];
-  self.cfg = load(@"settings.json") ?: load(@"default.json");
+  [[NSFileManager defaultManager] createDirectoryAtPath:root()
+                            withIntermediateDirectories:YES
+                                             attributes:nil
+                                                  error:nil];
+  NSDictionary *saved = load(@"settings.json");
+  self.cfg =
+      ([saved isKindOfClass:NSDictionary.class] && [saved[@"pages"][@"Home"] isKindOfClass:NSArray.class] &&
+       [saved[@"looks"] count] > [saved[@"look"] unsignedIntegerValue])
+          ? saved
+          : load(@"default.json");
+  if (!self.cfg) {
+    [NSApp terminate:nil];
+    return;
+  }
   self.values = [NSMutableDictionary dictionary];
   self.remaining = [C[@"focus"] intValue] * 60;
   self.row = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 994, 30)];

@@ -83,7 +83,10 @@ static void tone(int note) {
     player = [AVAudioPlayerNode new];
     format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:44100 channels:1];
     [engine attachNode:player];
-    [engine connect:player to:engine.mainMixerNode format:format error:nil];
+    if (@available(macOS 27.0, *))
+      [engine connect:player to:engine.mainMixerNode format:format error:nil];
+    else
+      [engine connect:player to:engine.mainMixerNode format:format];
   }
   if (!engine.running && ![engine startAndReturnError:nil])
     return;
@@ -96,5 +99,8 @@ static void tone(int note) {
         .15 * (sin(p) + .22 * sin(2 * p)) * exp(-9 * t) * MIN(1, t * 150) * MIN(1, (.4 - t) * 100);
   }
   [player scheduleBuffer:b atTime:nil options:AVAudioPlayerNodeBufferInterrupts completionHandler:nil];
-  [player playAndReturnError:nil];
+  if (@available(macOS 27.0, *))
+    [player playAndReturnError:nil];
+  else
+    [player play];
 }

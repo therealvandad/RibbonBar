@@ -6,13 +6,13 @@
 <header><h1><strong>▥</strong> RibbonBar Studio</h1><span id=message></span><button id=gallery>78 designs</button><button id=undo>Undo</button><button id=restore>Restore defaults</button><button class=hot id=apply>Apply to Touch Bar</button></header>
 <nav><select id=page></select><button id=create>+ Page</button><button id=dup>Duplicate</button><button id=prev>‹</button><span id=pos></span><button id=next>›</button><small>Drag to reorder · Select a key to edit</small></nav>
 <div id=strip></div>
-<main><section><div class=row><button id=library>Controls</button><button id=ideas>1,100 ideas</button><button id=custom>+ Custom</button></div><p class=row><input placeholder="Find a control…" id=query><select id=filter></select></p><div id=note></div><div id=items></div></section>
+<main><section><div class=row><button id=library>Controls</button><button id=ideas>100 ideas</button><button id=packs>Profiles</button><button id=custom>+ Custom</button></div><p class=row><input placeholder="Find a control…" id=query><select id=filter></select></p><div id=note></div><div id=items></div></section>
 <aside><div class=row><button id=key>Key</button><button id=style>Appearance</button><button id=behavior>Behavior</button></div><div id=inspector></div></aside></main>
 <footer>Shortcuts need Accessibility and the matching app. Text keys copy to the clipboard. Apply saves locally and opens this page.</footer>
 <div id=looks hidden><header><h1>78 designs</h1><span>Illustrative previews · click Use design to apply</span><button id=done>Customize</button></header><div id=cards></div></div><script>
 const $=s=>document.getElementById(s), bridge=window.webkit.messageHandlers.studio, esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), opt=(v,x=v)=>'<option value="'+esc(v)+'">'+esc(x)+'</option>', clone=x=>JSON.parse(JSON.stringify(x));
 let c,d,all,p='Home',index=0,mode='library',panel='style',hist=[],drag;
-function init(config,defaults,ideas){c=config;d=defaults;all=ideas;draw();tabs('library');showLooks()}
+let profiles={};function init(config,defaults,ideas,packs){profiles=packs;c=config;c.favorites??=[];d=defaults;all=ideas;draw();tabs('library');showLooks()}
 function before(){hist.push([clone(c),p,index]);if(hist.length>40)hist.shift();$('message').textContent='Unsaved changes';$('undo').disabled=false}
 function saved(){$('message').textContent='Saved on this Mac'}
 function act(id,fn){$(id).onclick=fn}
@@ -28,21 +28,30 @@ function draw(){
  });inspect()
 }
 function tabs(m){
- mode=m;for(let x of ['library','ideas','custom'])$(x).className=m===x?'sel':'';
- $('query').parentElement.style.display=m==='custom'?'none':'flex';$('query').value='';$('query').placeholder=m==='ideas'?'Search ideas by number or name':'Find a control…';
- $('filter').innerHTML=opt('','All')+(m==='ideas'?['Built','Shortcut','Partial','Planned']:[...new Set(Object.values(c.actions).map(a=>a.kind))]).map(x=>opt(x)).join('');items()
+ mode=m;for(let x of ['library','ideas','packs','custom'])$(x).className=m===x?'sel':'';
+ $('query').parentElement.style.display=['custom','packs'].includes(m)?'none':'flex';$('query').value='';$('query').placeholder=m==='ideas'?'Search ideas by number or name':'Find a control…';
+ $('filter').innerHTML=opt('','All')+(m==='ideas'?['Saved',...new Set(all.map(r=>r[1]))]:[...new Set(Object.values(c.actions).map(a=>a.kind))]).map(x=>opt(x)).join('');items()
 }
 function add(id){before();c.pages[p].push(id);index=c.pages[p].length-1;panel='key';draw()}
 function items(){
  let q=$('query').value.toLowerCase(),f=$('filter').value,box=$('items');box.className=mode==='library'?'':'list';box.replaceChildren();
  if(mode==='ideas'){
- let rows=all.filter(r=>(!f||r[3]===f)&&r.join(' ').toLowerCase().includes(q));
- $('note').textContent=rows.length+' entries · “Bind” links a Shortcut you already have.';
- for(let [id,g,t,status] of rows){let el=document.createElement('div');el.innerHTML='<button>Bind</button><small>'+id+' / '+esc(g)+' · <strong>'+status+'</strong></small><br>'+esc(t);el.firstChild.onclick=()=>{tabs('custom');$('name').value=t.slice(0,12);$('value').value=t};box.append(el)}return}
+ let rows=all.filter(r=>(!f||(f==='Saved'?c.favorites.includes(r[0]):r[1]===f))&&r.join(' ').toLowerCase().includes(q));
+ $('note').textContent=rows.length+' proposals · Apply saves your shortlist on this Mac.';
+ for(let [id,g,t] of rows){
+ let el=document.createElement('div'), saved=c.favorites.includes(id);
+ el.innerHTML='<button aria-pressed="'+saved+'">'+(saved?'★ Saved':'☆ Save')+'</button><small>'+id+' / '+esc(g)+'</small><br>'+esc(t);
+ el.firstChild.onclick=()=>{before();c.favorites=saved?c.favorites.filter(x=>x!==id):[...c.favorites,id];items()};box.append(el)}return}
+ if(mode==='packs'){
+ $('note').textContent='Optional shortcut pages · Apply to save';
+ for(let [name,v] of Object.entries(profiles)){
+ let el=document.createElement('div'), present=!!c.pages[name];
+ el.innerHTML='<button>'+(present?'Open':'Add page')+'</button><strong>'+esc(name)+'</strong><br><small>'+esc(v.bundle)+' · '+v.keys.length+' controls</small>';
+ el.firstChild.onclick=()=>{if(!present){before();Object.assign(c.actions,clone(v.actions));c.pages[name]=[...v.keys];c.profiles[v.bundle]??=name}p=name;index=0;draw();tabs('library')};box.append(el)}return}
  if(mode==='custom'){
  $('note').textContent='Add your own control';
- box.innerHTML='<label>Kind<select id=kind>'+['shortcut','text','app','folder','url','key'].map(x=>opt(x,x==='shortcut'?'Apple Shortcut':x)).join('')+'</select></label><label>Key label<input maxlength=25 id=name></label><label>Value<input id=value></label><p id=help></p><button id=insert>Add to page</button>';
- $('kind').onchange=()=>{$('help').textContent=({shortcut:'Exact name of an existing Apple Shortcut. Tapping the key runs it.',text:'A reusable snippet. Tapping copies it. Avoid private information.',app:'Absolute path ending in .app',folder:'Absolute path, beginning with /',url:'A full https:// address',key:'Active app shortcut. Prefix c for Command, o for Option, x for Control, s for Shift. Example: cs4 for screenshot.'})[$('kind').value]};$('kind').onchange();
+ box.innerHTML='<button id=pick>Choose an app on this Mac…</button><label>Kind<select id=kind>'+['shortcut','text','app','folder','url','key'].map(x=>opt(x,x==='shortcut'?'Apple Shortcut':x)).join('')+'</select></label><label>Key label<input maxlength=25 id=name></label><label>Value<input id=value></label><p id=help></p><button id=insert>Add to page</button>';
+ act('pick',()=>bridge.postMessage('chooseApp'));$('kind').onchange=()=>{$('help').textContent=({shortcut:'Exact name of an existing Apple Shortcut. Tapping the key runs it.',text:'A reusable snippet. Tapping copies it. Avoid private information.',app:'Absolute path ending in .app',folder:'Absolute path, beginning with /',url:'A full https:// address',key:'Active app shortcut. Prefix c for Command, o for Option, x for Control, s for Shift. Example: cs4 for screenshot.'})[$('kind').value]};$('kind').onchange();
  act('insert',()=>{let kind=$('kind').value,label=$('name').value.trim(),value=$('value').value;if(!label||!value||kind==='url'&&!/^https:\/\//.test(value)||['app','folder'].includes(kind)&&!value.startsWith('/')||kind==='app'&&!value.endsWith('.app')||kind==='key'&&!/^[cosx]*([a-z0-9]|return|esc|space|tab|up|down|left|right|F(5|9|10|11|12))$/.test(value)){ $('note').textContent='Check the label and value.';return}
  let id='user'+Date.now();c.actions[id]={kind,label,value,w:1.2,color:3,icon:''};add(id);tabs('library')});return}
  let rows=Object.entries(c.actions).filter(([id,a])=>(!f||a.kind===f)&&(id+' '+a.label+' '+a.kind).toLowerCase().includes(q));
@@ -74,7 +83,7 @@ function inspect(){
  }
 }
 for(let x of ['key','style','behavior'])act(x,()=>{panel=x;inspect()});
-for(let x of ['library','ideas','custom'])act(x,()=>tabs(x));
+for(let x of ['library','ideas','packs','custom'])act(x,()=>tabs(x));
 $('query').oninput=$('filter').onchange=items;
 $('page').onchange=()=>{p=$('page').value;index=0;draw();items()};
 for(let x of ['create','dup'])act(x,()=>{let input=document.createElement('input');input.placeholder='New page name ↵';input.maxLength=18;input.onkeydown=e=>{if(e.key==='Escape')input.remove();let n=input.value.trim();if(e.key!=='Enter'||!n||n in c.pages||n==='hub')return;before();c.pages[n]=x==='dup'?[...c.pages[p]]:[];c.actions['@'+n]={kind:'page',label:n,value:n,w:1,icon:'',color:1};p=n;index=0;input.remove();draw();tabs('library')};$('page').after(input);input.focus()});
@@ -92,5 +101,6 @@ function showLooks(){
 }
 act('gallery',showLooks);act('done',()=>{$('looks').hidden=true});
 document.onkeydown=e=>{if(e.key==='Escape')$('looks').hidden=true};
+function appPicked(label,value){if(mode!=='custom')return;$('kind').value='app';$('kind').onchange();$('name').value=label;$('value').value=value}
 bridge.postMessage('load')
 </script>

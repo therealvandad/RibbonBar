@@ -20,7 +20,7 @@ static void (*closeBox)(BOOL);
 @property NSCustomTouchBarItem *tray;
 @property NSButton *clock;
 @property NSButton *battery;
-@property NSArray *apps;
+
 @property NSDateFormatter *fmt;
 @end
 #import "engine.h"
@@ -59,23 +59,8 @@ static void (*closeBox)(BOOL);
 }
 - (void)tap:(NSButton *)b {
   NSInteger i = b.tag;
-  if (i == 0) {
-    [self hide];
+  if (i < 7 || i > 14)
     return;
-  }
-  if (i <= self.apps.count) {
-    [NSWorkspace.sharedWorkspace openURL:[NSURL fileURLWithPath:self.apps[i - 1]]];
-    return;
-  }
-  if (i == 15) {
-    [NSWorkspace.sharedWorkspace
-        openURL:[NSURL URLWithString:@"x-apple.systempreferences:com.apple.Battery-Settings.extension"]];
-    return;
-  }
-  if (i == 16) {
-    [NSWorkspace.sharedWorkspace openURL:[NSURL fileURLWithPath:@"/System/Applications/Calendar.app"]];
-    return;
-  }
   int keys[] = {18, 16, 17, 3, 2, 7, 0, 1};
   int k = keys[i - 7];
   for (int down = 1; down >= 0; down--) {
@@ -122,11 +107,6 @@ static void (*closeBox)(BOOL);
   self.tray.view = [NSButton buttonWithImage:logo target:self action:@selector(show)];
   [NSTouchBarItem addSystemTrayItem:self.tray];
   presence((__bridge CFStringRef)key, YES);
-  self.apps = @[
-    @"/System/Library/CoreServices/Finder.app", @"/Applications/Google Chrome.app",
-    @"/Applications/ChatGPT.app", @"/Applications/Visual Studio Code.app",
-    @"/System/Applications/Utilities/Terminal.app", @"/System/Applications/Music.app"
-  ];
   self.fmt = [NSDateFormatter new];
   self.fmt.dateFormat = @"HH:mm";
   [self startUI];

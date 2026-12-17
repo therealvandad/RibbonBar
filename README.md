@@ -8,13 +8,22 @@ A native, customizable Touch Bar for MacBook Pro. Start with a sparse row, open 
 
 These previews use synthetic values. The physical bar can show different icons, spacing, device levels and colors.
 
+## Install
+
+[Download RibbonBar 1.0.0 for Mac](https://github.com/therealvandad/RibbonBar/releases/download/v1.0.0/RibbonBar-1.0.0.dmg) · [Release notes and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v1.0.0)
+
+Open the disk image, launch **Install RibbonBar**, and choose **Install**. Start at login is optional. When upgrading, first quit RibbonBar from its menu. Existing settings stay in place. The installer needs neither administrator privileges nor Xcode.
+
+This universal binary targets macOS 13 or later on Apple silicon and Intel Macs with a physical Touch Bar. Only Apple silicon on macOS 27 was tested. The build is ad-hoc signed and **not notarized**. macOS may block it. You can build locally using the instructions below.
+
 ## What's in this build
 
-- 78 selectable layouts and 48 tool pages with customizable widths, colors, ordering, pins and motion.
+- 78 selectable layouts and 39 default tool pages with customizable widths, colors, ordering, pins and motion.
 - Media, volume, display brightness, focus timers, a stopwatch, system readings and app shortcuts.
 - Local task lists, flashcards, Git summaries, Persian text tools and JSON conversion.
 - Optional startup at login, recovery after abnormal exits and a reconnect action after wake.
-- [Feature tracker](coverage.csv) with 1,000 original proposals and 100 additional ideas. The catalog is a roadmap. Built means code exists, Shortcut means the host app handles a keyboard command, Partial means a smaller version exists, and Planned means unimplemented.
+- [100 ideas for the community](IDEAS.md), grouped by use case. These are proposals. Shortlist your favorites in Studio and click **Apply** to save them.
+- Nine optional shortcut profiles. Fresh installs use built-in Mac apps. In Studio, choose **Customize → Profiles** to add a supported app, or **+ Custom → Choose an app on this Mac** to add your own launcher.
 
 Some designs are illustrative. Predictive Dock uses a recent-app list. Dynamic Island and Adaptive Music use decorative graphics. Pinch Control takes a single-finger drag. Weather World opens Weather. Apple Shortcuts bindings require an existing shortcut.
 
@@ -30,7 +39,7 @@ bash test.sh
 bash install.sh
 ```
 
-For automatic login startup, use `bash install.sh --login` instead of the last command. Python 3 is needed for tests and the optional login installer. The app goes in `~/Applications`. Studio resources and user settings live under `~/Library/Application Support/RibbonBar`. Installation stops if an existing copy is present.
+For automatic login startup, use `bash install.sh --login` instead of the last command. Python 3 is needed for tests and the optional login installer. The app goes in `~/Applications`. Studio resources are bundled in the app. User settings live under `~/Library/Application Support/RibbonBar`. Installation stops if an existing copy is present.
 
 ## Daily use
 
@@ -44,7 +53,7 @@ Text converters replace clipboard text. The manual Keep clip button stores one c
 
 If the display is blank, try **Reconnect Touch Bar**. The app watches service processes and attempts to reconnect after wake. It cannot verify the physical panel or repair a missing device. Login recovery uses the current user's LaunchAgent. A normal quit should remain in effect until a new login.
 
-To disable login startup after installing with `--login`, run
+To disable login startup after opting in, run
 
 ```sh
 launchctl bootout "gui/$(id -u)/local.ribbonbar.RibbonBar"
@@ -57,8 +66,8 @@ Move `~/Library/LaunchAgents/local.ribbonbar.RibbonBar.plist` to Trash. Quit Rib
 The Objective-C entry point is `main.m`. Rendering and actions live in `engine.h`, drawing modules and utility modules. Studio is a local WebKit view. The included sample renderer reads only default.json and uses fixed values. It can regenerate the illustrative gallery without capturing your screen.
 
 ```sh
-clang -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit samples.m -o build/samples
+clang -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit samples.m -o build/samples
 build/samples
 ```
 
-Automated checks cover data integrity and selected transformations. Physical gestures, third-party application shortcuts and hardware recovery require separate verification.
+Run `bash package.sh` in a graphical Mac session to build both architectures, run tests and produce a DMG. Automated checks cover data integrity, selected transformations, WebKit Studio interactions and installer behavior in a temporary directory. Physical gestures, third-party application shortcuts and hardware recovery require separate verification.
