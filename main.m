@@ -1,6 +1,19 @@
 #import <Cocoa/Cocoa.h>
 #import <IOKit/ps/IOPowerSources.h>
 #import <dlfcn.h>
+#import <sys/file.h>
+#import <fcntl.h>
+#import <unistd.h>
+// Both the LaunchAgent and Finder can launch the app. A kernel lock also handles simultaneous starts.
+static int ribbonOwner(NSString *file) {
+  int fd = open(file.fileSystemRepresentation, O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW, 0600);
+  if (fd < 0)
+    return -1;
+  if (flock(fd, LOCK_EX | LOCK_NB) == 0)
+    return fd;
+  close(fd);
+  return -1;
+}
 @interface NSTouchBar (Modal)
 + (void)presentSystemModalTouchBar:(NSTouchBar *)bar
                          placement:(long)p
@@ -51,6 +64,7 @@ static void (*closeBox)(BOOL);
   closeBox(YES);
 }
 - (void)applicationWillTerminate:(NSNotification *)n {
+  [self layoutReady];
   if (!self.bar)
     return;
   [self endTransient];
@@ -78,20 +92,32 @@ static void (*closeBox)(BOOL);
       CGEventPost(kCGHIDEventTap, event);
   }
 }
+- (void)reopenExisting:(NSNotification *)note {
+  if (!self.bar || self.resting || [self busyBar])
+    return;
+  if ([note.object isEqual:@"studio"])
+    [self studioOpen];
+  else if (!self.repairPaused && !self.bar.visible && now() - self.lastRepair > 3)
+    [self repairManually];
+}
 - (void)applicationDidFinishLaunching:(NSNotification *)n {
+  [NSDistributedNotificationCenter.defaultCenter addObserver:self
+                                                    selector:@selector(reopenExisting:)
+                                                        name:@"local.ribbonbar.RibbonBar.reopen"
+                                                      object:nil];
   presence = dlsym(RTLD_DEFAULT, "DFRElementSetControlStripPresenceForIdentifier");
   closeBox = dlsym(RTLD_DEFAULT, "DFRSystemModalShowsCloseBoxWhenFrontMost");
-  if (!presence || !closeBox ||
-      ![NSTouchBar
-          respondsToSelector:@selector(presentSystemModalTouchBar:placement:systemTrayItemIdentifier:)]) {
-    [NSApp terminate:nil];
-    return;
-  }
   self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
   NSImage *logo = [NSImage imageWithSystemSymbolName:@"rectangle.split.3x1"
                             accessibilityDescription:@"RibbonBar"];
   self.status.button.image = logo;
   NSMenu *menu = [NSMenu new];
+  if (!rbModalAvailable()) {
+    [menu addItemWithTitle:@"macOS Touch Bar interface unavailable" action:nil keyEquivalent:@""];
+    [menu addItemWithTitle:@"Quit RibbonBar" action:@selector(terminate:) keyEquivalent:@""].target = NSApp;
+    self.status.menu = menu;
+    return;
+  }
   [menu addItemWithTitle:@"Show RibbonBar" action:@selector(show) keyEquivalent:@""].target = self;
   [menu addItemWithTitle:@"Quit RibbonBar" action:@selector(terminate:) keyEquivalent:@""].target = NSApp;
   [menu insertItemWithTitle:@"Customize RibbonBar…" action:@selector(studioOpen) keyEquivalent:@"" atIndex:0]
@@ -118,11 +144,29 @@ static void (*closeBox)(BOOL);
 }
 @end int main() {
   @autoreleasepool {
+    NSError *error = nil;
+    if (![NSFileManager.defaultManager createDirectoryAtPath:root()
+                                 withIntermediateDirectories:YES
+                                                  attributes:nil
+                                                       error:&error]) {
+      NSLog(@"Cannot open RibbonBar settings directory: %@", error.localizedDescription);
+      return 1;
+    }
+    int owner = ribbonOwner(path(@"instance.lock"));
+    if (owner < 0) {
+      BOOL studio = [NSProcessInfo.processInfo.arguments containsObject:@"--studio"];
+      [NSDistributedNotificationCenter.defaultCenter postNotificationName:@"local.ribbonbar.RibbonBar.reopen"
+                                                                   object:studio ? @"studio" : @"show"
+                                                                 userInfo:nil
+                                                       deliverImmediately:YES];
+      return 0;
+    }
     [NSApplication sharedApplication];
     Ribbon *r = [Ribbon new];
     NSApp.delegate = r;
     [NSApp run];
     (void)r;
+    close(owner);
   }
   return 0;
 }

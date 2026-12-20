@@ -163,10 +163,47 @@ function editSymbol(box, a, id) {
 }
 function smartSettings(title, field, box) {
   const s = c.smart
+  title('Automation')
+  field('Close idle sliders (seconds, 0 stays open)', s, 'collapseAfter', 'range', [0, 30, 1])
+  field('Clear interrupted touches', s, 'releaseStuck', 'checkbox')
+  field('Reconnect if the bar detaches', s, 'restoreAttachment', 'checkbox')
+  field('Reduce motion in Low Power Mode', s, 'quietBattery', 'checkbox')
+  field('Keep suggestion positions steady', s, 'stableSlots', 'checkbox')
+  for (const [k, name] of Object.entries({
+    autoAccess: 'Follow larger text and increased contrast',
+    offerWidth: 'Offer wider controls after missed touches',
+    mediaSeek: 'Media seek and time remaining',
+    outputNotice: 'Show audio output changes',
+    presentation: 'Presentation controls and timer',
+    focusFinish: 'Quiet focus countdown and break offer',
+    sharingPrivacy: 'Hide previews while mirroring',
+    finderNames: 'Preview names for Finder selections',
+    linkPreview: 'Check new clipboard links locally for tracking parameters',
+  }))
+    field(name, s, k, 'checkbox')
+  title('AI apps')
+  field('Suggest the AI toolbar', s, 'aiToolbar', 'checkbox')
+  field('Extra AI app bundle IDs, comma separated', s, 'aiBundles', 'text')
   title('Context across apps')
   field('Let local AI choose Home controls', s, 'adaptive', 'checkbox')
   field('Suggestions', s, 'suggestionCount', 'range', [1, 2, 1])
   field('Wait before ranking (seconds)', s, 'smartDelay', 'range', [0.25, 3, 0.25])
+  title('Typing · tap to insert')
+  field('Follow the keyboard language', s, 'followLanguage', 'checkbox')
+  field('Offer Undo after a correction', s, 'undoWord', 'checkbox')
+  field('Navigation instead of prose in code editors', s, 'quietCode', 'checkbox')
+  field('Copy and Find on selection', s, 'selectionTools', 'checkbox')
+  field('Hide weak second choices', s, 'focusSuggestions', 'checkbox')
+  field('Editor suggestions', s, 'editorWords', 'checkbox')
+  field('Other apps · requires Accessibility', s, 'wordBar', 'checkbox')
+  field('Add space after a word', s, 'wordSpace', 'checkbox')
+  const description = document.createElement('p')
+  description.textContent =
+    'Uses up to 48 characters before the cursor locally for spelling and completions. Skips recognized password fields. Excluded apps are skipped.'
+  box.append(description)
+  title('Ranking')
+  field('Prefer task-specific controls', s, 'taskFirst', 'checkbox')
+  field('Learn frequent picks until quit', s, 'learnPicks', 'checkbox')
   field('Rest used suggestions (seconds)', s, 'suggestionRest', 'range', [0, 120, 5])
   field('Skip actions already on Home', s, 'avoidPinned', 'checkbox')
   field('Use recent clipboard change timing', s, 'copySignal', 'checkbox')
@@ -184,7 +221,7 @@ function smartSettings(title, field, box) {
   )
   const hint = document.createElement('p')
   hint.textContent =
-    'Uses app identity. With Accessibility enabled, also uses the control type and whether text is selected. Clipboard timing is optional. No text is read.'
+    'Uses app identity. With Accessibility enabled, also uses the control type and whether text is selected. Clipboard timing is optional. Ranking never receives typed text. Typing suggestions have a separate switch.'
   box.append(hint)
   const choices = document.createElement('details')
   choices.innerHTML = '<summary>Allowed suggestions</summary>'
@@ -193,6 +230,7 @@ function smartSettings(title, field, box) {
     'Find',
     'Select all',
     'Tabs',
+    'Next tab',
     'Address',
     'Zoom in',
     'Quick Look',
@@ -425,6 +463,10 @@ function canvasSettings(title, field, button) {
   field('AI controls', s, 'canvasLabels', 'select', ['Both', 'Icons', 'Text'])
   field('AI control width', s, 'canvasAIWidth', 'range', [0.7, 3, 0.05])
   field('Icon size', s, 'canvasIcon', 'range', [12, 24, 1])
+  field('Draw custom icons', s, 'vectorMarks', 'checkbox')
+  field('Neutral labels with color icons', s, 'softLabels', 'checkbox')
+  field('Fine meter with position marker', s, 'fineMeter', 'checkbox')
+  field('Stagger Ripple by control', s, 'cascade', 'checkbox')
   field('Borderless controls', s, 'canvasBare', 'checkbox')
   field('Press movement', s, 'canvasSpring', 'range', [0, 0.15, 0.005])
   field('Meter width', s, 'canvasSpan', 'range', [88, 180, 2])

@@ -32,7 +32,9 @@ static NSString *duration(double t) {
 #import "canvas-api.h"
 #import "surface.h"
 #import "desktop.h"
+#import "signals.h"
 #import "context.h"
+#import "typing.h"
 @interface Tile : NSButton
 @property NSColor *panel, *outline, *customInk;
 @property BOOL modelPick, explicitPanel;
@@ -94,6 +96,8 @@ static NSString *duration(double t) {
     [super touchesEndedWithEvent:e];
 }
 - (void)touchesCancelledWithEvent:(NSEvent *)e {
+  if (NSWidth(self.bounds) < 90 && canvasOf(self.superview).miss)
+    canvasOf(self.superview).miss();
   if (self.track) {
     self.finger = nil;
     self.track(0, 3);
@@ -217,8 +221,12 @@ static NSString *duration(double t) {
 #import "canvas.h"
 @interface Ribbon () <WKScriptMessageHandler>
 @property NSString *contextID;
+@property NSDictionary *sample, *suggestedWords;
+@property BOOL watchingText;
+@property double nextProbe;
 @property NSCache *rankCache;
-@property NSMutableDictionary *usedControls;
+@property NSMutableDictionary *usedControls, *picks;
+@property NSString *pickScope;
 @property NSMenuItem *liveStatus;
 @property NSArray *livePair;
 @property pid_t livePID, pairPID;
@@ -262,9 +270,15 @@ static NSString *duration(double t) {
 #import "browse.h"
 #import "work.h"
 #import "live.h"
+#import "automatic.h"
+#import "startup.h"
+#import "ai-tools.h"
+#import "actions.h"
+#import "permissions.h"
 
 - (BOOL)reduced {
-  return [C[@"reduce"] boolValue] || NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion;
+  return (ON("quietBattery") && NSProcessInfo.processInfo.lowPowerModeEnabled) || [C[@"reduce"] boolValue] ||
+         NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion;
 }
 - (void)flash:(NSString *)msg {
   self.status.button.title = msg;
@@ -404,14 +418,25 @@ static NSString *duration(double t) {
   if (!cfg[@"pages"][@"Home"])
     return;
   NSData *d = [NSJSONSerialization dataWithJSONObject:cfg options:0 error:nil];
+  if (!R[@"recoveryMode"] && [C[@"pages"][@"Home"] isKindOfClass:NSArray.class] && ![C isEqual:cfg]) {
+    NSData *previous = [NSJSONSerialization dataWithJSONObject:C options:0 error:nil];
+    if (![previous writeToFile:path(@"settings.previous.json") atomically:YES]) {
+      [self flash:@"Backup failed"];
+      return;
+    }
+  }
   if (![d writeToFile:path(@"settings.json") atomically:YES]) {
     [self flash:@"Save failed"];
     return;
   }
+  [self resetClipboardSignal];
   self.cfg = cfg;
-  self.contextID = nil;
-  self.livePair = nil;
+  [self guardAppliedLayout];
+  [self applyEnvironment];
+  [self clearContext];
   [self.rankCache removeAllObjects];
+  if (!ON("learnPicks"))
+    [self.picks removeAllObjects];
   [self go:m.body[@"page"]];
   if (!self.visible)
     [self show];
@@ -430,7 +455,7 @@ static NSString *duration(double t) {
     R[@"currentTool"] = p;
   }
   [self endTransient];
-  [self.runtime removeObjectForKey:@"expanded"];
+  [R removeObjectsForKeys:@[ @"expanded", @"adjustedAt" ]];
   [self.runtime removeObjectForKey:@"allPages"];
   if (self.page && ![self.page isEqual:p] && ![self.page isEqual:@"hub"])
     self.lastPage = self.page;
@@ -439,6 +464,10 @@ static NSString *duration(double t) {
   [self render];
 }
 - (void)render {
+  if (R[@"privateMode"]) {
+    [self privateRow];
+    return;
+  }
   if (!self.row || R[@"surface"] || (R[@"frozen"] && ON("freeze")))
     return;
   [self forgetAdjustment];
@@ -456,7 +485,7 @@ static NSString *duration(double t) {
   }
   if (!home && !hub)
     [ids addObject:@"hub"];
-  NSInteger lim = home ? 16 : [C[@"limit"] intValue];
+  NSInteger lim = home ? 16 : [self pageSize];
   if (self.offset >= list.count)
     self.offset = 0;
   if (list.count > lim)
@@ -483,6 +512,8 @@ static NSString *duration(double t) {
   RBCanvas *canvas = canvasOf(self.row);
   NSString *pairName =
       [ids containsObject:@"live.left"] ? [self.livePair componentsJoinedByString:@"/"] : @"";
+  if ([self.livePair.firstObject hasPrefix:@"word/"])
+    pairName = @"writing";
   [canvas prepare:C
              name:[NSString stringWithFormat:@"page.%@.%ld.%@.%d.%@", self.page, (long)self.offset,
                                              expanded ?: @"", quick, pairName]
@@ -514,6 +545,13 @@ static NSString *duration(double t) {
     if (expanded)
       weights[expanded] = @{@"w" : @6};
     metrics = weights;
+  }
+  if (R[@"wide"] || R[@"largeType"]) {
+    NSMutableDictionary *larger = [metrics mutableCopy];
+    for (NSString *uid in ids)
+      if ([metrics[uid][@"w"] doubleValue] < 1.05)
+        larger[uid] = @{@"w" : @1.05};
+    metrics = larger;
   }
   double gap = [C[@"gap"] doubleValue], sum = 0, x = 0;
   for (NSString *uid in ids)
@@ -729,6 +767,11 @@ static NSString *duration(double t) {
       b.layer.backgroundColor = nil;
       b.layer.borderWidth = 0;
     }
+    if (![self canUseControl:u]) {
+      b.enabled = NO;
+      b.reason = @"Unavailable on this Mac";
+      b.alphaValue = .38;
+    }
     [self.row addSubview:b];
     [self.tiles addObject:b];
   }
@@ -767,6 +810,9 @@ static NSString *duration(double t) {
   [self pulse];
 }
 - (void)slid:(NSSlider *)s {
+  if (s.superview != self.row || self.resting || self.lockUntil)
+    return;
+  R[@"adjustedAt"] = @(now());
   [self rememberAdjustment:s];
   if (painted(s)) {
     [canvasOf(self.row) touchAt:NSMinX(s.frame) + NSMidX([(NSSliderCell *)s.cell knobRectFlipped:NO])];
@@ -777,12 +823,21 @@ static NSString *duration(double t) {
 }
 - (void)pulse {
   [self smartTick];
+  if (self.resting)
+    return;
   double t = now();
   if (self.deadline && t >= self.deadline) {
     self.deadline = 0;
     self.remaining = 0;
-    [self flash:@"Focus complete"];
-    NSBeep();
+    if (ON("focusFinish")) {
+      if (!R[@"takingBreak"])
+        R[@"breakUntil"] = @(t + 40);
+      [self flash:R[@"takingBreak"] ? @"Break finished" : @"Focus complete"];
+      [R removeObjectForKey:@"takingBreak"];
+    } else {
+      [self flash:@"Focus complete"];
+      NSBeep();
+    }
   }
   if (R[@"surface"] || self.resting || (!self.visible && self.lastTick))
     return;
@@ -806,7 +861,8 @@ static NSString *duration(double t) {
     V[@"card"] = self.cards[self.cardIndex][self.flipped];
     V[@"cardCount"] = [NSString stringWithFormat:@"%d/%d", self.correct, self.attempts];
     for (NSView *s in self.row.subviews)
-      if ([s isKindOfClass:NSSlider.class] && !NSEvent.pressedMouseButtons) {
+      if ([s isKindOfClass:NSSlider.class] && !NSEvent.pressedMouseButtons &&
+          ![(NSControl *)s isHighlighted] && t - [R[@"adjustedAt"] doubleValue] > .5) {
         float z = level(s.tag == 101, NO, 0);
         if (z >= 0)
           [(NSSlider *)s setFloatValue:z];
@@ -1050,7 +1106,7 @@ static NSString *duration(double t) {
   NSString *u = b.uid;
   NSDictionary *a = A[u];
   NSString *k = a[@"kind"], *v = a[@"value"];
-  if (self.lockUntil > now())
+  if (self.lockUntil > now() || self.resting || !b.enabled || (b.superview && b.superview != self.row))
     return;
   if (b.recommendation) {
     [self performRecommendation:b];
@@ -1079,6 +1135,7 @@ static NSString *duration(double t) {
         [self go:@"Settings"];
         return;
       }
+      R[@"adjustedAt"] = @(now());
       self.runtime[@"expanded"] = u;
       [self render];
       return;
@@ -1239,7 +1296,7 @@ static NSString *duration(double t) {
   }
   if (EQ(@"back") || EQ(@"next")) {
     NSInteger n = [self.page isEqual:@"hub"] ? [PAGES count] : [PAGES[self.page] count],
-              m = [self.page isEqual:@"Home"] ? 16 : [C[@"limit"] intValue];
+              m = [self.page isEqual:@"Home"] ? 16 : [self pageSize];
     BOOL forward = EQ(@"next") != [C[@"reverse"] boolValue];
     self.runtime[@"direction"] = forward ? kCATransitionFromRight : kCATransitionFromLeft;
     self.offset += EQ(@"next") ? m : -m;
@@ -1345,7 +1402,35 @@ static NSString *duration(double t) {
     if (self.recents.count > 4)
       [self.recents removeLastObject];
   }
-  self.front = NSWorkspace.sharedWorkspace.frontmostApplication.bundleIdentifier ?: @"";
+  if ([OPTIONS[@"excludedApps"] containsObject:self.front ?: @""] ||
+      [OPTIONS[@"excludedApps"] containsObject:app.bundleIdentifier ?: @""] || self.livePaused)
+    [self resetClipboardSignal];
+  self.front = app.bundleIdentifier ?: @"";
+  if (R[@"privateMode"])
+    return;
+  if ([@[ @"AI toolbar", @"AI templates", @"Scrub", @"Name preview", @"Link preview" ]
+          containsObject:R[@"surface"] ?: @""]) {
+    [self resetInteraction];
+    [self baseStrip];
+  }
+  if (self.resting)
+    return;
+  if ((R[@"frozen"] || R[@"activeTouch"] || self.lockUntil) && !R[@"talkGuard"]) {
+    R[@"deferredActivation"] = @YES;
+    return;
+  }
+  if (self.pairPID && self.pairPID != app.processIdentifier) {
+    self.sample = nil;
+    self.suggestedWords = nil;
+    self.contextID = nil;
+    for (Tile *b in self.tiles)
+      if (b.recommendation) {
+        b.hidden = YES;
+        b.enabled = NO;
+      }
+    self.row.needsDisplay = YES;
+    self.pairPID = 0;
+  }
   [self updateContext];
   if (R[@"talkGuard"] && ![self.front isEqual:@"us.zoom.xos"])
     [self baseStrip];
@@ -1383,12 +1468,8 @@ static NSString *duration(double t) {
                             withIntermediateDirectories:YES
                                              attributes:nil
                                                   error:nil];
-  NSDictionary *saved = load(@"settings.json");
   self.runtime = [NSMutableDictionary dictionary];
-  self.cfg = coreSettings(load(@"default.json"), saved);
-  if (saved && ![saved isEqual:self.cfg])
-    [[NSJSONSerialization dataWithJSONObject:self.cfg options:0
-                                       error:nil] writeToFile:path(@"settings.json") atomically:YES];
+  [self loadGuardedSettings];
   if (!self.cfg) {
     [NSApp terminate:nil];
     return;
@@ -1402,11 +1483,27 @@ static NSString *duration(double t) {
   self.row.appearance = [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
   [self go:C[@"startup"] ?: @"Home"];
   [self registerLive];
+  RBWeak;
+  self.row.allowedTouchTypes = NSTouchTypeMaskDirect;
+  canvasOf(self.row).miss = ^{
+    [owner missedTarget];
+  };
+  [self registerActions];
+  [self registerPermissions];
+  if ([NSUserDefaults.standardUserDefaults boolForKey:@"RequestAccessibilityOnce"]) {
+    [NSUserDefaults.standardUserDefaults removeObjectForKey:@"RequestAccessibilityOnce"];
+    if (!AXIsProcessTrusted())
+      [self performSelector:@selector(requestContext) withObject:nil afterDelay:1];
+  }
   [self activated:nil];
-  [NSTimer scheduledTimerWithTimeInterval:.75
+  [NSTimer scheduledTimerWithTimeInterval:.18
                                   repeats:YES
                                     block:^(NSTimer *t) {
-                                      [self updateContext];
+                                      if (now() >= self.nextProbe) {
+                                        self.nextProbe = now() + (self.watchingText ? .16 : .68);
+                                        [self automationTick];
+                                        [self updateContext];
+                                      }
                                     }];
   [NSWorkspace.sharedWorkspace.notificationCenter addObserver:self
                                                      selector:@selector(activated:)

@@ -3,7 +3,8 @@
 @property NSDictionary *style;
 @property NSString *sceneName;
 @property NSImage *outgoing;
-@property BOOL reduced, active;
+@property BOOL reduced, active, composing, readable;
+@property(copy) void (^miss)(void);
 @property NSTimer *frames;
 @property double downX, lastPress, changed, speed, origin;
 @property NSString *transition;

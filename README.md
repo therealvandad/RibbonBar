@@ -1,8 +1,56 @@
-# RibbonBar
+# RibbonBar 4.2
 
-A customizable Touch Bar for MacBook Pro. Keep Home steady and bring up tools when you need them.
+A customizable Touch Bar for MacBook Pro. Keep Home steady and let up to two controls adapt to the task at hand.
 
-[Download RibbonBar 4.0.1](https://github.com/therealvandad/RibbonBar/releases/download/v4.0.1/RibbonBar-4.0.1.dmg) · [Guide to all 100 features](IDEAS.md) · [Release and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v4.0.1)
+![Home with media controls and the two AI shortcuts](docs/home-42.png)
+
+**[Download the 4.2.0 installer](https://github.com/therealvandad/RibbonBar/releases/download/v4.2.0/RibbonBar-4.2.0.dmg)** · [Release notes and checksum](https://github.com/therealvandad/RibbonBar/releases/tag/v4.2.0) · [All 20 automations](AUTOMATION.md) · [Feature guide](IDEAS.md)
+
+Requires macOS 13 or later and a physical Touch Bar. This build is ad-hoc signed and has no Apple notarization. macOS may block it. [Build from source](#build-from-source) if needed. The optional on-device model requires Apple silicon, macOS 26 or newer and Apple Intelligence.
+
+## What’s new
+
+Tap **AI tools** in a supported desktop AI app or choose **Automations → AI toolbar** in the menu bar. Copy a prompt template, ask a question or bring selected text into a review window. Choose a tone or target language and check the text before tapping **Run locally**. RibbonBar never submits a chat to another app.
+
+![AI toolbar with local prompts and review tasks](docs/ai-toolbar.png)
+
+Seek in Music or Spotify and see the remaining time. The scrubber moves below the label so the time stays readable.
+
+![Draggable playback timeline](docs/media-seek.png)
+
+Select multiple Finder items to preview numbered names. The preview leaves the files untouched.
+
+![Sample Finder name preview](docs/name-preview.png)
+
+The privacy shield hides Touch Bar previews when macOS reports a mirrored display. For other sharing sessions, enable **Automations → Privacy shield** yourself.
+
+![Privacy shield with simple volume controls](docs/privacy-shield.png)
+
+These previews use the native renderer with sample data. See the [automation guide](AUTOMATION.md) for all triggers, including focus breaks, presentation mode, larger labels and tap-only typing corrections.
+
+## Permissions
+
+Open the divided rectangle in the menu bar and choose **Permissions…**. Select individual features or **Set Up All** to review access in sequence. Approve each macOS prompt yourself. Setup can open installed music apps in the background. **Stop Setup** ends the sequence. **Recheck** updates the status after you change System Settings.
+
+| Access | What it enables |
+|---|---|
+| Accessibility | Focused fields, tap-only word corrections, shortcuts, window placement and selected-text review |
+| Automation | Finder selections, Music and Spotify controls, separately for each app |
+| Microphone | The input meter when you open it |
+| Screen Recording | Screenshots initiated from Capture |
+| Clipboard | Optional copied-link checks and clipboard tools. macOS can prompt when you use them. |
+
+Use **Customize RibbonBar → Behavior → Typing → Other apps** to opt into cross-app suggestions. Link checks are also optional under **Behavior → Automation**. No Full Disk Access is required.
+
+## Recovery and motion
+
+Open **Behavior → Automation** to tune idle slider collapse, recovery after interrupted touches or a lost Touch Bar attachment, reduced motion in Low Power Mode and stable suggestion positions. Automatic recovery observes macOS state and cannot diagnose a failed panel. Applying a changed Studio layout backs up the previous settings in the app support folder. If the saved file cannot be decoded or fails the initial layout checks, RibbonBar tries the previous settings and leaves the failed file intact.
+
+## Appearance and typing
+
+The Appearance panel adds vector icons, finer meters, neutral labels and staggered Ripple transitions. Behavior can prioritize task-specific actions and remember repeated choices by app and field type until quit. Turn off learning to clear counts.
+
+Typing suggestions are tap-only. In Editor, tap a suggestion to replace the current word, then Undo to restore it. For other apps, enable **Behavior → Typing → Other apps** and grant Accessibility. This requires adaptive controls on a Home layout with up to seven assigned controls. Supported text controls must expose their caret and allow range replacement. RibbonBar requests up to 48 UTF-16 units before the caret and checks one character after it. Recognized secure fields, selected text and excluded apps are skipped. Disable this option or exclude apps for sensitive work. The fragment is used for local spelling and completion, separately from model ranking. Language coverage depends on installed dictionaries. Built-in next-word pairs are limited to common English and Persian phrases.
 
 ## Full-width canvas
 
@@ -10,7 +58,7 @@ A customizable Touch Bar for MacBook Pro. Keep Home steady and bring up tools wh
 
 This preview uses the native renderer with simulated taps and sample readings.
 
-Version 4.0.1 starts with borderless controls on compact pages and tool rows. Turn off **Borderless controls** to restore tinted backgrounds. Tune **Press movement** and **Meter width** in Appearance. Touch animations keep the hit targets stationary.
+RibbonBar starts with borderless controls on compact pages and tool rows. Turn off **Borderless controls** to restore tinted backgrounds. Tune **Press movement** and **Meter width** in Appearance. Touch animations keep the hit targets stationary.
 
 Open **Customize RibbonBar → Appearance**. Try Lagoon, Dusk or Ice, or choose individual colors. Change the meter shape, icon size, AI labels and widths, touch light, tool row tint, typography and corners. Choose Ripple, Slide, Fade or None under Motion. Reduce Motion also suppresses the canvas touch waves. **Key → Ink color** overrides the default foreground on an individual key. **Reset canvas** restores canvas defaults. Turn off **Use the full-width canvas** to return to the previous renderer.
 
@@ -18,11 +66,11 @@ The canvas paints Home, page controls, expanded rails and tool rows. Existing Ap
 
 ## Adaptive controls
 
-On compact Home layouts with up to eight slots, one or two controls appear beside Play. Blue controls come from local rules. Mint controls come from the on-device model. Switching apps keeps the rest of Home in place. Tap to run an action. Pause suggestions from the menu bar or configure **Behavior → Context across apps** to change the delay, hide actions or exclude apps by bundle ID.
+On compact and gallery layouts with up to seven assigned Home controls, one or two suggestions appear beside Play or near the center. Local rules and the on-device model choose suggestions. Switching apps keeps the rest of Home in place. Tap to run an action. Pause suggestions from the menu bar or configure **Behavior → Context across apps** to change the delay, hide actions or exclude apps by bundle ID.
 
 The bar skips suggestions matching a Home label and keeps an unchanged pair in the same positions. After a tap, most suggestions rest for 45 seconds in that app. Media and Zoom In allow immediate repeats. Set the delay to zero in Behavior to disable it. The recent-action list lives in memory and clears on quit.
 
-RibbonBar checks the foreground app identifier. Choose **Enable detailed app context…** in the menu bar to grant Accessibility for focused control types, selection presence and shortcuts. Some apps expose limited information or use different shortcuts. Detected secure fields suppress suggestions. Optional clipboard timing uses a change counter. Ranking excludes document text, URLs, window titles, clipboard contents and screen images.
+RibbonBar checks the foreground app identifier. Choose **Enable detailed app context…** in the menu bar to grant Accessibility for focused control types, selection presence and shortcuts. Some apps expose limited information or use different shortcuts. Detected secure fields suppress suggestions. Optional clipboard timing uses a change counter. The separate link cleanup option uses local link detection. On macOS 15.4 or newer it waits for a tap before reading text unless clipboard access is set to Always Allow. Tap **Copy Clean Link** to replace the copied link. Ranking excludes document text, URLs, window titles, clipboard contents and screen images.
 
 ## Start here
 
@@ -34,9 +82,9 @@ RibbonBar checks the foreground app identifier. Choose **Enable detailed app con
 
 ## Where the tools work
 
-Editor, Browse, Canvas, Slides and Video are built into RibbonBar. Bring a draft, an HTTPS address, a local movie or a set of slide images. These tools do not control existing Chrome or Safari tabs, third-party editing histories or PowerPoint decks. Save drafts and images explicitly before quitting. Private tabs use a separate temporary data store.
+Editor, Browse, Canvas, Slides and Video are built into RibbonBar. Bring a draft, an HTTPS address, a local movie or a set of slide images. These workspaces are separate from existing browser tabs and editing histories. Use **Automations → Presentation controls** to send slide navigation shortcuts to a foreground app. Save drafts and images explicitly before quitting. Private tabs use a separate temporary data store.
 
-Windows and Words need Accessibility. Finder and the Music/Spotify mixer can ask for Automation. Capture can require Screen Recording. Mic requests microphone access only when opened and measures levels without saving audio. Talk sends a held Space to a focused Zoom meeting and depends on Zoom's push-to-talk option. Check Zoom's actual mute indicator. No system protections are disabled.
+Windows and Words need Accessibility. Finder and the Music/Spotify mixer can ask for Automation. Capture can require Screen Recording. Mic measures levels without saving audio. Review microphone access in Permissions or when opening the meter. Talk sends a held Space to a focused Zoom meeting and depends on Zoom's push-to-talk option. Check Zoom's actual mute indicator. No system protections are disabled.
 
 The AI helper requires native Apple silicon execution, macOS 26 or newer, Apple Intelligence enabled and an available on-device model. It has no cloud fallback, external API key or remote inference. Ask uses submitted text and the selected instruction. Adaptive ranking uses the context described above and a fixed list of allowed actions. The assistant does not execute its answers. You can turn it off in Behavior.
 
@@ -49,9 +97,11 @@ These previews use synthetic values. The physical bar can show different icons, 
 
 ## Install
 
-For a source build, run `bash package.sh`. The disk image is written to `build/RibbonBar-4.0.1.dmg`.
+For a source build, run `bash package.sh`. The disk image is written to `build/RibbonBar-4.2.0.dmg`.
 
-Open the disk image, launch **Install RibbonBar**, and choose **Install**. Start at login is optional. When upgrading, first quit RibbonBar from its menu. The app migrates compatible layouts on first launch. Removed controls and their preferences are discarded. Back up your settings before upgrading. The installer needs neither administrator privileges nor Xcode.
+Open the disk image and launch **Install RibbonBar**. Check the version, choose whether to start at login and click **Install** or **Update**. The installer verifies the bundled app before replacing the current copy. It can ask a running copy to quit.
+
+Save drafts and Studio edits before upgrading. Back up `~/Library/Application Support/RibbonBar` if you want to keep a copy of your current settings. The app migrates compatible layouts on first launch. Removed controls and their preferences are discarded. The installer needs neither administrator privileges nor Xcode.
 
 This universal binary targets macOS 13 or later on Apple silicon and Intel Macs with a physical Touch Bar. Only Apple silicon on macOS 27 was tested. The build is ad-hoc signed and **not notarized**. macOS may block it. You can build locally using the instructions below.
 
@@ -104,7 +154,7 @@ Move `~/Library/LaunchAgents/local.ribbonbar.RibbonBar.plist` to Trash. Quit Rib
 The Objective-C entry point is `main.m`. The renderer is in `canvas.h` with integration and actions in `engine.h`. Context selection is in `context.h` and `live.h`. Studio is a local WebKit view. The included sample renderer reads only default.json and uses fixed values. It can regenerate the illustrative gallery without capturing your screen.
 
 ```sh
-clang -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit samples.m -o build/samples
+clang -framework Quartz -framework ImageIO -framework UniformTypeIdentifiers -framework Carbon -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit samples.m -o build/samples
 build/samples
 ```
 

@@ -7,7 +7,7 @@ typedef void (^RBMove)(double, NSInteger);
 @property NSString *caption;
 @property NSColor *color;
 @property double marker;
-@property BOOL tracking;
+@property BOOL tracking, tapAction;
 @end
 @implementation RBPad
 - (void)setNeedsDisplay:(BOOL)dirty {
@@ -60,6 +60,14 @@ typedef void (^RBMove)(double, NSInteger);
   if (self.move)
     self.move(x, phase);
   self.needsDisplay = YES;
+}
+- (BOOL)accessibilityPerformPress {
+  if (!self.tapAction || !self.move || self.tracking || !self.superview)
+    return NO;
+  NSPoint center = NSMakePoint(NSMidX(self.bounds), NSMidY(self.bounds));
+  [self point:center phase:0];
+  [self point:center phase:2];
+  return YES;
 }
 - (void)event:(NSEvent *)e phase:(NSInteger)phase {
   for (NSTouch *t in [e touchesMatchingPhase:phase == 0   ? NSTouchPhaseBegan

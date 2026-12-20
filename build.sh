@@ -19,13 +19,14 @@ cat > "$app/Contents/Info.plist" <<'XML'
 <key>CFBundleIdentifier</key><string>local.ribbonbar.RibbonBar</string>
 <key>CFBundleName</key><string>RibbonBar</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>401</string>
-<key>CFBundleShortVersionString</key><string>4.0.1</string>
+<key>CFBundleVersion</key><string>421</string>
+<key>CFBundleShortVersionString</key><string>4.2.0</string>
 <key>CFBundleIconFile</key><string>Ribbon.icns</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
+<key>NSScreenCaptureUsageDescription</key><string>Capture a screenshot only when you use a Capture control.</string>
 <key>NSMicrophoneUsageDescription</key><string>Show live input level and peak only when you start the microphone meter.</string>
-<key>NSAppleEventsUsageDescription</key><string>Read the Finder selection or adjust Music and Spotify volumes when requested.</string>
+<key>NSAppleEventsUsageDescription</key><string>Preview selected Finder names and control playback, seeking and volume in Music and Spotify.</string>
 </dict></plist>
 XML
 mkdir -p "$app/Contents/Helpers"
@@ -33,6 +34,6 @@ swiftc -parse-as-library -O -target arm64-apple-macos26.0 Assistant.swift -o "$a
 codesign --force -s - "$app/Contents/Helpers/Ask"
 cp work.html work.js smart.js studio.html default.json optional.json "$resources/"
 ditto gallery "$resources/gallery"
-clang -arch arm64 -arch x86_64 -O2 -framework Quartz -framework ImageIO -framework UniformTypeIdentifiers -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit main.m -o "$app/Contents/MacOS/RibbonBar"
+clang -arch arm64 -arch x86_64 -O2 -framework Quartz -framework ImageIO -framework UniformTypeIdentifiers -framework Carbon -framework CoreAudio -framework AVFoundation -framework WebKit -framework QuartzCore -fobjc-arc -framework Cocoa -framework IOKit main.m -o "$app/Contents/MacOS/RibbonBar"
 codesign --force -s - "$app"
 codesign --verify --strict --deep "$app"

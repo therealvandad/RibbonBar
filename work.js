@@ -28,6 +28,9 @@ function strip(...items) {
     const key = String(++serial)
     handlers[key] = fn
     const b = document.createElement(props.drag ? 'input' : 'button')
+    b.dataset.key = key
+    if (props.progressID) b.dataset.progress = props.progressID
+    if (props.alt) b.setAttribute('aria-label', props.alt)
     if (props.drag) {
       b.type = 'range'
       b.min = 0
@@ -51,7 +54,25 @@ function strip(...items) {
   })
   send({ name: mode, row })
 }
+function updateProgress(id, caption, x) {
+  const b = footer.querySelector('[data-progress="' + id + '"]')
+  if (!b || b.matches(':active')) return
+  if (x != null) {
+    b.value = Math.round(x * 1000)
+    b.title = caption
+    b.setAttribute('aria-valuetext', caption)
+  } else b.textContent = caption
+  send({ progress: b.dataset.key, caption, name: mode, ...(x != null ? { x } : {}) })
+}
+function timeLabel(seconds) {
+  const n = Math.max(0, Math.floor(seconds))
+  return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0')
+}
 function openTool(name, settings) {
+  request = null
+  wordToken++
+  clearTimeout(wordTimer)
+  wordBarVisible = false
   document.body.classList.remove('hide')
   pauseWork()
   options = settings
@@ -82,37 +103,122 @@ function pauseWork() {
 }
 let query = '',
   reply = '',
-  pending = false
+  pending = false,
+  classic = false,
+  task = '',
+  instruction = '',
+  tone = '',
+  targetLanguage = '',
+  promptOffset = 0
+
+function prompts() {
+  return Object.entries(options.prompts || {}).filter(([, value]) => value.trim())
+}
+function reviewSelection(settings, review) {
+  if (!settings.ai || pending) return
+  classic = false
+  query = review.text
+  reply = ''
+  task = settings.prompts?.[review.task] ? review.task : ''
+  instruction = settings.prompts?.[task] || ''
+  promptOffset = 0
+  openTool('AI', settings)
+  text('msg', 'Review the selection and instructions. Tap Run locally when ready.')
+}
+function chooseTask(name) {
+  task = name
+  instruction = options.prompts?.[name] || ''
+  $('task').value = task
+  $('instruction').value = instruction
+  $('language').hidden = task !== 'Translate'
+  aiStrip()
+}
 function assistant() {
-  content.innerHTML =
-    '<h1>Ask on this Mac</h1><p>Uses Apple’s on-device model. Only the text you enter here goes to the model. Review the answer before using it.</p><textarea id="prompt" maxlength="4300" placeholder="Ask a question or paste text here…"></textarea><div class="line"><button id="submit">Ask</button><button id="copy">Copy answer</button><button id="clear">Clear</button></div><article id="answer"></article>'
+  content.innerHTML = `
+    <div class="line"><h1>Ask on this Mac</h1><button id="switchAI"></button></div>
+    <p>Apple’s on-device model receives the instructions and text you submit. Review the answer before using it.</p>
+    <section id="controls">
+      <div class="line">
+        <select id="task" aria-label="Task"></select>
+        <select id="tone" aria-label="Tone"><option value="">Original tone</option><option>Friendly</option><option>Professional</option><option>Concise</option><option>Plain language</option></select>
+        <input id="language" maxlength="60" aria-label="Translate to" placeholder="Target language">
+      </div>
+      <textarea id="instruction" aria-label="Task instructions" maxlength="520" rows="2" placeholder="Optional instructions"></textarea>
+    </section>
+    <textarea id="prompt" aria-label="Question or source text" maxlength="4300" placeholder="Ask a question or review selected text here…"></textarea>
+    <div class="line"><button class="on" id="submit"></button><button id="copy">Copy answer</button><button id="clear">Clear</button><small id="count"></small></div>
+    <article id="answer" aria-live="polite"></article>
+  `
+  $('switchAI').textContent = classic ? 'Review tools' : 'Classic prompts'
+  $('switchAI').onclick = () => {
+    classic = !classic
+    promptOffset = 0
+    assistant()
+  }
+  $('controls').hidden = classic
+  $('task').append(new Option('Custom task', ''))
+  for (const [label] of prompts()) $('task').append(new Option(label, label))
+  $('task').value = task
+  $('task').onchange = (e) => chooseTask(e.target.value)
+  $('tone').value = tone
+  $('tone').onchange = (e) => (tone = e.target.value)
+  $('language').hidden = task !== 'Translate'
+  $('language').value = targetLanguage
+  $('language').oninput = (e) => (targetLanguage = e.target.value)
+  $('instruction').value = instruction
+  $('instruction').oninput = (e) => (instruction = e.target.value)
   $('prompt').value = query
-  $('prompt').oninput = (e) => (query = e.target.value)
-  $('submit').onclick = () => ask('')
+  const updateCount = () => text('count', query.length + ' / 4300')
+  updateCount()
+  $('prompt').oninput = (e) => {
+    query = e.target.value
+    updateCount()
+  }
+  $('submit').textContent = classic ? 'Ask' : 'Run locally'
+  $('submit').onclick = () => ask()
   $('copy').onclick = () => {
     if (reply) send({ copy: reply })
   }
   $('clear').onclick = () => {
     if (!pending) {
-      query = reply = ''
+      query = reply = instruction = task = tone = targetLanguage = ''
+      text('msg', '')
       assistant()
     }
   }
   $('prompt').onkeydown = (e) => {
-    if (e.metaKey && e.key === 'Enter') ask('')
+    if (e.metaKey && e.key === 'Enter') {
+      e.preventDefault()
+      ask()
+    }
   }
   text('answer', pending ? 'Working locally…' : reply)
   aiStrip()
 }
 function aiStrip() {
-  $('submit').disabled = pending
+  for (const id of ['submit', 'switchAI', 'clear', 'prompt', 'task', 'tone', 'language', 'instruction'])
+    $(id).disabled = pending
+  $('copy').disabled = pending || !reply
   if (pending) return strip(btn('Working on this Mac…', () => {}))
+  const entries = prompts()
+  if (promptOffset >= entries.length) promptOffset = 0
+  const sorted = ['Rewrite', 'Summarize', 'Translate', 'Explain']
+    .filter((k) => options.prompts?.[k])
+    .map((k) => [k, options.prompts[k]])
+  const ordered = classic
+    ? entries
+    : [...sorted, ...entries.filter(([k]) => !sorted.some(([name]) => name === k))]
+  const page = ordered.slice(promptOffset, promptOffset + 4)
   strip(
-    btn('Ask', () => ask('')),
-    ...Object.entries(options.prompts)
-      .filter(([k, v]) => v)
-      .slice(0, 5)
-      .map(([k, v]) => btn(k, () => ask(v))),
+    btn(classic ? 'Ask' : 'Run locally', () => ask(), { color: '91E4CA', w: 1.2 }),
+    ...page.map(([name, value]) =>
+      btn((!classic && name === task ? '✓ ' : '') + name, () => (classic ? ask(value) : chooseTask(name))),
+    ),
+    entries.length > 4 &&
+      btn('More', () => {
+        promptOffset += 4
+        aiStrip()
+      }),
     reply && btn('Copy', () => send({ copy: reply })),
     reply &&
       btn('Refine', () => {
@@ -121,12 +227,36 @@ function aiStrip() {
       }),
   )
 }
-function ask(instruction) {
-  if (pending || !query.trim()) return
+function composePrompt(quick = '') {
+  if (classic) return [quick, query].filter(Boolean).join('\n')
+  const target = targetLanguage.trim()
+  const direction =
+    task === 'Translate' && target
+      ? [
+          instruction.trim() === 'Translate into English.' ? '' : instruction.trim(),
+          'Use ' + target + ' as the translation language.',
+        ]
+          .filter(Boolean)
+          .join('\n')
+      : instruction.trim()
+  return [direction, tone && 'Use a ' + tone.toLowerCase() + ' tone.', query].filter(Boolean).join('\n\n')
+}
+function ask(quick = '') {
+  if (pending) return
+  if (!query.trim()) {
+    text('msg', 'Enter text before asking.')
+    return
+  }
+  const request = composePrompt(quick)
+  if (request.length > 5000 || query.length > 4300) {
+    text('msg', 'Shorten the source or instructions first.')
+    return
+  }
   pending = true
+  text('msg', '')
   text('answer', 'Working locally…')
   aiStrip()
-  send({ ask: instruction + '\n' + query })
+  send({ ask: request })
 }
 function receive(answer) {
   pending = false
@@ -149,6 +279,72 @@ function commit(name, value) {
   historyList.push({ name, v: value })
   if (historyList.length > 60) historyList.shift()
   cursor = historyList.length - 1
+}
+let wordToken = 0,
+  wordTimer,
+  wordBarVisible = false,
+  request
+function refreshWords(e, composing = false) {
+  clearTimeout(wordTimer)
+  let token = ++wordToken
+  request = null
+  const caret = e.selectionStart
+  if (
+    !options.editorWords ||
+    composing ||
+    caret !== e.selectionEnd ||
+    caret < 2 ||
+    /\S/.test(e.value[caret] || '')
+  ) {
+    if (wordBarVisible) editBar()
+    wordBarVisible = false
+    return
+  }
+  const prefix = e.value.slice(Math.max(0, caret - 48), caret)
+  request = { e, caret, prefix, token }
+  wordTimer = setTimeout(() => send({ spelling: prefix, token }), 115)
+}
+function showWords(token, info) {
+  if (!request || request.token !== token) return
+  if (!info.words?.length) {
+    if (wordBarVisible) editBar()
+    wordBarVisible = false
+    return
+  }
+  const { e, caret, prefix } = request
+  const valid = () =>
+    e === $('draft') &&
+    e.selectionStart === caret &&
+    e.selectionEnd === caret &&
+    e.value.slice(Math.max(0, caret - 48), caret) === prefix &&
+    prefix.endsWith(info.replace) &&
+    !/\S/.test(e.value[caret] || '')
+  if (!valid()) return
+  wordBarVisible = true
+  strip(
+    ...info.words.map((word, i) =>
+      btn(
+        word,
+        () => {
+          if (!valid() || token !== wordToken) return
+          const v =
+            word + ((options.wordSpace && caret === e.value.length) || info.replace.endsWith(' ') ? ' ' : '')
+          const pos = caret - info.replace.length
+          commit(info.type, e.value.slice(0, pos) + v + e.value.slice(caret))
+          e.focus()
+          e.setSelectionRange(pos + v.length, pos + v.length)
+          text('stats', Array.from(e.value).length + ' characters')
+          refreshWords(e)
+        },
+        { color: i ? 'DAE6F2' : '79EACE', alt: info.type + ' ' + word },
+      ),
+    ),
+    btn('Undo', () => restore(cursor - 1)),
+    btn('Tools', () => {
+      wordToken++
+      editBar()
+    }),
+  )
 }
 function editor() {
   content.innerHTML =
@@ -173,6 +369,9 @@ function editor() {
   $('stats').before(insert)
   e.style.fontSize = options.textSize + 'px'
   e.spellcheck = options.spell
+  if (options.editorWords) e.setAttribute('autocorrect', 'off')
+  e.onclick = () => refreshWords(e)
+  e.oncompositionend = () => refreshWords(e)
   function stats() {
     text('stats', Array.from(e.value).length + ' characters')
   }
@@ -183,6 +382,7 @@ function editor() {
       historyList[cursor].v = draft = e.value
     else commit(label, e.value)
     stats()
+    refreshWords(e, ev.isComposing)
   }
   stats()
   $('save').onclick = () => send({ save: e.value })
@@ -234,6 +434,10 @@ function editor() {
   editBar()
 }
 function restore(n) {
+  wordToken++
+  request = null
+  wordBarVisible = false
+  clearTimeout(wordTimer)
   if (!historyList[n]) return
   cursor = n
   draft = $('draft').value = historyList[n].v
@@ -294,8 +498,14 @@ function editBar() {
     btn('Review', reviewTools),
     options.ai &&
       btn('AI', () => {
-        query = e.value.slice(e.selectionStart, e.selectionEnd) || e.value
-        openTool('AI', options)
+        if (pending) {
+          text('msg', 'Finish the current local request first.')
+          return
+        }
+        reviewSelection(options, {
+          text: e.value.slice(e.selectionStart, e.selectionEnd) || e.value,
+          task: 'Rewrite',
+        })
       }),
   )
 }
@@ -647,14 +857,24 @@ function videoTool() {
       () => {
         if (mode === 'Video' && v.isConnected) transport()
       }
-  v.ontimeupdate = () => text('position', 'Frame ' + Math.round(v.currentTime * fps))
+  let lastTime = -1
+  v.ontimeupdate = () => {
+    if (mode !== 'Video' || !v.isConnected || !Number.isFinite(v.duration) || v.duration <= 0) return
+    const left = Math.ceil(v.duration - v.currentTime)
+    text('position', 'Frame ' + Math.round(v.currentTime * fps) + ' · −' + timeLabel(left))
+    if (options.mediaSeek !== false && lastTime !== left) {
+      updateProgress('seek', '−' + timeLabel(left), v.currentTime / v.duration)
+      lastTime = left
+    }
+  }
   if (movie) v.src = movie
   transport()
 }
 function transport() {
   let v = $('video'),
+    lastSeek = v.currentTime,
     last = 0
-  if (!v.src || !Number.isFinite(v.duration))
+  if (!v.src || !Number.isFinite(v.duration) || v.duration <= 0)
     return strip(btn('Choose video on Mac', () => $('file').click()))
   function step(n) {
     v.pause()
@@ -664,6 +884,15 @@ function transport() {
     btn(v.paused ? '▶ Play' : 'Ⅱ Pause', () =>
       v.paused ? v.play().catch(() => text('msg', 'Cannot play this file')) : v.pause(),
     ),
+    options.mediaSeek !== false &&
+      drag(
+        '−' + timeLabel(Math.ceil(v.duration - v.currentTime)),
+        (x, p) => {
+          if (p === 0) lastSeek = v.currentTime
+          v.currentTime = p === 3 ? lastSeek : Math.max(0, Math.min(v.duration, x * v.duration))
+        },
+        { x: v.currentTime / v.duration, progressID: 'seek', alt: 'Seek · remaining time', w: 2.5 },
+      ),
     btn('−1', () => step(-1)),
     drag('Frame jog', (x, p) => {
       const tick = Math.round(x * options.ticks)
@@ -713,6 +942,7 @@ let deck = [],
   practice = false,
   started = 0,
   ticker,
+  sessionStart = 0,
   questionIndex = 0,
   laser = 0.5
 function slides() {
@@ -736,15 +966,43 @@ function slides() {
         deck.push(img)
       } catch {}
     }
-    if (mode === 'Slides') showSlide(0)
+    if (mode === 'Slides') {
+      sessionStart = Date.now()
+      started = 0
+      showSlide(0)
+    }
   }
   blackout = false
   started = 0
   pointerDown = false
-  $('full').onclick = () => $('deck').requestFullscreen?.()
+  sessionStart = Date.now()
+  $('full').onclick = () => {
+    if (!deck.length) {
+      text('msg', 'Load slide images first.')
+      return
+    }
+    sessionStart = Date.now()
+    const deckView = $('deck')
+    deckView.tabIndex = 0
+    deckView.focus()
+    if (deckView.requestFullscreen)
+      deckView.requestFullscreen().catch(() => text('msg', 'Use the slide controls to present here.'))
+    else document.body.classList.toggle('hide')
+    slideBar()
+  }
+  $('deck').onkeydown = (ev) => {
+    if (!deck.length) return
+    const key = ev.key
+    if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') showSlide(slide + 1)
+    else if (key === 'ArrowLeft' || key === 'PageUp') showSlide(slide - 1)
+    else if (key === 'Escape') document.body.classList.remove('hide')
+    else return
+    ev.preventDefault()
+  }
   $('rehearse').onclick = () => {
     if (practice && started) rehearsal[slide] = (Date.now() - started) / 1000
     practice = !practice
+    sessionStart = Date.now()
     started = 0
     $('rehearse').textContent = practice ? 'Finish rehearsal' : 'Rehearse'
     showSlide(0)
@@ -760,11 +1018,17 @@ function showSlide(n) {
   clearInterval(ticker)
   ticker = setInterval(() => {
     if (mode === 'Slides') {
-      text('pace', pace())
-      if (!pointerDown) slideBar()
+      text('pace', options.presentation !== false ? elapsed() + ' · ' + pace() : pace())
+      if (!pointerDown) {
+        updateProgress('pace', pace())
+        if (options.presentation !== false) updateProgress('elapsed', elapsed())
+      }
     }
   }, 1000)
   slideBar()
+}
+function elapsed() {
+  return timeLabel((Date.now() - sessionStart) / 1000)
 }
 function pace() {
   const sec = (Date.now() - started) / 1000,
@@ -777,10 +1041,22 @@ function slideBar() {
   const next = deck[slide + 1],
     preview = next ? picture(120, 62, (g) => g.drawImage(next, 0, 0, 120, 62)) : null
   strip(
-    btn('‹', () => showSlide(slide - 1)),
+    btn('‹', () => showSlide(slide - 1), { alt: 'Previous slide' }),
     btn(slide + 1 + ' / ' + deck.length, () => showSlide(0)),
     btn(next ? '' : 'End', () => showSlide(slide + 1), { image: preview, w: 0.64, alt: 'Next slide' }),
-    btn(pace(), () => (started = Date.now())),
+    options.presentation !== false &&
+      btn(
+        elapsed(),
+        () => {
+          sessionStart = Date.now()
+          updateProgress('elapsed', elapsed())
+        },
+        { progressID: 'elapsed', alt: 'Elapsed presentation time · tap to restart timer' },
+      ),
+    btn(pace(), () => (started = Date.now()), {
+      progressID: 'pace',
+      alt: 'Slide pace · tap to restart timer',
+    }),
     btn(questions.includes(slide) ? '★' : '☆ Mark', () => {
       questions = questions.includes(slide) ? questions.filter((n) => n !== slide) : [...questions, slide]
       questionIndex = 0

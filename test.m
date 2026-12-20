@@ -3,6 +3,16 @@
 #undef main
 int main(void) {
   @autoreleasepool {
+    NSString *lock = [NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
+    int first = ribbonOwner(lock);
+    assert(first >= 0);
+    assert(ribbonOwner(lock) < 0);
+    close(first);
+    int second = ribbonOwner(lock);
+    assert(second >= 0);
+    close(second);
+    [NSFileManager.defaultManager removeItemAtPath:lock error:nil];
+    NSLog(@"Duplicate launch exclusion and lock release passed");
     assert([convertText(31, @"aBC") isEqual:@"Abc"]);
     assert([convertText(35, @"one\ntwo") isEqual:@"- one\n- two"]);
     assert([convertText(39, @"  Quick brown Fox! ") isEqual:@"quick-brown-fox"]);
@@ -87,6 +97,36 @@ int main(void) {
       assert(r.tiles.count == 5 && !r.runtime[@"expanded"]);
       NSLog(@"Expanded slider %d and returned home", i);
     }
+    // A compact drag previously discarded its original level when opening the rail.
+    [r go:@"Home"];
+    if (level(NO, NO, 0) >= 0) {
+      Tile *volume = r.tiles[3];
+      [r track:volume at:.72 phase:0];
+      r.runtime[@"sliding"] = @.37;
+      [r track:volume at:.72 phase:2];
+      assert([r.runtime[@"undoValue"] isEqual:@.37] && r.runtime[@"undoTile"]);
+      r.runtime[@"adjustedAt"] = @(now() - 30);
+      [r automationTick];
+      assert(r.runtime[@"expanded"]);
+      [r forgetAdjustment];
+      [r automationTick];
+      assert(!r.runtime[@"expanded"]);
+    }
+    [r go:@"Home"];
+    Tile *grid = r.tiles.firstObject;
+    [r track:grid at:.02 phase:0];
+    r.runtime[@"lastContact"] = @(now() - 16);
+    [r automationTick];
+    assert(!r.runtime[@"frozen"] && ![grid isHighlighted]);
+    [r track:r.tiles.firstObject at:.02 phase:0];
+    [r activated:nil];
+    assert(r.runtime[@"deferredActivation"]);
+    r.sample = @{@"prefix" : @"test"};
+    [r rest:nil];
+    assert(r.resting && !r.runtime[@"frozen"] && !r.sample && !r.livePair &&
+           !r.runtime[@"deferredActivation"]);
+    r.resting = NO;
+    NSLog(@"Undo preservation, idle collapse, stale touch and sleep reset passed");
     oled[@"contextKey"] = @NO;
     [r go:@"Home"];
     assert(!r.tiles[2].toolTip);
@@ -123,6 +163,24 @@ int main(void) {
     assert(rbIndex(1, 7) == 6);
     NSLog(@"Smart navigation, return position, command labels and lock passed");
     NSDictionary *opts = config[@"smart"];
+#import "recovery-tests.h"
+#import "typing-tests.h"
+#import "actions-tests.h"
+#import "clipboard-tests.h"
+#import "permission-tests.h"
+    double wordStart = now();
+    assert([rbWords(@"I typed teh")[@"words"][0] isEqual:@"the"]);
+    assert([rbWords(@"teh ")[@"replace"] isEqual:@"teh "]);
+    assert([rbWords(@"hel")[@"words"] containsObject:@"hello"]);
+    assert([rbWords(@"thank ")[@"words"][0] isEqual:@"you"]);
+    assert([rbWords(@"سلام ")[@"words"] containsObject:@"خوبی"]);
+    assert(!rbWords(@"test@example") && !rbWords(@"https://example") && !rbWords(@"a1"));
+    NSLog(@"Spelling samples completed in %.0f ms", 1000 * (now() - wordStart));
+    r.picks = [@{@"scope" : [@{@"Timer" : @3} mutableCopy]} mutableCopy];
+    r.pickScope = @"scope";
+    NSArray *personal = [r personalize:@[ @"Focus", @"Notes" ] choices:@[ @"Focus", @"Notes", @"Timer" ]];
+    assert([personal.lastObject isEqual:@"Timer"]);
+    assert(![rbCandidates(@"com.apple.Safari", @"web", YES, NO, opts) containsObject:@"Ask AI"]);
     NSArray *select = rbCandidates(@"test.any.app", @"selection", YES, NO, opts);
     assert([select[0] isEqual:@"Copy"] && [select[1] isEqual:@"Find"]);
     assert(![rbCandidates(@"test.any.app", @"secure", YES, YES, opts) count]);
@@ -138,6 +196,27 @@ int main(void) {
       if ([b.recommendation isEqual:@"Focus"])
         adaptive = b;
     assert(adaptive);
+    NSArray *fixedTiles = r.tiles.copy;
+    for (int repeat = 0; repeat < 50; repeat++) {
+      [r applyPair:@[ @"Timer" ] model:NO];
+      assert([r.tiles isEqual:fixedTiles]);
+      [r applyPair:@[ @"Focus", @"Timer" ] model:YES];
+      assert([r.tiles isEqual:fixedTiles] && adaptive.enabled);
+    }
+    r.suggestedWords = rbWords(@"teh");
+    [r applyPair:@[ @"word/the", @"word/then" ] model:NO];
+    assert([canvas.sceneName hasSuffix:@".writing"] && !canvas.outgoing);
+    BOOL paintedWord = NO;
+    for (Tile *b in r.tiles)
+      if ([b.title isEqual:@"the"] && [b.accessibilityLabel containsString:@"Correction"])
+        paintedWord = YES;
+    assert(paintedWord);
+    [[canvas snapshot].TIFFRepresentation writeToFile:@"build/canvas-word.tiff" atomically:YES];
+    r.suggestedWords = nil;
+    [r applyPair:@[ @"Focus", @"Timer" ] model:YES];
+    for (Tile *b in r.tiles)
+      if ([b.recommendation isEqual:@"Focus"])
+        adaptive = b;
     [r applyPair:@[ @"Timer", @"Focus" ] model:YES];
     assert([r.livePair.firstObject isEqual:@"Focus"] && [r.tiles containsObject:adaptive]);
     NSImage *homeShot = [canvas snapshot];
@@ -148,9 +227,16 @@ int main(void) {
       assert(canvas.downX == 120 && canvas.frames.valid);
     r.usedControls = [NSMutableDictionary dictionary];
     adaptive.appPID = -1;
+    r.pairPID = -1;
     [r hit:adaptive];
     assert([r.page isEqual:@"Home"]);
-    adaptive.appPID = r.livePID;
+    // Rejecting a stale tap can synchronously populate a fresh app-specific pair.
+    [r applyPair:@[ @"Focus", @"Timer" ] model:YES];
+    adaptive = nil;
+    for (Tile *tile in r.tiles)
+      if ([tile.recommendation isEqual:@"Focus"])
+        adaptive = tile;
+    assert(adaptive && adaptive.appPID == r.livePID);
     [r hit:adaptive];
     assert([r.page isEqual:@"Focus"]);
     NSArray *pool = @[ @"Focus", @"Timer", @"Clock" ];

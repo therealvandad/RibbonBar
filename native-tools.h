@@ -268,13 +268,40 @@
         }
       }];
 }
+// The waiting pad belongs to one particular request. A new row, including a second
+// request with the same title, makes any earlier completion harmless.
+- (RBPad *)beginMicRequest {
+  if (!self.visible || self.resting || self.lockUntil || R[@"privateMode"] || R[@"recoveryMode"] ||
+      R[@"activeTouch"] || R[@"frozen"])
+    return nil;
+  RBWeak;
+  [self strip:@"Mic permission"
+        items:@[ @"Opening microphone meter · Cancel" ]
+      handler:^(NSInteger i, double x, NSInteger phase) {
+        if (phase == 2)
+          [owner baseStrip];
+      }];
+  if (![R[@"surface"] isEqual:@"Mic permission"] || self.row.subviews.count != 2)
+    return nil;
+  return (RBPad *)self.row.subviews.lastObject;
+}
+- (BOOL)micRequestActive:(RBPad *)request {
+  return request && request.superview == self.row && !request.hidden && self.visible && !self.resting &&
+         !self.lockUntil && !R[@"privateMode"] && !R[@"recoveryMode"] && !R[@"activeTouch"] &&
+         !R[@"frozen"] && [R[@"surface"] isEqual:@"Mic permission"];
+}
 - (void)micPanel {
+  RBPad *request = [self beginMicRequest];
+  if (!request)
+    return;
   RBWeak;
   [AVCaptureDevice
       requestAccessForMediaType:AVMediaTypeAudio
               completionHandler:^(BOOL granted) {
                 dispatch_async(dispatch_get_main_queue(), ^{
                   RBStrong;
+                  if (![s micRequestActive:request])
+                    return;
                   if (!granted) {
                     [s message:@"Microphone access is off. Enable it in System Settings to use the meter."];
                     return;
@@ -297,6 +324,9 @@
                         if (i == 3)
                           [owner baseStrip];
                       }];
+                  if (![s.runtime[@"surface"] isEqual:@"Sound"] || s.row.subviews.count != 5 ||
+                      ![s.row.subviews[2] isKindOfClass:RBPad.class])
+                    return;
                   RBPad *label = s.row.subviews[2];
                   [input installTapOnBus:0
                               bufferSize:2048

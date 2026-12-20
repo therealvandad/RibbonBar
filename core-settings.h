@@ -14,6 +14,11 @@ static NSDictionary *coreSettings(NSDictionary *base, NSDictionary *saved) {
   NSMutableDictionary *settings = [base[@"smart"] mutableCopy];
   if ([saved[@"smart"] isKindOfClass:NSDictionary.class])
     [settings addEntriesFromDictionary:saved[@"smart"]];
+  NSMutableDictionary *prompts = [base[@"smart"][@"prompts"] mutableCopy];
+  if ([settings[@"prompts"] isKindOfClass:NSDictionary.class])
+    [prompts addEntriesFromDictionary:settings[@"prompts"]];
+  if (prompts)
+    settings[@"prompts"] = prompts;
   cfg[@"smart"] = settings;
   NSSet *retired = [NSSet setWithArray:@[
     @"File tools", @"Playback", @"Output", @"Start", @"Schedule", @"Clocks", @"Displays", @"Restore",

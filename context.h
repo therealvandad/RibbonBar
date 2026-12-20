@@ -1,4 +1,4 @@
-// Context never includes document contents, field values, URLs or window titles.
+// Action ranking never includes document contents, field values, URLs or window titles.
 // The model can only rank a bounded list. The executable mapping stays in the app.
 static NSDictionary *rbChoices(void) {
   static NSDictionary *choices;
@@ -8,6 +8,7 @@ static NSDictionary *rbChoices(void) {
       @"Copy" : @[ @"doc.on.doc", @"key", @"cc" ],
       @"Find" : @[ @"magnifyingglass", @"key", @"cf" ],
       @"Select all" : @[ @"selection.pin.in.out", @"key", @"ca" ],
+      @"Next tab" : @[ @"arrow.right.to.line", @"key", @"cs]" ],
       @"Tabs" : @[ @"plus.square", @"key", @"ct" ],
       @"Address" : @[ @"link", @"key", @"cl" ],
       @"Zoom in" : @[ @"plus.magnifyingglass", @"key", @"c=" ],
@@ -45,7 +46,8 @@ static NSString *rbRole(pid_t pid) {
     return @"app";
   NSString *role = rbAttr(el, @"AXRole");
   NSString *sub = rbAttr(el, @"AXSubrole");
-  if ([sub isEqual:@"AXSecureTextField"] || [role isEqual:@"AXSecureTextField"])
+  if ([sub isEqual:@"AXSecureTextField"] || [role isEqual:@"AXSecureTextField"] ||
+      [rbAttr(el, @"AXProtectedContent") boolValue])
     return @"secure";
   id range = rbAttr(el, @"AXSelectedTextRange");
   CFRange selected = {0, 0};
@@ -62,10 +64,23 @@ static NSString *rbRole(pid_t pid) {
     return @"dialog";
   return @"app";
 }
+static BOOL rbNoProse(NSString *bundle, NSDictionary *prefs) {
+  if (!rbCode(bundle))
+    return NO;
+  if ([prefs[@"quietCode"] boolValue])
+    return YES;
+  // Shell prompts always stay outside of automatic text replacement.
+  for (NSString *part in @[ @"terminal", @"iterm", @"wezterm", @"ghostty", @"alacritty", @"warp-stable" ])
+    if ([bundle.lowercaseString containsString:part])
+      return YES;
+  return NO;
+}
 static NSArray *rbCandidates(NSString *bundle, NSString *role, BOOL trusted, BOOL clipboard,
                              NSDictionary *prefs) {
   if ([role isEqual:@"secure"] || [role isEqual:@"dialog"])
     return @[];
+  if ([role isEqual:@"selection"] && ![prefs[@"selectionTools"] boolValue])
+    role = @"app";
   NSMutableOrderedSet *keys = [NSMutableOrderedSet orderedSet];
   NSString *bid = bundle.lowercaseString;
   BOOL text = [role isEqual:@"typing"] || [role isEqual:@"selection"];
@@ -73,11 +88,16 @@ static NSArray *rbCandidates(NSString *bundle, NSString *role, BOOL trusted, BOO
                  [bid containsString:@"firefox"] || [bid containsString:@"brave"] ||
                  [bid hasPrefix:@"com.microsoft.edgemac"] || [bid isEqual:@"company.thebrowser.browser"];
   BOOL shell = [bid containsString:@"terminal"] || [bid containsString:@"iterm"];
-  if (trusted && !shell && [role isEqual:@"selection"])
+  BOOL code = rbCode(bid) && [prefs[@"quietCode"] boolValue];
+  if (trusted && [role isEqual:@"selection"] && [prefs[@"selectionTools"] boolValue])
+    [keys addObjectsFromArray:@[ @"Copy", @"Find" ]];
+  if (trusted && code)
+    [keys addObjectsFromArray:@[ @"Find", @"Next tab" ]];
+  if (trusted && !shell && !code && [role isEqual:@"selection"])
     [keys addObjectsFromArray:@[ @"Copy", @"Find", @"Words" ]];
   if (clipboard)
     [keys addObject:@"Clipboard"];
-  if (trusted && text && !shell)
+  if (trusted && text && !shell && !code)
     [keys addObjectsFromArray:@[ @"Words", @"Select all", @"Find" ]];
   if ([bid isEqual:@"com.apple.finder"]) {
     [keys addObjectsFromArray:@[ @"Files", @"Folders", @"Downloads" ]];
@@ -103,19 +123,38 @@ static NSArray *rbCandidates(NSString *bundle, NSString *role, BOOL trusted, BOO
     [keys addObjectsFromArray:@[ @"Capture", @"Files" ]];
     if (trusted && !text)
       [keys addObject:@"Zoom in"];
-  } else if (shell || [bid containsString:@"xcode"] || [bid containsString:@"vscode"]) {
+  } else if (code || shell || [bid containsString:@"xcode"] || [bid containsString:@"vscode"]) {
     [keys addObjectsFromArray:@[ @"System", @"Focus", @"Checklist" ]];
   } else if (text || [bid containsString:@"notes"] || [bid containsString:@"textedit"] ||
              [bid containsString:@"pages"]) {
     [keys addObjectsFromArray:@[ @"Clipboard", @"Focus", @"Checklist" ]];
   }
-  if (trusted && !shell)
-    [keys addObject:@"Find"];
-  if (trusted)
-    [keys addObject:@"Windows"];
-  [keys addObjectsFromArray:@[
-    @"Ask AI", @"Capture", @"Focus", @"Notes", @"Checklist", @"Timer", @"Folders", @"Calculator"
-  ]];
+  if ([role isEqual:@"list"] && keys.count < 2)
+    [keys addObjectsFromArray:@[ @"Checklist", @"Folders" ]];
+  if ([prefs[@"taskFirst"] boolValue] && keys.count >= 2) {
+    NSUInteger enabled = 0;
+    for (NSString *name in keys) {
+      NSArray *spec = rbChoices()[name];
+      if (![prefs[@"hiddenSuggestions"] containsObject:name] &&
+          (![spec[1] isEqual:@"tool"] || [prefs[@"tools"] containsObject:spec[2]]))
+        enabled++;
+    }
+    if (enabled >= 2) {
+      if (trusted)
+        [keys addObject:@"Windows"];
+      if ([role isEqual:@"selection"])
+        [keys addObject:@"Ask AI"];
+    } else
+      [keys addObjectsFromArray:@[ @"Capture", @"Focus", @"Checklist", @"Timer" ]];
+  } else {
+    if (trusted && !shell)
+      [keys addObject:@"Find"];
+    if (trusted)
+      [keys addObject:@"Windows"];
+    [keys addObjectsFromArray:@[
+      @"Ask AI", @"Capture", @"Focus", @"Notes", @"Checklist", @"Timer", @"Folders", @"Calculator"
+    ]];
+  }
   NSMutableArray *result = [NSMutableArray array];
   for (NSString *name in keys) {
     NSArray *spec = rbChoices()[name];
@@ -167,4 +206,22 @@ static NSArray *rbRank(NSString *path, NSString *prompt, NSArray *choices) {
   if (job.terminationStatus)
     return nil;
   return rbPair([[NSString alloc] initWithData:data encoding:4], choices);
+}
+
+// Unknown app plus no specific activity or learned preference is weak evidence for a second control.
+// The model returns indices, never confidence scores.
+static BOOL rbWeakPair(NSArray *choices, NSString *role, BOOL recent, NSDictionary *counts) {
+  if (recent || ![role isEqual:@"app"] || choices.count < 2)
+    return NO;
+  NSSet *generic = [NSSet setWithArray:@[
+    @"Find", @"Windows", @"Ask AI", @"Capture", @"Focus", @"Notes", @"Checklist", @"Timer", @"Folders",
+    @"Calculator"
+  ]];
+  for (NSString *action in choices)
+    if (![generic containsObject:action] || [counts[action] integerValue] >= 2)
+      return NO;
+  return YES;
+}
+static BOOL rbReadyToRank(double current, double stableSince, double switched, double wait) {
+  return current - MAX(stableSince, switched) >= MAX(.25, wait);
 }

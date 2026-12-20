@@ -94,8 +94,11 @@
                  });
 }
 - (void)track:(Tile *)b at:(double)x phase:(NSInteger)phase {
-  if (!b || self.lockUntil)
+  if (!b || self.lockUntil || self.resting || b.superview != self.row)
     return;
+  if (R[@"frozen"] && R[@"frozen"] != b)
+    return;
+  R[@"lastContact"] = @(now());
   NSString *u = b.uid;
   BOOL grid = [u isEqual:@"hub"], title = [u isEqual:@"home"], meter = b.meter > 0;
   if (phase == 0) {
@@ -157,7 +160,7 @@
       [self overlay:[NSString stringWithFormat:@"%@     %.0f%%", light ? @"Brightness" : @"Volume", 100 * v]
              anchor:x];
     } else if (!grid && !meter && !title && ON("swipe") && fabs(delta) > .01) {
-      NSInteger m = [C[@"limit"] intValue];
+      NSInteger m = [self pageSize];
       NSArray *list = [self.page isEqual:@"hub"]
                           ? [[PAGES allKeys] sortedArrayUsingSelector:@selector(localizedStandardCompare:)]
                           : PAGES[self.page];
@@ -190,10 +193,10 @@
     if (phase == 3)
       level(light, YES, original.floatValue);
     else if (ON("undo")) {
+      [self hit:b];
       R[@"undoTime"] = @(now());
       R[@"undoValue"] = original;
       R[@"undoKey"] = light ? @"light" : @"volume";
-      [self hit:b];
       for (NSView *v in self.row.subviews)
         if ([v isKindOfClass:NSSlider.class])
           [self rememberAdjustment:(NSSlider *)v];

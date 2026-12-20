@@ -22,6 +22,9 @@
 - (void)strip:(NSString *)name
         items:(NSArray *)items
       handler:(void (^)(NSInteger, double, NSInteger))handler {
+  if (R[@"privateMode"] && ![name isEqual:@"Private"] && ![name isEqual:@"Private slides"] &&
+      ![name isEqual:@"Clean"])
+    return;
   if (self.lockUntil > now() && ![name isEqual:@"Clean"])
     return;
   if (R[@"activeTouch"] && ON("freeze")) {
@@ -33,8 +36,10 @@
   }
   if (![R[@"surface"] isEqual:name])
     [self endTransient];
-  if (![@[ @"Sound", @"Browse", @"Reading", @"Index", @"Tools", @"Finder", @"Windows", @"Capture" ]
-          containsObject:name] &&
+  if (![@[
+        @"Private", @"Private slides", @"Scrub", @"Sound", @"Mic permission", @"Browse", @"Reading", @"Index",
+        @"Tools", @"Finder", @"Windows", @"Capture"
+      ] containsObject:name] &&
       ![name isEqual:@"Clean"] && ![name isEqual:@"Confirm"] && ![name isEqual:@"Notice"]) {
     NSMutableArray *shown = [NSMutableArray array], *indices = [NSMutableArray array],
                    *controls = [NSMutableArray array];
@@ -93,7 +98,12 @@
     left += width;
     NSString *t = d[@"t"] ?: @"";
     pad.caption = shortLabel(t, MAX(2, (NSInteger)(width / 7) - 1));
-    pad.accessibilityLabel = d[@"alt"] ?: t;
+    pad.tapAction = ![d[@"drag"] boolValue];
+    if (pad.tapAction) {
+      pad.accessibilityElement = YES;
+      pad.accessibilityRole = NSAccessibilityButtonRole;
+    }
+    pad.accessibilityLabel = j ? (d[@"alt"] ?: t) : @"Return to Touch Bar";
     pad.picture = [d[@"image"] isKindOfClass:NSImage.class] ? d[@"image"] : inlineImage(d[@"image"]);
     if (d[@"x"])
       pad.marker = [d[@"x"] doubleValue];
@@ -101,8 +111,14 @@
     __weak RBPad *weakPad = pad;
     pad.move = ^(double x, NSInteger phase) {
       RBStrong;
-      if (s.lockUntil > now())
+      if (s.lockUntil > now() || s.resting || weakPad.superview != s.row || weakPad.hidden ||
+          ![s.runtime[@"surface"] isEqual:name])
         return;
+      if (s.runtime[@"activeTouch"] && [s.runtime[@"activeTouch"] integerValue] != j)
+        return;
+      if (phase != 0 && !s.runtime[@"activeTouch"])
+        return;
+      s.runtime[@"lastContact"] = @(now());
       if (phase == 0)
         s.runtime[@"activeTouch"] = @(j);
       if (phase >= 2)
@@ -237,6 +253,7 @@
 }
 - (void)clean {
   int secs = MAX(3, MIN(120, [OPTIONS[@"lock"] intValue]));
+  [self resetClipboardSignal];
   self.lockUntil = now() + secs;
   [self strip:@"Clean"
         items:@[ [NSString stringWithFormat:@"Cleaning  ·  %d s     Use the RibbonBar menu to unlock", secs] ]
@@ -245,6 +262,7 @@
 }
 - (void)unlock {
   if (self.lockUntil) {
+    [self resetClipboardSignal];
     self.lockUntil = 0;
     [self baseStrip];
   }
@@ -270,7 +288,7 @@
           [s endTransient];
           s.page = @"hub";
           s.runtime[@"allPages"] = @YES;
-          NSInteger m = [s.cfg[@"limit"] intValue];
+          NSInteger m = [s pageSize];
           s.offset = MIN(pos, sorted.count - 1) / m * m;
           [s render];
         }
@@ -326,7 +344,9 @@
         R[@"undoTile"] = b;
         R[@"undoIcon"] = b.image ?: NSNull.null;
         R[@"undoPosition"] = @(b.imagePosition);
+        R[@"undoLabel"] = b.accessibilityLabel ?: @"";
       }
+      b.accessibilityLabel = @"Undo adjustment";
       b.image = [NSImage imageWithSystemSymbolName:@"arrow.uturn.backward.circle.fill"
                           accessibilityDescription:@"Undo adjustment"];
       b.imagePosition = NSImageOnly;
@@ -338,9 +358,10 @@
   if (b) {
     b.image = R[@"undoIcon"] == NSNull.null ? nil : R[@"undoIcon"];
     b.imagePosition = [R[@"undoPosition"] intValue];
+    b.accessibilityLabel = R[@"undoLabel"];
   }
   [R removeObjectsForKeys:@[
-    @"undoTile", @"undoKey", @"undoIcon", @"undoValue", @"undoTime", @"undoPosition"
+    @"undoTile", @"undoKey", @"undoIcon", @"undoValue", @"undoTime", @"undoPosition", @"undoLabel"
   ]];
 }
 - (void)smartTick {

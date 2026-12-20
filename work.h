@@ -6,6 +6,8 @@
                     completionHandler:nil];
 }
 - (void)work:(NSString *)name {
+  if ([R[@"privateMode"] boolValue] || self.lockUntil || self.resting)
+    return;
   [self endTransient];
   R[@"workActive"] = @YES;
   if ([name isEqual:@"AI"] && !ON("ai")) {
@@ -34,7 +36,12 @@
     R[@"queuedWork"] = name;
     return;
   }
-  [self sendWork:@"openTool(tool,options)" data:@{@"tool" : name, @"options" : OPTIONS}];
+  NSDictionary *review = R[@"aiReview"];
+  [R removeObjectForKey:@"aiReview"];
+  if (review && [name isEqual:@"AI"] && ![R[@"privateMode"] boolValue])
+    [self sendWork:@"reviewSelection(options,review)" data:@{@"options" : OPTIONS, @"review" : review}];
+  else
+    [self sendWork:@"openTool(tool,options)" data:@{@"tool" : name, @"options" : OPTIONS}];
 }
 - (void)workMessage:(WKScriptMessage *)m {
   if (!m.frameInfo.mainFrame || ![m.frameInfo.request.URL.path isEqual:resource(@"work.html")])
@@ -47,10 +54,55 @@
   }
   if (![body isKindOfClass:NSDictionary.class])
     return;
+  if (body[@"spelling"] && ON("editorWords") && [body[@"spelling"] isKindOfClass:NSString.class]) {
+    NSDictionary *suggestions = rbWords(body[@"spelling"]);
+    [self sendWork:@"showWords(token,info)"
+              data:@{
+                @"token" : body[@"token"] ?: @0,
+                @"info" : suggestions ?: @{}
+              }];
+    return;
+  }
   if (body[@"row"]) {
+    if ([R[@"privateMode"] boolValue])
+      return;
     R[@"workRow"] = body;
     if (R[@"workActive"] && [R[@"workWindow"] isVisible] && !self.lockUntil)
       [self stageTouch:body];
+    return;
+  }
+  if (body[@"progress"]) {
+    // Change only the seek/timer label and marker. A full rebuild would discard active gestures.
+    if (!R[@"workActive"] || ![R[@"workWindow"] isVisible] || self.lockUntil ||
+        [R[@"privateMode"] boolValue] || R[@"activeTouch"] || ![R[@"surface"] isEqual:body[@"name"]] ||
+        ![R[@"workRow"][@"name"] isEqual:body[@"name"]])
+      return;
+    NSMutableArray *row = [R[@"workRow"][@"row"] mutableCopy];
+    for (NSUInteger i = 0; i < row.count; i++) {
+      if (![row[i][@"key"] isEqual:body[@"progress"]])
+        continue;
+      NSString *caption = body[@"caption"];
+      if (![caption isKindOfClass:NSString.class] || caption.length > 36)
+        return;
+      NSMutableDictionary *item = [row[i] mutableCopy];
+      NSString *oldLabel = item[@"alt"] ?: item[@"t"];
+      item[@"t"] = caption;
+      if (body[@"x"])
+        item[@"x"] = @(MAX(0, MIN(1, [body[@"x"] doubleValue])));
+      row[i] = item;
+      R[@"workRow"] = @{@"name" : body[@"name"], @"row" : row};
+      for (NSView *view in self.row.subviews) {
+        if (![view isKindOfClass:RBPad.class] || ![view.accessibilityLabel isEqual:oldLabel])
+          continue;
+        RBPad *pad = (RBPad *)view;
+        pad.caption = shortLabel(caption, MAX(2, (NSInteger)NSWidth(pad.frame) / 7 - 1));
+        if (item[@"x"])
+          pad.marker = [item[@"x"] doubleValue];
+        pad.needsDisplay = YES;
+        break;
+      }
+      break;
+    }
     return;
   }
   if (body[@"copy"]) {
@@ -72,8 +124,16 @@
                   }];
     return;
   }
-  if (body[@"ask"] && ON("ai"))
-    [self askLocal:body[@"ask"]];
+  if (body[@"ask"]) {
+    if (!ON("ai"))
+      [self answer:@"Local AI is off in Behavior."];
+    else if ([R[@"privateMode"] boolValue])
+      [self answer:@"Leave privacy mode to ask a question."];
+    else if ([body[@"ask"] isKindOfClass:NSString.class] && [body[@"ask"] length] <= 5000)
+      [self askLocal:body[@"ask"]];
+    else
+      [self answer:@"Please shorten the prompt."];
+  }
 }
 - (void)answer:(NSString *)answer {
   [R removeObjectForKey:@"model"];
@@ -142,22 +202,23 @@
                 else if (n.object == s.studio && s.runtime[@"workActive"])
                   [s baseStrip];
               }];
-  [NSNotificationCenter.defaultCenter addObserverForName:NSWindowWillCloseNotification
-                                                  object:nil
-                                                   queue:NSOperationQueue.mainQueue
-                                              usingBlock:^(NSNotification *n) {
-                                                RBStrong;
-                                                if (n.object == s.runtime[@"workWindow"]) {
-                                                  [s.runtime removeObjectForKey:@"workActive"];
-                                                  [s sendWork:@"pauseWork()" data:@{}];
-                                                  [s baseStrip];
-                                                }
-                                                if (n.object == s.runtime[@"browser"]) {
-                                                  for (WKWebView *tab in s.runtime[@"tabs"])
-                                                    [tab pauseAllMediaPlaybackWithCompletionHandler:nil];
-                                                  [s baseStrip];
-                                                }
-                                              }];
+  [NSNotificationCenter.defaultCenter
+      addObserverForName:NSWindowWillCloseNotification
+                  object:nil
+                   queue:NSOperationQueue.mainQueue
+              usingBlock:^(NSNotification *n) {
+                RBStrong;
+                if (n.object == s.runtime[@"workWindow"]) {
+                  [s.runtime removeObjectsForKeys:@[ @"workActive", @"aiReview" ]];
+                  [s sendWork:@"pauseWork()" data:@{}];
+                  [s baseStrip];
+                }
+                if (n.object == s.runtime[@"browser"]) {
+                  for (WKWebView *tab in s.runtime[@"tabs"])
+                    [tab pauseAllMediaPlaybackWithCompletionHandler:nil];
+                  [s baseStrip];
+                }
+              }];
 }
 - (void)askMenu {
   [self work:@"AI"];
